@@ -10,6 +10,7 @@ type Site = { id: string; name: string; site_code: string | null; address: strin
 
 export default async function ClientDetailPage({ params }: { params: Promise<{ clientId: string }> }) {
   const { clientId } = await params;
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
   const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/dashboard");
   const sql = getDb();
