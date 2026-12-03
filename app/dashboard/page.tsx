@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
+import { UserButton } from "@clerk/nextjs";
 import {
   Activity,
   ArrowUpRight,
@@ -72,7 +73,7 @@ export default async function DashboardPage() {
           <div className="topbar-right">
             <span className="workspace-pill">NIKO Internal</span>
             {hasClerkKey ? (
-              <span className="text-xs text-slate-600"><UserMenu /></span>
+              <UserButton />
             ) : (
               <span className="text-xs text-slate-500">Development preview</span>
             )}
@@ -92,7 +93,7 @@ export default async function DashboardPage() {
               <h1>Good morning</h1>
               <p className="page-description">A clear view of assessment activity, client engagements and outstanding work.</p>
             </div>
-            <button className="primary-button" type="button"> <FolderKanban size={15} /> New engagement </button>
+            <button className="primary-button" type="button"><FolderKanban size={15} /> New engagement</button>
           </div>
 
           <div className="stats-grid">
@@ -140,9 +141,4 @@ function Stat({ label, value, note }: { label: string; value: string; note: stri
       <div className="stat-note">{note}</div>
     </div>
   );
-}
-
-async function UserMenu() {
-  const { UserButton } = await import("@clerk/nextjs");
-  return <UserButton afterSignOutUrl="/" />;
 }
