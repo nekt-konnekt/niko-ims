@@ -32,7 +32,7 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
   const kind = organization.slug === "niko-consult" || organization.slug.startsWith("niko-consult-") ? "internal" : "client";
   const sql = getDb();
 
-  const result = await sql.query(
+  const rows = await sql.query(
     "WITH app_user AS (" +
       " INSERT INTO app_users (clerk_user_id, email, display_name) VALUES ($1, $2, $3)" +
       " ON CONFLICT (clerk_user_id) DO UPDATE SET email = EXCLUDED.email, display_name = EXCLUDED.display_name, updated_at = now() RETURNING id" +
@@ -46,5 +46,5 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
     [session.userId, email, displayName, session.orgId, organization.name, organization.slug, kind, role]
   );
 
-  return (result.rows[0] as WorkspaceContext | undefined) ?? null;
+  return (rows[0] as WorkspaceContext | undefined) ?? null;
 }
