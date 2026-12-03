@@ -11,6 +11,10 @@ Updated: 2026-12-03
 - Core PostgreSQL migration at `db/migrations/0001_core_schema.sql`.
 - Server-side Clerk-to-Neon workspace synchronisation in `lib/workspace.ts`.
 - Dashboard reads live workspace metrics from Neon after authentication and active organisation selection.
+- Client register with workspace-scoped client creation and client profile pages.
+- Operational site register per client, with workspace-scoped site creation.
+- Server actions derive workspace identity from the authenticated Clerk organisation; submitted client IDs are checked against that workspace before site creation.
+- Corrected Neon HTTP driver query result handling in workspace synchronisation and dashboard metrics.
 - Workspace name, slug and type are resolved from the active Clerk Organization rather than browser-supplied values.
 
 ## Development infrastructure
@@ -29,7 +33,8 @@ Updated: 2026-12-03
 - No successful end-to-end sign-in and active-organization sync has been demonstrated yet.
 - Clerk role mapping is currently basic: Clerk org admin -> app admin; Clerk org member -> viewer. Fine-grained custom roles still need deliberate configuration.
 - Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
-- Client/site/engagement CRUD, evidence uploads, private object storage and controlled client release workflow remain to be built.
+- Client and site create/list/read flows are implemented; edit/archive flows remain outstanding.
+- Engagement CRUD, evidence uploads, private object storage and controlled client release workflow remain to be built.
 
 ## Next execution sequence
 
@@ -37,7 +42,7 @@ Updated: 2026-12-03
 2. Complete Clerk organisation membership and verify first sign-in end to end.
 3. Implement server-side role and engagement authorization.
 4. Design and test database row security with a verified request-context strategy and cross-tenant negative tests.
-5. Add client, site and engagement CRUD.
+5. Complete client/site edit and archive flows, then add engagement CRUD.
 6. Add framework/requirements seeding for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO using properly licensed source content.
 7. Implement evidence storage and controlled approval/release workflow.
 8. Build assessments, findings, corrective actions and reports.
