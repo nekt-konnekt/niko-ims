@@ -4,37 +4,43 @@ Updated: 2026-12-03
 
 ## Implemented in repository
 
-- Next.js application shell and dashboard placeholder.
-- Clerk SDK integration points and sign-in/sign-up routes.
+- Next.js 16 application shell and dashboard.
+- Clerk SDK integration points, sign-in/sign-up routes and proxy.
 - Neon serverless SQL connection helper.
 - Environment variable template.
-- Initial core PostgreSQL schema migration at `db/migrations/0001_core_schema.sql`.
+- Core PostgreSQL migration at `db/migrations/0001_core_schema.sql`.
+- Server-side Clerk-to-Neon workspace synchronisation in `lib/workspace.ts`.
+- Dashboard reads live workspace metrics from Neon after authentication and active organisation selection.
+- Workspace name, slug and type are resolved from the active Clerk Organization rather than browser-supplied values.
 
 ## Development infrastructure
 
-- Neon project provisioned: `niko-ims-dev` (PostgreSQL 17, AWS eu-central-1).
+- Neon project: `niko-ims-dev` (PostgreSQL 17, AWS eu-central-1).
 - Development branch: `development`.
 - Database: `niko_ims`.
-- Core schema migration 0001 applied and read-back verified on the development branch.
-- Schema currently contains 29 application tables, including workspaces, clients, sites, engagements, frameworks, assessments, evidence, findings, corrective actions, releases and audit logs.
+- Core schema migration 0001 applied and read-back verified.
+- 29 application tables present.
+- GitHub repository: `nekt-konnekt/niko-ims`.
 
-## Not yet connected or verified
+## Current limitations / not yet verified
 
-- Clerk development keys have not been installed in the local or hosted app environment.
-- No Clerk user has registered or joined the NIKO CONSULT organization.
-- Workspace authorization, RLS policies and cross-tenant security tests are not yet implemented.
-- File storage, uploads, and client-facing release workflow are not implemented.
 - No local install, lint, typecheck, or production build has been run in this execution.
+- Clerk development keys have not been confirmed in the app's local or hosted environment.
+- No successful end-to-end sign-in and active-organization sync has been demonstrated yet.
+- Clerk role mapping is currently basic: Clerk org admin -> app admin; Clerk org member -> viewer. Fine-grained custom roles still need deliberate configuration.
+- Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
+- Client/site/engagement CRUD, evidence uploads, private object storage and controlled client release workflow remain to be built.
 
 ## Next execution sequence
 
-1. Implement Clerk user synchronization and workspace membership resolution.
-2. Implement server-side workspace and engagement authorization.
-3. Design and test database row security with a verified request-context strategy and negative cross-tenant tests.
-4. Replace dashboard placeholders with live workspace and engagement data.
-5. Add client/site/engagement CRUD.
-6. Implement private evidence storage and the controlled client-release workflow.
-7. Run local install, lint, typecheck, and production build; then deploy a development preview.
+1. Run install, lint, typecheck and production build; resolve any SDK/API mismatches.
+2. Complete Clerk organisation membership and verify first sign-in end to end.
+3. Implement server-side role and engagement authorization.
+4. Design and test database row security with a verified request-context strategy and cross-tenant negative tests.
+5. Add client, site and engagement CRUD.
+6. Add framework/requirements seeding for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO using properly licensed source content.
+7. Implement evidence storage and controlled approval/release workflow.
+8. Build assessments, findings, corrective actions and reports.
 
 ## Development data policy
 
