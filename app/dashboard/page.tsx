@@ -8,7 +8,7 @@ import { getDb } from "@/lib/db";
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: Gauge, active: true },
   { label: "Clients & Sites", href: "/clients", icon: Users },
-  { label: "Engagements", href: "#engagements", icon: FolderKanban },
+  { label: "Engagements", href: "/engagements", icon: FolderKanban },
   { label: "Assessments", href: "#assessments", icon: ClipboardCheck },
   { label: "Evidence", href: "#evidence", icon: FileText },
   { label: "Findings & Actions", href: "#findings", icon: ShieldCheck },
