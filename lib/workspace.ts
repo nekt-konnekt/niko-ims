@@ -10,11 +10,6 @@ export type WorkspaceContext = {
   role: string;
 };
 
-const ROLE_MAP: Record<string, string> = {
-  "org:admin": "admin",
-  "org:member": "viewer",
-};
-
 export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
   const session = await auth();
   if (!session.userId || !session.orgId) return null;
@@ -28,8 +23,10 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
   const email = user.primaryEmailAddress?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? null;
   const displayName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || email || "NIKO IMS user";
   const clerkRole = session.orgRole ?? "org:member";
-  const role = ROLE_MAP[clerkRole] ?? (clerkRole.startsWith("org:") ? "consultant" : "viewer");
   const kind = organization.slug === "niko-consult" || organization.slug.startsWith("niko-consult-") ? "internal" : "client";
+  // Clerk's default member role is intentionally treated differently by workspace type:
+  // NIKO internal members are consultants; members of client workspaces are read-only by default.
+  const role = clerkRole === "org:admin" ? "admin" : kind === "internal" ? "consultant" : "viewer";
   const sql = getDb();
 
   const rows = await sql.query(
