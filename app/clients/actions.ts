@@ -7,6 +7,7 @@ import { getDb } from "@/lib/db";
 const EDIT_ROLES = new Set(["owner", "admin", "lead_consultant", "consultant"]);
 
 async function requireEditor() {
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
   const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/dashboard");
   if (!EDIT_ROLES.has(workspace.role)) throw new Error("You do not have permission to manage clients in this workspace.");
