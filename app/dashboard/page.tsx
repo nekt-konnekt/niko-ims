@@ -1,17 +1,9 @@
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { UserButton } from "@clerk/nextjs";
-import {
-  Activity,
-  ArrowUpRight,
-  ClipboardCheck,
-  FileText,
-  FolderKanban,
-  Gauge,
-  MapPin,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { Activity, ClipboardCheck, FileText, FolderKanban, Gauge, ShieldCheck, Users } from "lucide-react";
+import { getCurrentWorkspace } from "@/lib/workspace";
+import { getDb } from "@/lib/db";
 
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: Gauge, active: true },
@@ -23,17 +15,34 @@ const navigation = [
   { label: "Reports", href: "#reports", icon: Activity },
 ];
 
-const sites = [
-  { name: "Biase Plantation", location: "Cross River State", engagement: "Initial assessment setup", status: "Setup pending" },
-  { name: "Eyop Plantation", location: "Cross River State", engagement: "Initial assessment setup", status: "Setup pending" },
-  { name: "Calaro Mill", location: "Cross River State", engagement: "Initial assessment setup", status: "Setup pending" },
-];
-
 export default async function DashboardPage() {
   const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+  let workspace = null;
+  let counts = { engagements: 0, sites: 0, findings: 0, actions: 0 };
+
   if (hasClerkKey) {
     const session = await auth();
     await session.protect();
+    workspace = await getCurrentWorkspace();
+
+    if (workspace) {
+      const sql = getDb();
+      const result = await sql.query(
+        "SELECT " +
+          "(SELECT count(*)::int FROM engagements WHERE workspace_id = $1 AND status = 'active') AS engagements, " +
+          "(SELECT count(*)::int FROM sites WHERE workspace_id = $1) AS sites, " +
+          "(SELECT count(*)::int FROM findings WHERE workspace_id = $1 AND status NOT IN ('closed', 'rejected')) AS findings, " +
+          "(SELECT count(*)::int FROM corrective_actions WHERE workspace_id = $1 AND status NOT IN ('verified', 'cancelled')) AS actions",
+        [workspace.workspaceId]
+      );
+      const row = result.rows[0] as Record<string, number> | undefined;
+      if (row) counts = {
+        engagements: Number(row.engagements),
+        sites: Number(row.sites),
+        findings: Number(row.findings),
+        actions: Number(row.actions),
+      };
+    }
   }
 
   return (
@@ -63,68 +72,61 @@ export default async function DashboardPage() {
         <div className="sidebar-bottom">
           NIKO CONSULT<br />
           Integrated Management System<br />
-          Development workspace · v0.1
+          Development workspace · v0.2
         </div>
       </aside>
-
       <main className="main">
         <header className="topbar">
           <div className="crumb">Workspace&nbsp; / &nbsp;<strong>Overview</strong></div>
           <div className="topbar-right">
-            <span className="workspace-pill">NIKO Internal</span>
-            {hasClerkKey ? (
-              <UserButton />
-            ) : (
-              <span className="text-xs text-slate-500">Development preview</span>
-            )}
+            <span className="workspace-pill">{workspace?.workspaceName ?? "No organisation selected"}</span>
+            {hasClerkKey ? <UserButton /> : <span className="text-xs text-slate-500">Development preview</span>}
           </div>
         </header>
-
         <section className="content">
           {!hasClerkKey && (
             <div className="setup-banner">
-              <strong>Authentication is not configured yet.</strong> Add your Clerk development keys to <code>.env.local</code> before using this workspace with real user accounts. Do not add keys to GitHub.
+              <strong>Authentication is not configured yet.</strong> Add your Clerk development keys to <code>.env.local</code>. Never commit keys to GitHub.
             </div>
           )}
-
+          {hasClerkKey && !workspace && (
+            <div className="setup-banner">
+              <strong>No organisation selected.</strong> Sign in and select NIKO CONSULT from your Clerk profile menu. Your account must first be added as an organisation member.
+            </div>
+          )}
           <div className="page-heading">
             <div>
               <div className="eyebrow">NIKO CONSULT · CONTROL CENTRE</div>
-              <h1>Good morning</h1>
-              <p className="page-description">A clear view of assessment activity, client engagements and outstanding work.</p>
+              <h1>IMS overview</h1>
+              <p className="page-description">A live view of assessment activity, client engagements and outstanding work.</p>
             </div>
-            <button className="primary-button" type="button"><FolderKanban size={15} /> New engagement</button>
           </div>
-
           <div className="stats-grid">
-            <Stat label="Active engagements" value="—" note="No engagements created yet" />
-            <Stat label="Sites in workspace" value="03" note="Initial pilot sites configured as targets" />
-            <Stat label="Open findings" value="—" note="No assessment findings recorded" />
-            <Stat label="Actions awaiting review" value="—" note="No corrective actions recorded" />
+            <Stat label="Active engagements" value={workspace ? String(counts.engagements) : "—"} note="Live database count" />
+            <Stat label="Sites in workspace" value={workspace ? String(counts.sites) : "—"} note="Configured client sites" />
+            <Stat label="Open findings" value={workspace ? String(counts.findings) : "—"} note="Findings requiring attention" />
+            <Stat label="Actions in progress" value={workspace ? String(counts.actions) : "—"} note="Actions not yet verified" />
           </div>
-
           <div className="panel">
             <div className="panel-heading">
               <div>
-                <div className="panel-title">Initial pilot sites</div>
-                <div className="panel-subtitle">Wilmar · Candidate sites for initial configuration</div>
+                <div className="panel-title">Workspace connection</div>
+                <div className="panel-subtitle">Clerk identity · Neon workspace membership</div>
               </div>
-              <Link className="muted-link" href="#organisations">View all <ArrowUpRight size={13} className="inline" /></Link>
+              <span className={workspace ? "status complete" : "status pending"}>{workspace ? "Connected" : "Awaiting membership"}</span>
             </div>
             <div className="site-list">
-              {sites.map((site) => (
-                <div className="site-row" key={site.name}>
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-700"><MapPin size={16} /></div>
-                    <div>
-                      <div className="site-name">{site.name}</div>
-                      <div className="site-meta">{site.location} · {site.engagement}</div>
-                    </div>
+              <div className="site-row">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-700"><Users size={16} /></div>
+                  <div>
+                    <div className="site-name">{workspace?.workspaceName ?? "NIKO CONSULT"}</div>
+                    <div className="site-meta">{workspace ? workspace.workspaceSlug : "Clerk organisation membership is required"}</div>
                   </div>
-                  <div className="site-meta">Wilmar</div>
-                  <span className="status pending">{site.status}</span>
                 </div>
-              ))}
+                <div className="site-meta">{workspace?.role ?? "No membership"}</div>
+                <span className={workspace ? "status complete" : "status pending"}>{workspace ? "Active" : "Pending"}</span>
+              </div>
             </div>
           </div>
         </section>
