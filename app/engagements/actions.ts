@@ -66,7 +66,7 @@ export async function createEngagement(formData: FormData) {
     await sql.query(
       "INSERT INTO engagement_sites (workspace_id, engagement_id, site_id) " +
       "SELECT $1,$2,s.id FROM sites s WHERE s.workspace_id=$1 AND s.client_id=$3 AND s.id=ANY($4::uuid[])",
-      [workspace.workspacespaceId ?? workspace.workspaceId, engagementId, clientId, siteIds]
+      [workspace.workspaceId, engagementId, clientId, siteIds]
     );
   }
   if (frameworkVersionIds.length) {
