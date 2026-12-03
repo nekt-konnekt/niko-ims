@@ -13,6 +13,9 @@ Updated: 2026-12-03
 - Dashboard reads live workspace metrics from Neon after authentication and active organisation selection.
 - Client register with workspace-scoped client creation and client profile pages.
 - Operational site register per client, with workspace-scoped site creation.
+- Engagement register with draft creation, client assignment, optional site selection and date validation.
+- Engagement detail page showing linked sites and selected framework versions.
+- Engagement creation restricted to authorised NIKO CONSULT internal workspace roles; client/site/framework IDs are validated against database records.
 - Server actions derive workspace identity from the authenticated Clerk organisation; submitted client IDs are checked against that workspace before site creation.
 - Corrected Neon HTTP driver query result handling in workspace synchronisation and dashboard metrics.
 - Workspace name, slug and type are resolved from the active Clerk Organization rather than browser-supplied values.
@@ -34,7 +37,9 @@ Updated: 2026-12-03
 - Clerk role mapping is currently basic: Clerk org admin -> app admin; default members of NIKO internal workspaces -> consultant; default members of client workspaces -> viewer. Fine-grained client-side roles still need deliberate configuration.
 - Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
 - Client and site create/list/read flows are implemented; edit/archive flows remain outstanding.
-- Engagement CRUD, evidence uploads, private object storage and controlled client release workflow remain to be built.
+- Engagement edit, archive, assignment and status-transition flows remain outstanding.
+- Framework versions are not yet seeded/activated; engagement framework selection becomes available after the catalogue is configured.
+- Evidence uploads, private object storage and controlled client release workflow remain to be built.
 
 ## Next execution sequence
 
@@ -42,7 +47,7 @@ Updated: 2026-12-03
 2. Complete Clerk organisation membership and verify first sign-in end to end.
 3. Implement server-side role and engagement authorization.
 4. Design and test database row security with a verified request-context strategy and cross-tenant negative tests.
-5. Complete client/site edit and archive flows, then add engagement CRUD.
+5. Complete engagement edit, status transitions, team assignments and client/site maintenance.
 6. Add framework/requirements seeding for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO using properly licensed source content.
 7. Implement evidence storage and controlled approval/release workflow.
 8. Build assessments, findings, corrective actions and reports.
