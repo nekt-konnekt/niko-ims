@@ -31,7 +31,7 @@ Updated: 2026-12-03
 - No local install, lint, typecheck, or production build has been run in this execution.
 - Clerk development keys have not been confirmed in the app's local or hosted environment.
 - No successful end-to-end sign-in and active-organization sync has been demonstrated yet.
-- Clerk role mapping is currently basic: Clerk org admin -> app admin; Clerk org member -> viewer. Fine-grained custom roles still need deliberate configuration.
+- Clerk role mapping is currently basic: Clerk org admin -> app admin; default members of NIKO internal workspaces -> consultant; default members of client workspaces -> viewer. Fine-grained client-side roles still need deliberate configuration.
 - Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
 - Client and site create/list/read flows are implemented; edit/archive flows remain outstanding.
 - Engagement CRUD, evidence uploads, private object storage and controlled client release workflow remain to be built.
