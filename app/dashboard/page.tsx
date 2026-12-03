@@ -7,7 +7,7 @@ import { getDb } from "@/lib/db";
 
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: Gauge, active: true },
-  { label: "Organisations", href: "#organisations", icon: Users },
+  { label: "Clients & Sites", href: "/clients", icon: Users },
   { label: "Engagements", href: "#engagements", icon: FolderKanban },
   { label: "Assessments", href: "#assessments", icon: ClipboardCheck },
   { label: "Evidence", href: "#evidence", icon: FileText },
@@ -35,7 +35,7 @@ export default async function DashboardPage() {
           "(SELECT count(*)::int FROM corrective_actions WHERE workspace_id = $1 AND status NOT IN ('verified', 'cancelled')) AS actions",
         [workspace.workspaceId]
       );
-      const row = result.rows[0] as Record<string, number> | undefined;
+      const row = result[0] as Record<string, number> | undefined;
       if (row) counts = {
         engagements: Number(row.engagements),
         sites: Number(row.sites),
