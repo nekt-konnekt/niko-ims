@@ -8,6 +8,7 @@ import { createClient } from "./actions";
 type ClientRow = { id: string; name: string; legal_name: string | null; industry: string | null; country_code: string | null; site_count: number };
 
 export default async function ClientsPage() {
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
   const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/dashboard");
   const sql = getDb();
