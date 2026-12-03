@@ -10,10 +10,16 @@ Updated: 2026-12-03
 - Environment variable template.
 - Initial core PostgreSQL schema migration at `db/migrations/0001_core_schema.sql`.
 
+## Development infrastructure
+
+- Neon project provisioned: `niko-ims-dev` (PostgreSQL 17, AWS eu-central-1).
+- Development branch: `development`.
+- Database: `niko_ims`.
+- Core schema migration 0001 applied and read-back verified on the development branch.
+- Schema currently contains 29 application tables, including workspaces, clients, sites, engagements, frameworks, assessments, evidence, findings, corrective actions, releases and audit logs.
+
 ## Not yet connected or verified
 
-- No NIKO IMS Neon project has been selected or provisioned.
-- The schema migration has not been applied to a database.
 - Clerk development keys have not been installed in the local or hosted app environment.
 - No Clerk user has registered or joined the NIKO CONSULT organization.
 - Workspace authorization, RLS policies and cross-tenant security tests are not yet implemented.
@@ -22,13 +28,13 @@ Updated: 2026-12-03
 
 ## Next execution sequence
 
-1. Select the Neon account and create or identify a dedicated NIKO IMS development project.
-2. Apply the core schema migration on a development branch and verify constraints/indexes.
-3. Implement Clerk user synchronization and workspace membership resolution.
-4. Implement server-side workspace and engagement authorization.
-5. Add database row security with a verified request-context strategy and negative cross-tenant tests.
-6. Replace dashboard placeholders with live workspace and engagement data.
-7. Add client/site/engagement CRUD.
+1. Implement Clerk user synchronization and workspace membership resolution.
+2. Implement server-side workspace and engagement authorization.
+3. Design and test database row security with a verified request-context strategy and negative cross-tenant tests.
+4. Replace dashboard placeholders with live workspace and engagement data.
+5. Add client/site/engagement CRUD.
+6. Implement private evidence storage and the controlled client-release workflow.
+7. Run local install, lint, typecheck, and production build; then deploy a development preview.
 
 ## Development data policy
 
