@@ -90,6 +90,46 @@ export async function addAssessmentQuestion(formData:FormData) {
   redirect("/standards/"+versionId);
 }
 
+export async function updateStandardRequirement(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const requirementId=value(formData.get("requirement_id"));
+  const title=value(formData.get("title"));
+  const guidance=value(formData.get("guidance_text"))||null;
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)||!/^[0-9a-f-]{36}$/i.test(requirementId)) throw new Error("Invalid edition or clause.");
+  if(title.length<3||title.length>240||(guidance&&guidance.length>5000)) throw new Error("Clause title or guidance is invalid.");
+  const sql=getDb();
+  const rows=await sql.query("UPDATE requirements r SET title=$3,guidance_text=$4 FROM framework_versions fv WHERE r.id=$2 AND r.framework_version_id=$1 AND fv.id=r.framework_version_id AND fv.governance_status='draft' AND fv.is_active=false RETURNING r.id",[versionId,requirementId,title,guidance]);
+  if(!rows.length) throw new Error("Only clauses in an inactive draft edition can be edited.");
+  redirect("/standards/"+versionId);
+}
+
+export async function updateAssessmentQuestion(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const questionId=value(formData.get("question_id"));
+  const question=value(formData.get("question_text"));
+  const guidance=value(formData.get("guidance_text"))||null;
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)||!/^[0-9a-f-]{36}$/i.test(questionId)) throw new Error("Invalid edition or question.");
+  if(question.length<5||question.length>2000||(guidance&&guidance.length>5000)) throw new Error("Question or guidance is invalid.");
+  const sql=getDb();
+  const rows=await sql.query("UPDATE assessment_questions q SET question_text=$3,guidance_text=$4 FROM requirements r JOIN framework_versions fv ON fv.id=r.framework_version_id WHERE q.id=$2 AND q.requirement_id=r.id AND fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false RETURNING q.id",[versionId,questionId,question,guidance]);
+  if(!rows.length) throw new Error("Only questions in an inactive draft edition can be edited.");
+  redirect("/standards/"+versionId);
+}
+
+export async function deactivateAssessmentQuestion(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const questionId=value(formData.get("question_id"));
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)||!/^[0-9a-f-]{36}$/i.test(questionId)) throw new Error("Invalid edition or question.");
+  const sql=getDb();
+  const rows=await sql.query("UPDATE assessment_questions q SET is_active=false FROM requirements r JOIN framework_versions fv ON fv.id=r.framework_version_id WHERE q.id=$2 AND q.requirement_id=r.id AND fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false RETURNING q.id",[versionId,questionId]);
+  if(!rows.length) throw new Error("Only questions in an inactive draft edition can be deactivated.");
+  redirect("/standards/"+versionId);
+}
+
+
 async function recordVersionAudit(sql: ReturnType<typeof getDb>, versionId: string, action: string, details: Record<string, string> = {}) {
   const session = await auth();
   const users = session.userId
