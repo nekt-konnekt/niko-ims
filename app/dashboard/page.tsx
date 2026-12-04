@@ -10,7 +10,7 @@ const navigation = [
   { label: "Clients & Sites", href: "/clients", icon: Users },
   { label: "Engagements", href: "/engagements", icon: FolderKanban },
   { label: "Standards Library", href: "/standards", icon: BookOpenCheck },
-  { label: "Assessments", href: "#assessments", icon: ClipboardCheck },
+  { label: "Assessments", href: "/assessments", icon: ClipboardCheck },
   { label: "Evidence", href: "#evidence", icon: FileText },
   { label: "Findings & Actions", href: "#findings", icon: ShieldCheck },
   { label: "Reports", href: "#reports", icon: Activity },
