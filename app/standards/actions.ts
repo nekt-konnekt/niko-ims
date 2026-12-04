@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getCurrentWorkspace } from "@/lib/workspace";
+import { auth } from "@clerk/nextjs/server";
 import { getDb } from "@/lib/db";
 
 async function requireLibraryEditor() {
@@ -42,5 +43,71 @@ export async function createAssessmentCriterion(formData:FormData) {
   const versions=await sql.query("SELECT id FROM framework_versions WHERE id=$1 LIMIT 1",[versionId]);
   if(!versions.length) throw new Error("Framework version not found.");
   await sql.query("INSERT INTO requirements (framework_version_id,reference_code,title,guidance_text) VALUES ($1,$2,$3,$4)",[versionId,reference,title,guidance]);
+  redirect("/standards");
+}
+
+
+async function recordVersionAudit(sql: ReturnType<typeof getDb>, versionId: string, action: string, details: Record<string, string> = {}) {
+  const session = await auth();
+  const users = session.userId
+    ? await sql.query("SELECT id FROM app_users WHERE clerk_user_id = $1 LIMIT 1", [session.userId])
+    : [];
+  await sql.query(
+    "INSERT INTO framework_version_audit (framework_version_id, actor_user_id, action, details) VALUES ($1, $2, $3, $4::jsonb)",
+    [versionId, users[0]?.id ?? null, action, JSON.stringify(details)]
+  );
+}
+
+export async function submitFrameworkVersionForReview(formData: FormData) {
+  await requireLibraryEditor();
+  const id = value(formData.get("framework_version_id"));
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Select a valid edition.");
+  const sql = getDb();
+  const updated = await sql.query(
+    "UPDATE framework_versions SET governance_status='pending_review' WHERE id=$1 AND governance_status='draft' AND is_active=false RETURNING id",
+    [id]
+  );
+  if (!updated.length) throw new Error("Only an inactive draft edition can be submitted for review.");
+  await recordVersionAudit(sql, id, "submitted_for_review");
+  redirect("/standards");
+}
+
+export async function approveAndActivateFrameworkVersion(formData: FormData) {
+  const workspace = await requireLibraryEditor();
+  if (!["owner", "admin", "lead_consultant"].includes(workspace.role)) {
+    throw new Error("Only an owner, administrator or lead consultant can approve a framework edition.");
+  }
+  const id = value(formData.get("framework_version_id"));
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Select a valid edition.");
+  const sql = getDb();
+  const versions = await sql.query(
+    "SELECT id, framework_id FROM framework_versions WHERE id=$1 AND governance_status='pending_review' AND is_active=false AND source_reference IS NOT NULL AND licence_basis IS NOT NULL AND applicability_notes IS NOT NULL",
+    [id]
+  );
+  if (!versions.length) throw new Error("Edition needs a source reference, documented licence basis and applicability notes before approval.");
+  const version = versions[0] as { id: string; framework_id: string };
+  await sql.query("UPDATE framework_versions SET is_active=false WHERE framework_id=$1", [version.framework_id]);
+  await sql.query(
+    "UPDATE framework_versions SET is_active=true, governance_status='approved', reviewed_at=now(), activated_at=now(), reviewed_by=(SELECT id FROM app_users WHERE clerk_user_id=$2) WHERE id=$1",
+    [id, (await auth()).userId]
+  );
+  await recordVersionAudit(sql, id, "approved_and_activated", { framework_id: version.framework_id });
+  redirect("/standards");
+}
+
+export async function retireFrameworkVersion(formData: FormData) {
+  const workspace = await requireLibraryEditor();
+  if (!["owner", "admin", "lead_consultant"].includes(workspace.role)) {
+    throw new Error("Only an owner, administrator or lead consultant can retire a framework edition.");
+  }
+  const id = value(formData.get("framework_version_id"));
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Select a valid edition.");
+  const sql = getDb();
+  const updated = await sql.query(
+    "UPDATE framework_versions SET is_active=false, governance_status='retired' WHERE id=$1 AND governance_status='approved' RETURNING id",
+    [id]
+  );
+  if (!updated.length) throw new Error("Only an approved edition can be retired.");
+  await recordVersionAudit(sql, id, "retired");
   redirect("/standards");
 }
