@@ -69,7 +69,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
               const Icon = item.icon;
               const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href + "/"));
               return <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={active ? "cms-nav-item active" : "cms-nav-item"}>
-                <Icon size={17} strokeWidth={1.8}/><span>{item.label}</span>{("soon" in item && item.soon) && <small>Later</small>}
+                <Icon size={17} strokeWidth={1.8}/><span>{item.label}</span>{("soon" in item && item.soon === true) ? <small>Later</small> : null}
               </Link>;
             })}
           </section>)}
