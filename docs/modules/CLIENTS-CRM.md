@@ -5,11 +5,11 @@
 
 ## Current implementation
 
-The current application has a workspace-scoped client register with create/list behaviour, client profile pages, and site registration/listing associated with a client. It is not yet a complete CRM.
+The application has a workspace-scoped client register with create/list behaviour, client profile pages, site registration/listing, client contact creation/listing, and a client relationship activity timeline. Contacts support name, role, email, phone and primary-contact flag. Activity supports call, email, meeting, site visit, note and follow-up records, optionally associated with a contact.
 
 ## Required implementation
 
-Add client edit/archive with safe lifecycle rules; contacts with role and verified contact details; relationship owner; interaction/activity timeline; meeting and follow-up records; notes with internal-only visibility; search and filters; client overview linking sites and engagements.
+Add client edit/archive with safe lifecycle rules; contact edit/deactivate and primary-contact uniqueness; contact verification; relationship owner; activity edit/correction policy; explicit follow-up completion and overdue queue; internal-only note visibility; search and filters; client overview linking sites and engagements. Add audit events and ensure CRM data is not exposed to client-workspace members.
 
 ## Security and data rules
 
@@ -17,7 +17,7 @@ Client records are workspace-scoped. Never trust submitted workspace IDs. Valida
 
 ## Acceptance criteria
 
-A consultant can create and maintain a client, add multiple sites and contacts, record an interaction and follow-up, and see a consolidated client history. A user in another workspace cannot read or change any of it.
+An authorised consultant can create a client, add sites and contacts, record a client interaction and follow-up, and see the relationship timeline. A user in another workspace cannot read or change any of it. The current UI supports contact/activity creation and listing; editing, deactivation, follow-up completion and full cross-tenant tests remain outstanding.
 
 ## Delivery note
 
