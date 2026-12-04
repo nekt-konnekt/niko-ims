@@ -108,7 +108,7 @@ export async function addEngagementMilestone(formData: FormData) {
   const {workspace,sql}=await requireEngagement(id);
   const name=clean(formData.get("name")), description=clean(formData.get("description"))||null, due=clean(formData.get("due_date"))||null;
   if(name.length<2||name.length>180) throw new Error("Milestone name must be 2–180 characters.");
-  if(due&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(due)) throw new Error("Invalid milestone date.");
+  if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("Invalid milestone date.");
   await sql.query("INSERT INTO engagement_milestones(workspace_id,engagement_id,name,description,due_date) VALUES($1,$2,$3,$4,$5)",[workspace.workspaceId,id,name,description,due]);
   await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,event_type,summary) VALUES($1,$2,'milestone_added',$3)",[workspace.workspaceId,id,"Milestone added: "+name]);
   redirect("/engagements/"+id);
@@ -119,7 +119,7 @@ export async function addEngagementDeliverable(formData: FormData) {
   const {workspace,sql}=await requireEngagement(id);
   const name=clean(formData.get("name")), description=clean(formData.get("description"))||null, due=clean(formData.get("due_date"))||null;
   if(name.length<2||name.length>180) throw new Error("Deliverable name must be 2–180 characters.");
-  if(due&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(due)) throw new Error("Invalid deliverable date.");
+  if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("Invalid deliverable date.");
   await sql.query("INSERT INTO engagement_deliverables(workspace_id,engagement_id,name,description,due_date) VALUES($1,$2,$3,$4,$5)",[workspace.workspaceId,id,name,description,due]);
   await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,event_type,summary) VALUES($1,$2,'deliverable_added',$3)",[workspace.workspaceId,id,"Deliverable added: "+name]);
   redirect("/engagements/"+id);
