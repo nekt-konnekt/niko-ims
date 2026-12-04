@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BriefcaseBusiness, CalendarDays, Plus } from "lucide-react";
+import { BriefcaseBusiness, Plus } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
 import { createEngagement } from "./actions";
@@ -15,10 +15,10 @@ export default async function EngagementsPage() {
   if (!workspace) redirect("/dashboard");
   const sql = getDb();
   const [clients, sites, frameworks, engagements] = await Promise.all([
-    sql.query("SELECT id,name FROM clients WHERE workspace_id=$1 ORDER BY name",[workspace.workspaceId]) as Promise<Client[]>,
-    sql.query("SELECT id,client_id,name,site_code FROM sites WHERE workspace_id=$1 ORDER BY name",[workspace.workspaceId]) as Promise<Site[]>,
-    sql.query("SELECT fv.id,f.code,f.name,fv.version_label FROM frameworks f JOIN framework_versions fv ON fv.framework_id=f.id WHERE fv.is_active=true ORDER BY f.name",[ ]) as Promise<Framework[]>,
-    sql.query("SELECT e.id,e.name,e.reference_code,e.status,e.start_date,e.target_end_date,c.name AS client_name,count(es.site_id)::int AS site_count FROM engagements e JOIN clients c ON c.id=e.client_id AND c.workspace_id=e.workspace_id LEFT JOIN engagement_sites es ON es.engagement_id=e.id AND es.workspace_id=e.workspace_id WHERE e.workspace_id=$1 GROUP BY e.id,c.name ORDER BY e.created_at DESC",[workspace.workspaceId]) as Promise<Array<{id:string;name:string;reference_code:string|null;status:string;start_date:string|null;target_end_date:string|null;client_name:string;site_count:number}>>,
+    sql.query("SELECT id,name FROM clients WHERE workspace_id=$1 ORDER BY name",[workspace.workspaceId]).then(rows=>rows as Client[]),
+    sql.query("SELECT id,client_id,name,site_code FROM sites WHERE workspace_id=$1 ORDER BY name",[workspace.workspaceId]).then(rows=>rows as Site[]),
+    sql.query("SELECT fv.id,f.code,f.name,fv.version_label FROM frameworks f JOIN framework_versions fv ON fv.framework_id=f.id WHERE fv.is_active=true ORDER BY f.name",[ ]).then(rows=>rows as Framework[]),
+    sql.query("SELECT e.id,e.name,e.reference_code,e.status,e.start_date,e.target_end_date,c.name AS client_name,count(es.site_id)::int AS site_count FROM engagements e JOIN clients c ON c.id=e.client_id AND c.workspace_id=e.workspace_id LEFT JOIN engagement_sites es ON es.engagement_id=e.id AND es.workspace_id=e.workspace_id WHERE e.workspace_id=$1 GROUP BY e.id,c.name ORDER BY e.created_at DESC",[workspace.workspaceId]).then(rows=>rows as Array<{id:string;name:string;reference_code:string|null;status:string;start_date:string|null;target_end_date:string|null;client_name:string;site_count:number}>),
   ]);
 
   return <div className="min-h-screen bg-[#f7f8fa]">
