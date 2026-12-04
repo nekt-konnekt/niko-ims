@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 import {
-  Activity, BookOpenCheck, BriefcaseBusiness, Building2, CheckSquare,
+  Activity, BookOpenCheck, BriefcaseBusiness, Building2,
   ChevronDown, ClipboardCheck, FileText, Gauge, Menu, Search, Settings2,
   ShieldCheck, Users, X,
 } from "lucide-react";
@@ -74,7 +74,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
         </nav>
         <div className="cms-sidebar-foot">
           <div className="cms-security-mark"><ShieldCheck size={16}/><span>Workspace protected</span></div>
-          <div className="cms-user-row">{clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>}<span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
+          <div className="cms-user-row">{clerkEnabled ? <UserButton/> : <span className="cms-avatar-placeholder">N</span>}<span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
         </div>
       </aside>
       <div className="cms-main">
