@@ -5,7 +5,7 @@ import { WorkspaceAppShell } from "@/components/workspace-app-shell";
 
 export function WorkspaceShellRouter({ children, clerkEnabled }: { children: React.ReactNode; clerkEnabled: boolean }) {
   const pathname = usePathname();
-  const appRoute = ["/dashboard", "/clients", "/engagements", "/standards", "/assessments", "/evidence", "/actions"].some(
+  const appRoute = ["/dashboard", "/clients", "/engagements", "/standards", "/assessments", "/evidence", "/actions", "/reports"].some(
     route => pathname === route || pathname.startsWith(route + "/")
   );
   return appRoute
