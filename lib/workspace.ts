@@ -35,7 +35,7 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
       " ON CONFLICT (clerk_user_id) DO UPDATE SET email = EXCLUDED.email, display_name = EXCLUDED.display_name, updated_at = now() RETURNING id" +
       "), workspace AS (" +
       " INSERT INTO workspaces (clerk_organization_id, name, slug, kind) VALUES ($4, $5, $6, $7::workspace_kind)" +
-      " ON CONFLICT (clerk_organization_id) DO UPDATE SET name = EXCLUDED.name, slug = EXCLUDED.slug, updated_at = now() RETURNING id, name, slug" +
+      " ON CONFLICT (clerk_organization_id) DO UPDATE SET name = EXCLUDED.name, slug = EXCLUDED.slug, updated_at = now() RETURNING id, name, slug, kind" +
       "), membership AS (" +
       " INSERT INTO workspace_members (workspace_id, user_id, role) SELECT workspace.id, app_user.id, $8::workspace_member_role FROM workspace, app_user" +
       " ON CONFLICT (workspace_id, user_id) DO UPDATE SET role = EXCLUDED.role RETURNING workspace_id, role" +
