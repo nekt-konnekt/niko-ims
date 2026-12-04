@@ -28,7 +28,6 @@ export async function POST(request: Request) {
     const key = `evidence/${workspace.workspaceId}/${randomUUID()}${ALLOWED_EVIDENCE_TYPES[contentType]}`;
     const uploadUrl = await getSignedUrl(client, new PutObjectCommand({
       Bucket: bucket, Key: key, ContentType: contentType,
-      Metadata: { "workspace-id": workspace.workspaceId },
     }), { expiresIn: 300 });
     return NextResponse.json({ uploadUrl, objectKey: key, contentType, maxBytes: MAX_EVIDENCE_BYTES });
   } catch (error) {
