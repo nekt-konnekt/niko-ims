@@ -28,5 +28,5 @@ export const ALLOWED_EVIDENCE_TYPES: Record<string,string> = {
   "application/vnd.openxmlformats-officedocument.presentationml.presentation": ".pptx",
 };
 export function safeFilename(name: string) {
-  return name.replace(/[\\/\\0-\\x1f\\x7f]/g, "_").replace(/\\s+/g, " ").trim().slice(0, 180) || "evidence-file";
+  return name.split(String.fromCharCode(92)).join("_").split("/").join("_").replaceAll("\\0", "_").replaceAll("\\r", "_").replaceAll("\\n", "_").replaceAll("\\t", "_").trim().slice(0, 180) || "evidence-file";
 }
