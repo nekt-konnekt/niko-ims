@@ -41,17 +41,54 @@ export async function createAssessmentCriterion(formData:FormData) {
   const reference=value(formData.get("reference_code"));
   const title=value(formData.get("title"));
   const guidance=value(formData.get("guidance_text"))||null;
-  if(!/^[0-9a-f-]{36}$/i.test(versionId)) throw new Error("Select a valid framework version.");
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)) throw new Error("Select a valid framework edition.");
   if(reference.length<1||reference.length>80||title.length<3||title.length>240) throw new Error("Enter a valid reference and criterion title.");
   if(guidance && guidance.length>5000) throw new Error("NIKO guidance must be under 5,000 characters.");
   const sql=getDb();
-  const versions=await sql.query("SELECT id FROM framework_versions WHERE id=$1 LIMIT 1",[versionId]);
-  if(!versions.length) throw new Error("Framework version not found.");
-  const requirement=await sql.query("INSERT INTO requirements (framework_version_id,reference_code,title,guidance_text) VALUES ($1,$2,$3,$4) RETURNING id",[versionId,reference,title,guidance]);
-  await sql.query("INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) VALUES ($1,$2,$3)",[requirement[0].id,title,guidance]);
-  redirect("/standards");
+  const inserted=await sql.query(
+    "WITH req AS (INSERT INTO requirements (framework_version_id,reference_code,title,guidance_text) SELECT id,$2,$3,$4 FROM framework_versions WHERE id=$1 AND governance_status='draft' AND is_active=false RETURNING id) INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) SELECT id,$3,$4 FROM req RETURNING id",
+    [versionId,reference,title,guidance]
+  );
+  if(!inserted.length) throw new Error("Criteria can only be added to an inactive draft edition. Check the edition status and reference code.");
+  redirect("/standards/"+versionId);
 }
 
+export async function addStandardRequirement(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const parentId=value(formData.get("parent_requirement_id"))||null;
+  const reference=value(formData.get("reference_code"));
+  const title=value(formData.get("title"));
+  const guidance=value(formData.get("guidance_text"))||null;
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)) throw new Error("Select a valid edition.");
+  if(parentId&&!/^[0-9a-f-]{36}$/i.test(parentId)) throw new Error("Invalid parent clause.");
+  if(reference.length<1||reference.length>80||title.length<3||title.length>240) throw new Error("Enter a valid clause reference and title.");
+  if(guidance&&guidance.length>5000) throw new Error("Guidance must be under 5,000 characters.");
+  const sql=getDb();
+  const result=await sql.query(
+    "INSERT INTO requirements (framework_version_id,parent_requirement_id,reference_code,title,guidance_text) SELECT fv.id,$2,$3,$4,$5 FROM framework_versions fv WHERE fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false AND ($2::uuid IS NULL OR EXISTS (SELECT 1 FROM requirements p WHERE p.id=$2 AND p.framework_version_id=fv.id)) RETURNING id",
+    [versionId,parentId,reference,title,guidance]
+  );
+  if(!result.length) throw new Error("Only draft editions can be edited, and the parent clause must belong to the same edition.");
+  redirect("/standards/"+versionId);
+}
+
+export async function addAssessmentQuestion(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const requirementId=value(formData.get("requirement_id"));
+  const question=value(formData.get("question_text"));
+  const guidance=value(formData.get("guidance_text"))||null;
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)||!/^[0-9a-f-]{36}$/i.test(requirementId)) throw new Error("Select a valid edition and clause.");
+  if(question.length<5||question.length>2000|| (guidance&&guidance.length>5000)) throw new Error("Question must be 5–2,000 characters; guidance must be under 5,000.");
+  const sql=getDb();
+  const result=await sql.query(
+    "INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) SELECT r.id,$3,$4 FROM requirements r JOIN framework_versions fv ON fv.id=r.framework_version_id WHERE r.id=$2 AND fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false RETURNING id",
+    [versionId,requirementId,question,guidance]
+  );
+  if(!result.length) throw new Error("Questions can only be added to clauses in an inactive draft edition.");
+  redirect("/standards/"+versionId);
+}
 
 async function recordVersionAudit(sql: ReturnType<typeof getDb>, versionId: string, action: string, details: Record<string, string> = {}) {
   const session = await auth();
