@@ -22,21 +22,21 @@ export default async function ReportsPage(){
    (SELECT count(*)::int FROM findings WHERE workspace_id=$1 AND status::text NOT IN ('closed','rejected')) AS open_findings,
    (SELECT count(*)::int FROM corrective_actions WHERE workspace_id=$1 AND status::text NOT IN ('verified','cancelled')) AS open_actions,
    (SELECT count(*)::int FROM corrective_actions WHERE workspace_id=$1 AND due_date<CURRENT_DATE AND status::text NOT IN ('verified','cancelled')) AS overdue_actions,
-   (SELECT count(*)::int FROM evidence WHERE workspace_id=$1 AND visibility::text<>'revoked') AS evidence_records`,[ws.workspaceId]) as Promise<MetricRow[]>,
+   (SELECT count(*)::int FROM evidence WHERE workspace_id=$1 AND visibility::text<>'revoked') AS evidence_records`,[ws.workspaceId]) as unknown as Promise<MetricRow[]>,
   sql.query(`SELECT e.id,e.name,c.name AS client_name,e.status::text AS status,e.priority,e.target_end_date::text AS target_end_date,
    (SELECT count(*)::int FROM assessments a WHERE a.workspace_id=e.workspace_id AND a.engagement_id=e.id) AS assessment_count,
    (SELECT count(*)::int FROM findings f WHERE f.workspace_id=e.workspace_id AND f.engagement_id=e.id AND f.status::text NOT IN ('closed','rejected')) AS finding_count,
    (SELECT count(*)::int FROM corrective_actions ca WHERE ca.workspace_id=e.workspace_id AND ca.engagement_id=e.id AND ca.status::text NOT IN ('verified','cancelled')) AS action_count
    FROM engagements e JOIN clients c ON c.workspace_id=e.workspace_id AND c.id=e.client_id
    WHERE e.workspace_id=$1 AND e.status::text<>'archived'
-   ORDER BY CASE WHEN e.status::text='active' THEN 0 ELSE 1 END,e.target_end_date NULLS LAST,e.updated_at DESC LIMIT 12`,[ws.workspaceId]) as Promise<EngagementRow[]>,
+   ORDER BY CASE WHEN e.status::text='active' THEN 0 ELSE 1 END,e.target_end_date NULLS LAST,e.updated_at DESC LIMIT 12`,[ws.workspaceId]) as unknown as Promise<EngagementRow[]>,
   sql.query(`SELECT ca.id,ca.title,ca.status::text AS status,ca.due_date::text AS due_date,e.name AS engagement_name,c.name AS client_name,u.display_name AS owner_name
    FROM corrective_actions ca JOIN engagements e ON e.workspace_id=ca.workspace_id AND e.id=ca.engagement_id
    JOIN clients c ON c.workspace_id=e.workspace_id AND c.id=e.client_id LEFT JOIN app_users u ON u.id=ca.owner_id
    WHERE ca.workspace_id=$1 AND ca.due_date<CURRENT_DATE AND ca.status::text NOT IN ('verified','cancelled')
-   ORDER BY ca.due_date ASC LIMIT 8`,[ws.workspaceId]) as Promise<ActionRow[]>,
-  sql.query("SELECT status::text AS status,count(*)::int AS total FROM assessments WHERE workspace_id=$1 GROUP BY status::text ORDER BY status::text",[ws.workspaceId]) as Promise<StatusRow[]>,
-  sql.query("SELECT classification,count(*)::int AS total FROM findings WHERE workspace_id=$1 GROUP BY classification ORDER BY total DESC",[ws.workspaceId]) as Promise<Array<{classification:string|null;total:number}>>
+   ORDER BY ca.due_date ASC LIMIT 8`,[ws.workspaceId]) as unknown as Promise<ActionRow[]>,
+  sql.query("SELECT status::text AS status,count(*)::int AS total FROM assessments WHERE workspace_id=$1 GROUP BY status::text ORDER BY status::text",[ws.workspaceId]) as unknown as Promise<StatusRow[]>,
+  sql.query("SELECT classification,count(*)::int AS total FROM findings WHERE workspace_id=$1 GROUP BY classification ORDER BY total DESC",[ws.workspaceId]) as unknown as Promise<Array<{classification:string|null;total:number}>>
  ]);
  const m=metricRows[0]??{clients:0,engagements:0,active_engagements:0,assessments:0,open_findings:0,open_actions:0,overdue_actions:0,evidence_records:0};
  const cards=[
