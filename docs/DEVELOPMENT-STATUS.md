@@ -208,3 +208,13 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - The page requires an authenticated internal workspace. Client portal reporting, configurable templates, approval, immutable report releases and export workflows are not implemented.
 - Neon development schema was inspected before implementation to confirm the queried table and column names. No data or schema migration was changed.
 - Build, lint, TypeScript, authenticated browser and deployment verification are pending.
+
+
+## Workspace settings and preview access diagnostic (2026-12-05)
+
+- Added `app/settings/page.tsx` with an initial workspace profile, Clerk/Neon connection status, current workspace role and clear configuration guidance. This is an initial read-only settings screen; member management, invitations, policy editing and audit-log administration remain future work.
+- Activated Workspace settings in the sidebar and mounted `/settings` inside the shared workspace shell.
+- Standards Library now shows an explicit configuration warning instead of silently redirecting when required preview environment variables are missing.
+- Read-only inspection of the Vercel development-branch Preview environment found `CLERK_SECRET_KEY` configured with an empty value. `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `DATABASE_URL` and `NIKO_INTERNAL_CLERK_ORGANIZATION_ID` records are present. Do not retrieve or expose secret values in logs or chat. The empty Clerk secret key prevents server-side Clerk authentication and workspace lookup from working reliably; an authorised operator must enter the correct Clerk development secret key in Vercel and redeploy.
+- Neon development branch schema was checked read-only: six framework metadata records exist, but there are currently zero framework editions, requirements or assessment questions. The Standards Library can therefore show its catalogue, but no edition content will appear until controlled editions are registered.
+- No database schema or production data was changed in this increment.
