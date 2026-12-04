@@ -5,11 +5,11 @@
 
 ## Current implementation
 
-Framework metadata is seeded for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO. The interface supports edition registration (inactive by default) and entry of NIKO-authored assessment criteria linked to an edition.
+Framework metadata is seeded for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO. The interface supports edition registration, mandatory source/licence/applicability metadata, NIKO-authored assessment criteria, submission for review, lead consultant/administrator approval and activation, and retirement. Governance actions are recorded in a framework-version audit table. Migration 0003 adds edition governance metadata and prevents changing edition identity once requirements or engagements reference it.
 
 ## Required implementation
 
-Confirm exact controlled editions, scheme/scope variants and licences; add edition approval/activation governance; manage requirement hierarchy and NIKO-authored questions/guidance; map applicability to engagements; prevent edition mutation after assessments use it; record source references and review dates.
+Confirm exact controlled editions, scheme/scope variants and licences; add richer requirement hierarchy and question authoring/editing; support framework-to-framework mappings; add edition-specific change notes and formal review reminders; enforce immutable requirement/question snapshots once assessments are created; reconcile any previously active versions when migration 0003 is applied.
 
 ## Security and data rules
 
@@ -17,7 +17,7 @@ Do not reproduce copyrighted ISO or scheme content without permission. Keep sour
 
 ## Acceptance criteria
 
-An authorised library editor can register an edition, attach source metadata, add original assessment criteria, submit for review and activate only after approval. An engagement retains the exact edition it started with.
+An authorised editor can register an inactive edition with source, licence and applicability details, add original NIKO criteria and submit it for review. Only an owner, administrator or lead consultant can approve and activate a pending edition or retire an approved edition. Each governance transition is audited. An edition identity cannot be changed after it is referenced by an engagement or criteria.
 
 ## Delivery note
 
