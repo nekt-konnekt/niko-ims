@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Building2, MapPin, Plus } from "lucide-react";
+import { ArrowRight, Building2, Plus } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
 import { createClient } from "./actions";
