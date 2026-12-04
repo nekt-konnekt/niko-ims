@@ -37,10 +37,16 @@ The Vercel project was linked to the repository on 2026-12-04. Initial deploymen
 - Deployment ID: `dpl_CiqfdQSbHmA7MPT3AosKadidANyP`
 - Source commit: `f57bca73dfb3c75fb95732a7a60c6e2081ee74d9`
 - URL: `https://niko-o1dugod8l-nekt-s-projects.vercel.app`
-- Initial build status when recorded: `BUILDING`
+- Initial deployment: `READY` (confirmed by Vercel). Stable alias: `https://niko-ims.vercel.app`
 
-Do not distribute the URL as a usable client demo until the deployment reaches READY, the environment variables are configured, sign-in works, and the demo uses synthetic data.
+The URL is live and can be used to show the visual shell. It is not yet an interactive client demo: Vercel currently has zero environment variables configured, so Clerk authentication and Neon data access are not connected. Configure development Clerk keys and the Neon development connection, then verify sign-in and workspace access before demonstrating workflows.
 
 ## Demo data and privacy
 
 Use synthetic clients, sites, engagements, assessments, evidence and actions only. Never upload Wilmar's actual assessment records, photographs, documents or personal data until tenant isolation, storage access, retention and backup controls have been reviewed.
+
+## Branch strategy
+
+- `main` is connected to Vercel's Production environment.
+- `development` was created from the reviewed main state on 2026-12-04. Use this branch for ongoing implementation and Preview deployments.
+- Merge to `main` only after CI passes and the change is approved for production.
