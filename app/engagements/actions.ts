@@ -127,6 +127,7 @@ export async function addEngagementDeliverable(formData: FormData) {
 
 
 const ASSIGNABLE_ROLES = new Set(["lead_consultant", "consultant", "reviewer", "project_coordinator"]);
+const TEAM_MANAGERS = new Set(["owner", "admin", "lead_consultant"]);
 
 export async function assignEngagementMember(formData: FormData) {
   const id = clean(formData.get("engagement_id"));
