@@ -1,12 +1,12 @@
-# NIKO IMS
+# NIKO CONSULT Management System
 
-NIKO IMS is a multi-client Integrated Management System assessment and compliance platform for NIKO CONSULT and its clients. It brings assessment requirements, field evidence, findings, corrective actions, verification and reporting into one traceable workspace.
+NIKO CMS is a multi-client Integrated Management System assessment and compliance platform for NIKO CONSULT and its clients. It brings assessment requirements, field evidence, findings, corrective actions, verification and reporting into one traceable workspace.
 
 ## Product purpose
 
 Help consultants plan and conduct management-system assessments across multiple organisations, sites and frameworks, while giving clients a controlled workspace to respond to approved findings and manage corrective actions.
 
-NIKO IMS is an assessment and management-support tool. It does not certify organisations, replace regulators or certification bodies, or make professional compliance decisions on behalf of consultants.
+NIKO CMS is an assessment and management-support tool. It does not certify organisations, replace regulators or certification bodies, or make professional compliance decisions on behalf of consultants.
 
 ## Initial scope
 
@@ -22,6 +22,21 @@ The first release is intended to support:
 - Traceable assessment reports and audit history
 
 Initial pilot context: Wilmar, with Biase Plantation, Eyop Plantation and Calaro Mill as candidate sites. These are setup targets, not claims about assessment results.
+
+## Product modules
+
+- Client relationship management (CRM)
+- Consulting engagements and delivery
+- Standards and frameworks library
+- Assessments, audits, findings and corrective actions
+- Evidence, documents and reporting
+- Client communication through Telegram notifications and messaging
+
+Telegram is a communication channel, not the system of record. Formal records, approved evidence, findings, decisions and deliverables remain in NIKO CMS.
+
+## Telegram client communication
+
+The approved direction is Telegram for automated notifications and client messaging. The initial integration will use a Telegram bot with explicit client opt-in and secure account linking. A client must start the bot before it can receive direct bot messages. Use one-time, expiring connection tokens; never link accounts by an unverified username alone. Store message metadata and relevant conversation records against the client and engagement, with consent, access controls, retention rules and audit history. Sensitive evidence and formal approvals must be submitted and retained in the authenticated CMS workspace.
 
 ## Core workflow
 
