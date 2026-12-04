@@ -93,3 +93,44 @@ export async function approveAssessment(formData:FormData){
  await sql.query("INSERT INTO assessment_review_events (workspace_id,assessment_id,actor_user_id,event_type) VALUES ($1,$2,$3,'approved')",[ws.workspaceId,id,actor]);
  redirect("/assessments/"+id);
 }
+
+export async function createFindingFromAssessmentResponse(formData:FormData){
+ const ws=await requireInternal();
+ const assessmentId=clean(formData.get("assessment_id"));
+ const responseId=clean(formData.get("response_id"));
+ const title=clean(formData.get("title"));
+ const description=clean(formData.get("description"));
+ const recommendation=clean(formData.get("recommendation"));
+ const classification=clean(formData.get("classification"));
+ const allowed=["nonconformity","observation","opportunity_for_improvement"];
+ if(!/^[0-9a-f-]{36}$/i.test(assessmentId)||!/^[0-9a-f-]{36}$/i.test(responseId)) throw new Error("Select a valid assessment response.");
+ if(title.length<3||title.length>180||description.length<10||description.length>5000||recommendation.length>5000) throw new Error("Complete the finding title, description and recommendation within the allowed lengths.");
+ if(!allowed.includes(classification)) throw new Error("Select a valid finding classification.");
+ const sql=getDb(),actor=await actorId(sql);
+ const created=await sql.query(
+  "WITH target AS ("+
+   " SELECT a.workspace_id,a.id AS assessment_id,a.engagement_id,ar.id AS response_id,r.id AS requirement_id "+
+   " FROM assessments a JOIN assessment_responses ar ON ar.workspace_id=a.workspace_id AND ar.assessment_id=a.id "+
+   " JOIN assessment_questions q ON q.id=ar.question_id JOIN requirements r ON r.id=q.requirement_id "+
+   " WHERE a.workspace_id=$1 AND a.id=$2 AND ar.id=$3 AND a.status IN ('draft','in_progress')"+
+  "), new_observation AS ("+
+   " INSERT INTO observations (workspace_id,engagement_id,title,description,visibility,observed_by) "+
+   " SELECT workspace_id,engagement_id,$4,$5,'internal_draft',$8 FROM target RETURNING id,workspace_id,engagement_id"+
+  "), new_finding AS ("+
+   " INSERT INTO findings (workspace_id,engagement_id,observation_id,title,description,recommendation,classification,status,visibility) "+
+   " SELECT n.workspace_id,n.engagement_id,n.id,$4,$5,$6,$7,'draft','internal_draft' FROM new_observation n RETURNING id,workspace_id,engagement_id,observation_id"+
+  "), requirement_link AS ("+
+   " INSERT INTO finding_requirements (workspace_id,finding_id,requirement_id) "+
+   " SELECT f.workspace_id,f.id,t.requirement_id FROM new_finding f CROSS JOIN target t RETURNING finding_id"+
+  "), assessment_link AS ("+
+   " INSERT INTO assessment_observations (workspace_id,assessment_id,response_id,observation_id) "+
+   " SELECT t.workspace_id,t.assessment_id,t.response_id,f.observation_id FROM target t CROSS JOIN new_finding f RETURNING observation_id"+
+  "), audit_event AS ("+
+   " INSERT INTO audit_logs (workspace_id,engagement_id,actor_user_id,action,entity_type,entity_id,metadata) "+
+   " SELECT workspace_id,engagement_id,$8,'assessment_finding_created','finding',id,jsonb_build_object('assessment_id',$2::uuid,'response_id',$3::uuid,'visibility','internal_draft') FROM new_finding RETURNING id"+
+  ") SELECT id FROM new_finding",
+  [ws.workspaceId,assessmentId,responseId,title,description,recommendation||null,classification,actor]
+ );
+ if(!created.length) throw new Error("The assessment is not editable or the selected response does not belong to it.");
+ redirect("/assessments/"+assessmentId+"/findings");
+}
