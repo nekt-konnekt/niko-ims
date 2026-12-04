@@ -99,7 +99,6 @@ export async function updateEngagementScope(formData: FormData) {
   if (scope.length > 8000 || objectives.length > 8000) throw new Error("Scope and objectives must be 8,000 characters or fewer.");
   if (!["low","normal","high","urgent"].includes(priority)) throw new Error("Select a valid priority.");
   await sql.query("UPDATE engagements SET scope_statement=$3, objectives=$4, priority=$5, updated_at=now() WHERE id=$1 AND workspace_id=$2", [id,workspace.workspaceId,scope||null,objectives||null,priority]);
-  await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,actor_user_id,event_type,summary) SELECT $1,$2,u.id,'scope_updated','Engagement scope and objectives updated' FROM app_users u WHERE u.clerk_user_id=(SELECT clerk_user_id FROM app_users WHERE id=u.id LIMIT 1) LIMIT 0", [workspace.workspaceId,id]);
   redirect("/engagements/"+id);
 }
 
