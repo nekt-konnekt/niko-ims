@@ -39,7 +39,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Operational site register per client, with workspace-scoped site creation.
 - Engagement register with draft creation, client assignment, optional site selection and date validation.
 - Engagement detail page showing linked sites and selected framework versions.
-- Framework catalogue seeded with ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO metadata.
+- Framework catalogue contains ISO 9001, ISO 14001, ISO 45001, optional client-specific IMS, ISCC and RSPO metadata.
 - Standards library interface for edition registration, source/licence/applicability metadata and NIKO-authored assessment criteria.\n- Standards governance migration 0003 adds review states, audit history and edition identity protection.\n- Standards UI supports submission, approval/activation by senior roles and retirement.
 
 ## Neon development database check (2026-12-04)
@@ -55,7 +55,7 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 - Do not use real client data until tenant isolation and access controls are tested.
 - Client/site edit and archive flows remain outstanding.\n- CRM contacts and activity are create/list only; edit/deactivate, contact verification, follow-up completion and audit events remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migrations 0002–0004 are applied to the development branch, but the migration ledger and automated migration runner are still outstanding.
+- Framework metadata does not mean the controlled editions are configured. IMS is optional and client-specific; it is not a universal certification scheme. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migrations 0002–0004 are applied to the development branch, but the migration ledger and automated migration runner are still outstanding.
 - No secure evidence upload or private object-storage integration is complete.
 - Assessment execution and assessment-response-to-finding workflow are committed on the development branch. Migration 0005 is applied and schema-verified. The finding-creation SQL was validated with a non-executing query plan. GitHub CI and the Vercel development preview build passed for the latest implementation snapshot. Evidence upload, controlled client release, immutable snapshots and live end-to-end tests remain outstanding.
 
@@ -167,3 +167,12 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added a server action to deactivate requirements only within inactive draft editions; the action records a framework-version governance event and does not delete clause/question history.
 - Updated the edition detail UI to show requirement state, prevent adding or editing questions on inactive requirements, and allow authorised internal editors to deactivate active draft requirements.
 - This change is committed to the `development` branch. CI and preview build verification are still required before treating the increment as complete.
+
+
+## QHSE consulting product scope correction (2026-12-04)
+
+- Confirmed the product is NIKO CONSULT's internal consulting operations system, not a certification-body system.
+- Corrected the framework catalogue entry from Wilmar-specific WIMS to optional client-specific IMS. The IMS record is included only when the client already has an IMS and supplies its controlled scope, edition and usage permissions.
+- Added migration 0007 so the WIMS-to-IMS correction is repeatable in database setup.
+- Added `docs/modules/qhse-consulting-delivery.md` defining the client consulting lifecycle, supported frameworks/schemes, product boundaries and engagement-management acceptance criteria.
+- Supported framework/scheme catalogue: ISO 9001, ISO 14001, ISO 45001, optional client-specific IMS, ISCC and RSPO.
