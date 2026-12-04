@@ -1,11 +1,25 @@
 # Findings & Corrective Actions — NIKO CMS Module Guide
 
-**Implementation status:** Schema foundation  
+**Implementation status:** Initial internal findings review and corrective-action workflow committed; client release and client-side action ownership are not implemented  
 **Purpose:** Developer handover and delivery guide
 
 ## Current implementation
 
-Migration 0001 includes observations, findings, finding-requirement/evidence links, corrective actions, action updates and action verifications. End-to-end screens and workflows are not yet complete.
+- Internal findings are created from assessment responses and linked to the originating observation and requirement.
+- Reviewer roles can approve an internal draft finding; approval does not release it to client workspaces.
+- Approved findings can create corrective actions with title, expected outcome and due date.
+- Internal corrective-action register shows client, engagement, finding, owner, due date and status.
+- Action owners/consultants can add progress updates and submit an action for verification.
+- Reviewer roles can verify, reject or request more information; decisions are stored in action_verifications and audited.
+- Verified/cancelled actions can be reopened by reviewers.
+- All current screens and actions are restricted to the internal workspace and scope queries by workspace.
+
+## Known limitations
+
+- No explicit client release, client portal visibility, client-side owner assignment or client-submitted progress/evidence workflow yet.
+- Action owner assignment currently defaults to the authenticated creator; add a controlled internal member selector.
+- Finding review currently approves the internal record only; add a separate release action that writes immutable record_releases snapshots.
+- Add evidence links to action updates, due-date reminders, overdue filters, cancellation controls and stronger concurrency/transaction boundaries before commercial use.
 
 ## Required implementation
 
