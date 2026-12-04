@@ -47,7 +47,8 @@ export async function createAssessmentCriterion(formData:FormData) {
   const sql=getDb();
   const versions=await sql.query("SELECT id FROM framework_versions WHERE id=$1 LIMIT 1",[versionId]);
   if(!versions.length) throw new Error("Framework version not found.");
-  await sql.query("INSERT INTO requirements (framework_version_id,reference_code,title,guidance_text) VALUES ($1,$2,$3,$4)",[versionId,reference,title,guidance]);
+  const requirement=await sql.query("INSERT INTO requirements (framework_version_id,reference_code,title,guidance_text) VALUES ($1,$2,$3,$4) RETURNING id",[versionId,reference,title,guidance]);
+  await sql.query("INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) VALUES ($1,$2,$3)",[requirement[0].id,title,guidance]);
   redirect("/standards");
 }
 
