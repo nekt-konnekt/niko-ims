@@ -21,7 +21,7 @@ The application foundation and several first operational screens exist. The prod
 | Assessments & Audits | Assessment register and setup; question/response capture; private assessor notes; progress; submit/return/approve review workflow; site scope; response-linked internal observations, draft findings and recommendations | Assessor assignment; secure evidence upload/linking; finding review and explicit client release; immutable snapshots; RLS and end-to-end tests | Partial — assessment-to-finding vertical slice added |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
-| Reports & Analytics | Dashboard counts for engagements, sites, findings and actions | Report builder, templates, review/approval, immutable releases, exports and operational analytics | Dashboard metrics only |
+| Reports & Analytics | Workspace-scoped operational analytics for clients, engagements, assessments, findings, corrective actions, overdue actions and evidence; engagement portfolio and assessment/classification breakdowns | Report builder, templates, review/approval, immutable releases, exports and client-facing analytics | Partial — internal operational dashboard added |
 | Telegram | Product decision and architecture document | Bot setup, verified contact linking, notification delivery and consultant inbox | Deferred — final phase |
 
 Detailed scope and acceptance checks are in `docs/modules/`.
@@ -198,3 +198,13 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Development database inspection confirmed the existing assignment table, composite engagement/user key, workspace membership roles and one eligible internal workspace member. No production/client data was inserted.
 - Latest code commits: `f0cf58a` (assignment actions), `41a080e` (team UI), `5697e6c` (date validation).
 - TypeScript, lint, build, browser workflow and deployment checks have not yet been confirmed for this increment. Do not treat it as release-verified.
+
+
+## Reports & Analytics — operational dashboard increment (2026-12-04)
+
+- Added `app/reports/page.tsx` with workspace-scoped operational KPIs, engagement portfolio, assessment status distribution, findings classification summary and overdue corrective-action list.
+- Reports are read-only and link back to the source engagement, assessment and corrective-action records. The page explicitly distinguishes this operational snapshot from a released client report or certification decision.
+- Added Reports & Analytics to the shared shell route allowlist and removed the disabled “Later” navigation state; the shared breadcrumb now recognises the reports route.
+- The page requires an authenticated internal workspace. Client portal reporting, configurable templates, approval, immutable report releases and export workflows are not implemented.
+- Neon development schema was inspected before implementation to confirm the queried table and column names. No data or schema migration was changed.
+- Build, lint, TypeScript, authenticated browser and deployment verification are pending.
