@@ -17,7 +17,7 @@ The application foundation and several first operational screens exist. The prod
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
-| Standards Library | Six framework metadata records; edition registration; NIKO-authored criteria entry; inactive-by-default editions | Confirm controlled edition, scheme/scope, source permissions and applicability; improve criterion/question management and version governance | Partial |
+| Standards Library | Framework metadata; edition registration with source/licence/applicability details; NIKO criteria entry; draft → review → approval/activation → retirement; version governance audit log | Reconcile legacy active editions; richer requirement/question management; mapping and assessment snapshots; apply/test migration 0003 | Partial — governance workflow added |
 | Assessments & Audits | Assessment, response, review-related schema foundations | Assessment creation and scope; question sets; response capture; assessor assignment; review workflow; audit execution and history | Schema foundation only |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
@@ -40,7 +40,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Engagement register with draft creation, client assignment, optional site selection and date validation.
 - Engagement detail page showing linked sites and selected framework versions.
 - Framework catalogue seeded with ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO metadata.
-- Standards library interface for edition registration and NIKO-authored assessment criteria.
+- Standards library interface for edition registration, source/licence/applicability metadata and NIKO-authored assessment criteria.\n- Standards governance migration 0003 adds review states, audit history and edition identity protection.\n- Standards UI supports submission, approval/activation by senior roles and retirement.
 
 ## Important limitations and release blockers
 
@@ -51,7 +51,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Do not use real client data until tenant isolation and access controls are tested.
 - Client/site edit and archive flows remain outstanding.\n- CRM contacts and activity are create/list only; edit/deactivate, contact verification, follow-up completion and audit events remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified.
+- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migration 0003 has been committed but is not yet applied or tested against Neon.
 - No secure evidence upload or private object-storage integration is complete.
 - Assessment, finding, corrective-action and report workflows are not yet end-to-end.
 
