@@ -34,6 +34,9 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const sectionLabels: Record<string, string> = { clients: "Clients & CRM", engagements: "Engagements", standards: "Standards library", assessments: "Assessments & audits" };
+  const routeParts = pathname.split("/").filter(Boolean);
+  const currentSection = routeParts[0] === "dashboard" ? "Overview" : sectionLabels[routeParts[0]] ?? "Workspace";
   const filtered = useMemo(() => groups.map(group => ({
     ...group,
     items: group.items.filter(item => item.label.toLowerCase().includes(query.toLowerCase())),
@@ -81,7 +84,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
         <header className="cms-topbar">
           <div className="cms-topbar-left">
             <button className="cms-icon-button cms-menu-trigger" aria-label="Open navigation" onClick={() => setOpen(true)}><Menu size={20}/></button>
-            <div className="cms-breadcrumb">NIKO CONSULT <span>/</span> <strong>{pathname === "/dashboard" ? "Overview" : pathname.split("/")[1]?.replaceAll("-", " ")}</strong></div>
+            <div className="cms-breadcrumb">NIKO CONSULT <span>/</span> <strong>{currentSection}</strong></div>
           </div>
           <div className="cms-topbar-right">
             <span className="cms-environment">DEVELOPMENT</span>
