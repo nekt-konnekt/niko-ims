@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { UserButton } from "@clerk/nextjs";
-import { Activity, ClipboardCheck, FileText, FolderKanban, Gauge, ShieldCheck, Users } from "lucide-react";
+import { Activity, BookOpenCheck, ClipboardCheck, FileText, FolderKanban, Gauge, ShieldCheck, Users } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
 
@@ -9,6 +9,7 @@ const navigation = [
   { label: "Overview", href: "/dashboard", icon: Gauge, active: true },
   { label: "Clients & Sites", href: "/clients", icon: Users },
   { label: "Engagements", href: "/engagements", icon: FolderKanban },
+  { label: "Standards Library", href: "/standards", icon: BookOpenCheck },
   { label: "Assessments", href: "#assessments", icon: ClipboardCheck },
   { label: "Evidence", href: "#evidence", icon: FileText },
   { label: "Findings & Actions", href: "#findings", icon: ShieldCheck },
