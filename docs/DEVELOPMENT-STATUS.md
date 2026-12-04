@@ -18,7 +18,7 @@ The application foundation and several first operational screens exist. The prod
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
 | Standards Library | Framework metadata; edition registration with source/licence/applicability details; NIKO criteria entry; draft → review → approval/activation → retirement; version governance audit log | Reconcile legacy active editions; richer requirement/question management; mapping and assessment snapshots; apply/test migration 0003 | Partial — governance workflow added |
-| Assessments & Audits | Assessment, response, review-related schema foundations | Assessment creation and scope; question sets; response capture; assessor assignment; review workflow; audit execution and history | Schema foundation only |
+| Assessments & Audits | Assessment register; engagement-based creation; automatic question loading from active editions; clause/question response capture; private assessor notes; progress; submit/return/approve review workflow; review-history and site-scope migration committed | Apply/test migrations 0002–0004; dynamic site scope; assessor assignment; evidence and findings integration; immutable snapshots; client release and end-to-end tests | Partial — first workflow committed |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
 | Reports & Analytics | Dashboard counts for engagements, sites, findings and actions | Report builder, templates, review/approval, immutable releases, exports and operational analytics | Dashboard metrics only |
@@ -51,9 +51,9 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Do not use real client data until tenant isolation and access controls are tested.
 - Client/site edit and archive flows remain outstanding.\n- CRM contacts and activity are create/list only; edit/deactivate, contact verification, follow-up completion and audit events remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migration 0003 has been committed but is not yet applied or tested against Neon.
+- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migrations 0002–0004 are committed but not yet applied to Neon.
 - No secure evidence upload or private object-storage integration is complete.
-- Assessment, finding, corrective-action and report workflows are not yet end-to-end.
+- Assessment first-pass workflow is committed but not yet build-tested or connected to evidence upload. Findings, corrective actions and report workflows are not yet end-to-end.
 
 ## Recommended delivery sequence
 
@@ -61,7 +61,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 2. **Finish Clients & CRM:** client/site maintenance, contact editing/verification, follow-up management and CRM audit history.
 3. **Finish Engagements:** editing, lifecycle, team assignments, scope and engagement activity.
 4. **Complete Standards Library:** controlled edition governance, scheme applicability and NIKO-authored assessment criteria.
-5. **Build Assessments & Audits:** create assessment, derive question set from selected editions, capture responses/evidence references, review and complete.
+5. **Build Assessments & Audits:** verify migrations and first workflow, then add evidence links, site/department scope, assessor assignments and immutable assessment snapshots.
 6. **Build Documents & Evidence:** private storage, upload lifecycle, metadata, versioning and reusable links.
 7. **Build Findings & Corrective Actions:** observation review, finding classification, recommendation, explicit release, action ownership, updates and verification.
 8. **Build Reports & Analytics:** draft from approved records, review, publish immutable report versions and operational dashboards.
