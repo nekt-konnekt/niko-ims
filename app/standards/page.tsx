@@ -7,7 +7,7 @@ import { createAssessmentCriterion, createFrameworkVersion, submitFrameworkVersi
 
 type Framework={id:string;code:string;name:string;owner_name:string|null;description:string|null;version_id:string|null;version_label:string|null;is_active:boolean|null;requirement_count:number;governance_status:string};
 export default async function StandardsPage(){
- if(!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
+ if(!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY || !process.env.DATABASE_URL) return <div className="mx-auto max-w-4xl space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-6"><h1 className="text-xl font-bold text-amber-950">Standards library is not connected</h1><p className="text-sm leading-6 text-amber-900">The preview environment is missing one or more required server configuration values. Configure NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY and DATABASE_URL for the development Preview environment, then redeploy. No credentials should be entered into this page.</p></div>;
  const workspace=await getCurrentWorkspace(); if(!workspace) redirect("/dashboard");
  const sql=getDb();
  const frameworks=await sql.query("SELECT f.id,f.code,f.name,f.owner_name,f.description,fv.id AS version_id,fv.version_label,fv.is_active,fv.governance_status,(SELECT count(*)::int FROM requirements r WHERE r.framework_version_id=fv.id) AS requirement_count FROM frameworks f LEFT JOIN framework_versions fv ON fv.framework_id=f.id ORDER BY f.code,fv.created_at DESC",[ ]) as Framework[];
