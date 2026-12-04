@@ -15,6 +15,9 @@ Updated: 2026-12-03
 - Operational site register per client, with workspace-scoped site creation.
 - Engagement register with draft creation, client assignment, optional site selection and date validation.
 - Engagement detail page showing linked sites and selected framework versions.
+- Framework catalogue seeded with ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO metadata.
+- Standards library interface for edition registration and NIKO-authored assessment criteria.
+- New framework editions remain inactive by default; requirement text is kept separate from NIKO guidance and must respect source licensing.
 - Engagement creation restricted to authorised NIKO CONSULT internal workspace roles; client/site/framework IDs are validated against database records.
 - Server actions derive workspace identity from the authenticated Clerk organisation; submitted client IDs are checked against that workspace before site creation.
 - Corrected Neon HTTP driver query result handling in workspace synchronisation and dashboard metrics.
@@ -38,7 +41,7 @@ Updated: 2026-12-03
 - Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
 - Client and site create/list/read flows are implemented; edit/archive flows remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework versions are not yet seeded/activated; engagement framework selection becomes available after the catalogue is configured.
+- Framework metadata is seeded, but controlled editions are not yet confirmed or activated; engagement framework selection becomes available after applicable editions are registered.
 - Evidence uploads, private object storage and controlled client release workflow remain to be built.
 
 ## Next execution sequence
@@ -48,7 +51,7 @@ Updated: 2026-12-03
 3. Implement server-side role and engagement authorization.
 4. Design and test database row security with a verified request-context strategy and cross-tenant negative tests.
 5. Complete engagement edit, status transitions, team assignments and client/site maintenance.
-6. Add framework/requirements seeding for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO using properly licensed source content.
+6. Confirm controlled editions and licences for each framework, then add NIKO-authored assessment criteria and approved licensed requirement references.
 7. Implement evidence storage and controlled approval/release workflow.
 8. Build assessments, findings, corrective actions and reports.
 
