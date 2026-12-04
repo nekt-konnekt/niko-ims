@@ -10,7 +10,7 @@ NIKO CONSULT Consulting Management System (NIKO CMS) is the working product name
 - **Clients & CRM** — client organisations, contacts, sites and relationship history.
 - **Engagements** — consulting projects, scope, delivery dates, teams and status.
 - **Assessments & Audits** — assessment plans, framework requirements, questions, responses, observations and review.
-- **Standards Library** — framework catalogue, controlled editions and NIKO-authored assessment guidance.
+- **Standards Library** — ISO 9001, ISO 14001, ISO 45001, optional client-specific IMS (only where the client has one), ISCC and RSPO; controlled editions and NIKO-authored assessment guidance.
 - **Documents & Evidence** — secure document storage, evidence capture, versioning and traceable links to assessments.
 - **Corrective Actions** — findings, recommendations, action ownership, updates and verification.
 - **Reports & Analytics** — reviewed reports, engagement performance and operational insight.
@@ -55,7 +55,7 @@ Use free tiers and open-source tooling for development where practical. Confirm 
 8. Reports & Analytics.
 9. Telegram notifications and client conversations.
 
-## Documentation
+## QHSE consulting delivery\n\nNIKO CMS supports NIKO CONSULT's consulting lifecycle from client onboarding and engagement planning through gap assessment, implementation support, internal audit, corrective action, readiness review, certification-body coordination and ongoing improvement. NIKO CONSULT does not issue certifications. See [QHSE Consulting Delivery](docs/modules/qhse-consulting-delivery.md).\n\n## Documentation
 
 - [Product requirements](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
