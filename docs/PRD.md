@@ -1,24 +1,31 @@
-# NIKO IMS — Product Requirements
+# NIKO CONSULT — Consulting Management System
+## Product Requirements Document
 
-**Status:** Initial product baseline  
+**Status:** Product baseline for MVP delivery  
 **Audience:** NIKO CONSULT product, design and engineering  
-**Release target:** MVP for controlled pilot
+**Release target:** Controlled consulting pilot
 
-## 1. Problem
+## 1. Product vision
 
-Management-system assessment work is spread across checklists, documents, photographs, notes, spreadsheets and reports. This makes it difficult to maintain a reliable relationship between a requirement, the evidence reviewed, the assessment conclusion and the corrective action that follows.
+One platform for managing the consulting business: client relationships, engagements, standards, assessments, evidence, findings, corrective actions, reports and operational insight.
 
-NIKO IMS will provide one structured workflow for consultants and client teams, with explicit controls over what remains internal and what is shared.
+NIKO CMS supports the work of consultants and client teams. It does not certify organisations, replace regulators or certification bodies, or make professional compliance decisions on behalf of consultants.
 
-## 2. Product outcome
+## 2. Product modules and outcomes
 
-A consultant can scope an engagement, assess requirements at one or more sites, capture evidence and observations, review and release findings, track corrective actions through verification, and produce a report whose conclusions can be traced to approved records.
+1. **Clients & CRM:** Maintain client organisations, contacts, sites, key relationships, interactions and follow-up activities.
+2. **Engagements:** Plan and manage consulting work, scope, sites, framework coverage, consultants, milestones and delivery status.
+3. **Assessments & Audits:** Plan assessments, execute questions against selected framework editions, capture responses and observations, and complete technical review.
+4. **Standards Library:** Maintain framework metadata, controlled editions, applicability and NIKO-authored assessment guidance.
+5. **Documents & Evidence:** Capture and manage controlled documents and evidence, with secure storage, version history and traceable links.
+6. **Corrective Actions:** Convert approved findings into owned actions, track updates and verify effectiveness/completion.
+7. **Reports & Analytics:** Produce reviewed, versioned reports and provide operational visibility into consulting delivery.
+8. **Telegram integration:** Send opt-in notifications and support client conversations through a bot. This is the final module after core operations are complete.
 
-## 3. Users
+## 3. Users and access contexts
 
 ### NIKO CONSULT
-- Super Administrator
-- NIKO Administrator
+- Owner / Administrator
 - Lead Consultant
 - Consultant
 - Technical Reviewer
@@ -26,13 +33,13 @@ A consultant can scope an engagement, assess requirements at one or more sites, 
 
 ### Client organisation
 - Client Administrator
-- QHSE Manager
+- QHSE / Management Representative
 - Department Manager
 - Action Owner
 - Document Contributor
 - Management Viewer
 
-Roles must be scoped to workspace and, where appropriate, engagement membership. Avoid relying on one global role per user.
+Roles must be scoped to workspace and, where appropriate, engagement membership. A single global role is insufficient.
 
 ## 4. Visibility model
 
@@ -42,42 +49,33 @@ Two distinct information spaces are required:
 
 **Client Approved:** records explicitly reviewed and released for client access, including approved findings, released evidence, agreed corrective actions, progress updates and published reports.
 
-Private information must never become client-visible by default. Release actions must record who released the record, when, its version or snapshot, and any later revocation. Client users may respond to findings and update assigned actions but cannot edit the original NIKO technical conclusion.
+Private information must never become client-visible by default. Release actions must record who released the record, when, and the version/snapshot released. Client users may respond to findings and update assigned actions but cannot edit the original NIKO technical conclusion.
 
-## 5. MVP functional requirements
+## 5. Core workflows
 
-1. Create and manage client organisations, sites, departments and engagements.
-2. Configure framework libraries and immutable, versioned framework editions.
-3. Scope frameworks and requirements to an engagement and site.
-4. Create assessments and record responses to assessment questions.
-5. Capture field observations with location/context, notes and attachments.
-6. Upload evidence and link one evidence record to multiple questions, requirements or findings.
-7. Keep preliminary observations distinct from formally classified findings.
-8. Allow a technical reviewer to approve, return or reject proposed findings.
-9. Release approved findings to the client workspace explicitly.
-10. Create corrective actions with owner, due date, status and update history.
-11. Verify completion with reviewer attribution and supporting evidence.
-12. Generate reports from approved and released records, with lead-consultant review.
-13. Maintain attributable audit history for important changes and release events.
-14. Enforce workspace, engagement and record-level access rules.
+### Client and CRM
+Create client → register contacts and sites → record interactions and commitments → assign relationship owner → schedule follow-up.
 
-## 6. Important workflows
+### Engagement delivery
+Create engagement → select client and sites → define scope and framework editions → assign delivery team → manage milestones and status.
 
-### Assessment
-Create engagement → select applicable framework versions → define sites and scope → assign consultants → complete assessment questions → attach evidence → submit for review.
+### Assessment and audit
+Create assessment → select engagement scope → generate question set from controlled framework editions → assign assessors → record responses and evidence references → review → complete.
 
 ### Observation and finding
 Capture private observation → link relevant requirements and evidence → technical review → classify as finding or other outcome → approve → explicitly release to client.
 
 ### Corrective action
-Assign action → client owner submits updates/evidence → NIKO reviewer verifies → close or return for further work. Preserve all updates and verification decisions.
+Assign action → client owner submits updates/evidence → NIKO reviewer verifies → close or return for further work. Preserve updates and verification decisions.
 
 ### Reporting
-Build draft from approved assessment data → lead consultant reviews → approve and release report → preserve the released report version.
+Build draft from approved records → lead consultant reviews → approve and release report → preserve released version.
 
-## 7. Framework scope
+### Telegram (last phase)
+Verified contact opts in and links bot → receive permitted notifications → exchange client messages with assigned consultants. The CMS remains the system of record.
 
-Initial framework families:
+## 6. Initial framework scope
+
 - ISO 9001
 - ISO 14001
 - ISO 45001
@@ -89,10 +87,10 @@ Do not treat ISCC or RSPO as one universal checklist. Configure the applicable s
 
 Respect copyright and licensing. Store only requirement text NIKO is permitted to reproduce; distinguish source text from NIKO interpretations and assessment questions.
 
-## 8. Non-functional requirements
+## 7. Non-functional requirements
 
 - Strong tenant and engagement isolation.
-- Server-enforced permissions; never rely on hiding UI controls alone.
+- Server-enforced permissions; hiding UI controls is not authorisation.
 - Private object storage with short-lived authorised access.
 - Append-only or otherwise tamper-evident audit history.
 - No destructive overwrite of historical evidence, report releases or assessment conclusions.
@@ -101,7 +99,7 @@ Respect copyright and licensing. Store only requirement text NIKO is permitted t
 - Backups and tested restore procedures before commercial use.
 - Provider integrations abstracted enough to support migration.
 
-## 9. Out of scope for MVP
+## 8. Out of scope for MVP
 
 - Automated certification or compliance declarations.
 - AI-generated final findings without consultant approval.
@@ -110,19 +108,22 @@ Respect copyright and licensing. Store only requirement text NIKO is permitted t
 - Native mobile applications.
 - Full offline assessment mode.
 - AI-assisted document retrieval and report drafting.
+- Telegram integration before core module completion.
 
-## 10. MVP acceptance checks
+## 9. MVP acceptance checks
 
-- Create a Wilmar engagement and add Biase Plantation, Eyop Plantation and Calaro Mill.
-- Configure applicable framework versions and assessment questions.
+- Create and maintain a client, its contacts and sites.
+- Create an engagement, assign a team and define scope.
+- Configure applicable framework editions and assessment guidance.
 - Complete an assessment from a mobile browser.
 - Upload a photograph or document and link it to multiple requirements.
-- Save a private observation and verify that client users cannot access it.
-- Approve and release a finding and verify that the client can see it.
+- Save a private observation and verify client users cannot access it.
+- Approve and release a finding and verify the client can see it.
 - Assign a corrective action, submit a client update and verify it as NIKO.
 - Generate a report from approved records and preserve its released version.
-- Confirm the audit history identifies the actor and timestamp for key events.
+- Confirm audit history identifies actor and timestamp for key events.
+- Verify cross-workspace access is denied.
 
-## 11. Pilot success criteria
+## 10. Pilot success
 
-The pilot should demonstrate that consultants can complete an end-to-end assessment with less fragmented record keeping, that client visibility is correctly controlled, and that every released finding and action can be traced to its source evidence and requirement. Define measurable time and adoption targets with the pilot team before evaluating success.
+The pilot should demonstrate that consultants can manage the consulting lifecycle with less fragmented record keeping, that client visibility is correctly controlled, and that every released finding and action can be traced to its source evidence and requirement. Define measurable time and adoption targets with the pilot team before evaluating success.
