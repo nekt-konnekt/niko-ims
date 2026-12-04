@@ -15,7 +15,7 @@ The application foundation and several first operational screens exist. The prod
 | Module | Current implementation | Remaining work | Status |
 |---|---|---|---|
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
-| Clients & CRM | Workspace-scoped client register/create/list and client profile; site register/create/list | Client editing/archive; contact records; CRM activity, notes, follow-ups and relationship history | Partial |
+| Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
 | Standards Library | Six framework metadata records; edition registration; NIKO-authored criteria entry; inactive-by-default editions | Confirm controlled edition, scheme/scope, source permissions and applicability; improve criterion/question management and version governance | Partial |
 | Assessments & Audits | Assessment, response, review-related schema foundations | Assessment creation and scope; question sets; response capture; assessor assignment; review workflow; audit execution and history | Schema foundation only |
@@ -49,7 +49,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Role mapping is basic; fine-grained permissions and engagement membership enforcement need work.
 - Database row-level security (RLS), cross-tenant negative tests and comprehensive authorisation enforcement are not implemented.
 - Do not use real client data until tenant isolation and access controls are tested.
-- Client/site edit and archive flows remain outstanding.
+- Client/site edit and archive flows remain outstanding.\n- CRM contacts and activity are create/list only; edit/deactivate, contact verification, follow-up completion and audit events remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
 - Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified.
 - No secure evidence upload or private object-storage integration is complete.
@@ -58,7 +58,7 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 ## Recommended delivery sequence
 
 1. **Stabilise the foundation:** install, lint, typecheck, build; verify Clerk sign-in; define roles and server-side access policies; implement RLS and cross-tenant tests.
-2. **Finish Clients & CRM:** client/site maintenance, contacts and relationship activity.
+2. **Finish Clients & CRM:** client/site maintenance, contact editing/verification, follow-up management and CRM audit history.
 3. **Finish Engagements:** editing, lifecycle, team assignments, scope and engagement activity.
 4. **Complete Standards Library:** controlled edition governance, scheme applicability and NIKO-authored assessment criteria.
 5. **Build Assessments & Audits:** create assessment, derive question set from selected editions, capture responses/evidence references, review and complete.
