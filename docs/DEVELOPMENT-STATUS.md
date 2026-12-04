@@ -17,7 +17,7 @@ The application foundation and several first operational screens exist. The prod
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
-| Standards Library | Framework metadata; edition registration with source/licence/applicability details; NIKO criteria entry; draft → review → approval/activation → retirement; version governance audit log | Reconcile legacy active editions; richer requirement/question management; mapping and assessment snapshots; apply/test migration 0003 | Partial — governance workflow added |
+| Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring | Draft edit/deactivation; bulk import; framework mappings; formal review reminders; assessment snapshots; end-to-end tests | Partial — first clause/question workspace committed |
 | Assessments & Audits | Assessment register; engagement-based creation; automatic question loading from active editions; clause/question response capture; private assessor notes; progress; submit/return/approve review workflow; review-history and site-scope migration committed | Apply/test migrations 0002–0004; dynamic site scope; assessor assignment; evidence and findings integration; immutable snapshots; client release and end-to-end tests | Partial — first workflow committed |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
@@ -44,18 +44,18 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 
 ## Neon development database check (2026-12-04)
 
-The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), branch `development`. A read-only inspection confirms the core schema tables from migration 0001 are present. The following are currently absent: `client_contacts` (0002), `framework_version_audit` (0003), `assessment_sites` and `assessment_review_events` (0004). The six framework metadata records exist, but there are zero framework editions, zero assessment questions and zero workspace rows. Therefore the new CRM, edition governance and assessment workflows cannot yet run against this database. Apply migrations 0002, 0003 and 0004 in order after reviewing and testing them; then register and approve controlled editions and author NIKO assessment questions. No migration has been applied during this check.
+The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), branch `development`. Migrations 0002, 0003 and 0004 were tested on a temporary branch and then applied to `development`. Read-only verification confirmed the CRM contacts/activity tables, framework governance fields and audit table, assessment site/review tables, review columns and identity-protection trigger. The six framework metadata records exist, but there are zero framework editions, zero assessment questions and zero workspace rows. The migrations were applied through direct SQL transactions; a migration-history ledger has not yet been added.
 
 ## Important limitations and release blockers
 
-- No local install, lint, typecheck or production build has been verified in this development pass.
+- No local install, lint, typecheck or production build has yet been verified for the latest Standards Library and assessment changes.
 - Clerk development keys and successful end-to-end sign-in/organisation sync have not been demonstrated here.
 - Role mapping is basic; fine-grained permissions and engagement membership enforcement need work.
 - Database row-level security (RLS), cross-tenant negative tests and comprehensive authorisation enforcement are not implemented.
 - Do not use real client data until tenant isolation and access controls are tested.
 - Client/site edit and archive flows remain outstanding.\n- CRM contacts and activity are create/list only; edit/deactivate, contact verification, follow-up completion and audit events remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migrations 0002–0004 are committed but not yet applied to Neon.
+- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified. Migrations 0002–0004 are applied to the development branch, but the migration ledger and automated migration runner are still outstanding.
 - No secure evidence upload or private object-storage integration is complete.
 - Assessment first-pass workflow is committed but not yet build-tested or connected to evidence upload. Findings, corrective actions and report workflows are not yet end-to-end.
 
@@ -64,7 +64,7 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 1. **Stabilise the foundation:** install, lint, typecheck, build; verify Clerk sign-in; define roles and server-side access policies; implement RLS and cross-tenant tests.
 2. **Finish Clients & CRM:** client/site maintenance, contact editing/verification, follow-up management and CRM audit history.
 3. **Finish Engagements:** editing, lifecycle, team assignments, scope and engagement activity.
-4. **Complete Standards Library:** controlled edition governance, scheme applicability and NIKO-authored assessment criteria.
+4. **Complete Standards Library:** finish draft editing/deactivation, import tooling, edition snapshots and controlled edition verification.
 5. **Build Assessments & Audits:** verify migrations and first workflow, then add evidence links, site/department scope, assessor assignments and immutable assessment snapshots.
 6. **Build Documents & Evidence:** private storage, upload lifecycle, metadata, versioning and reusable links.
 7. **Build Findings & Corrective Actions:** observation review, finding classification, recommendation, explicit release, action ownership, updates and verification.
