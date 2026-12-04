@@ -21,12 +21,17 @@ export async function createFrameworkVersion(formData:FormData) {
   const frameworkId=value(formData.get("framework_id"));
   const versionLabel=value(formData.get("version_label"));
   const sourceReference=value(formData.get("source_reference"))||null;
+  const licenceBasis=value(formData.get("licence_basis"));
+  const applicabilityNotes=value(formData.get("applicability_notes"));
   if(!/^[0-9a-f-]{36}$/i.test(frameworkId)) throw new Error("Select a valid framework.");
   if(versionLabel.length<2||versionLabel.length>100) throw new Error("Enter a valid edition or version label.");
-  if(sourceReference && sourceReference.length>500) throw new Error("Source reference is too long.");
+  if(!sourceReference || sourceReference.length>500) throw new Error("A source reference of 500 characters or fewer is required.");
+  if(licenceBasis.length<3 || licenceBasis.length>1000) throw new Error("Document the licence or permission basis (maximum 1,000 characters).");
+  if(applicabilityNotes.length<3 || applicabilityNotes.length>2000) throw new Error("Document edition applicability (maximum 2,000 characters).");
   const sql=getDb();
-  const result=await sql.query("INSERT INTO framework_versions (framework_id,version_label,source_reference,is_active) VALUES ($1,$2,$3,false) ON CONFLICT (framework_id,version_label) DO NOTHING RETURNING id",[frameworkId,versionLabel,sourceReference]);
+  const result=await sql.query("INSERT INTO framework_versions (framework_id,version_label,source_reference,licence_basis,applicability_notes,is_active) VALUES ($1,$2,$3,$4,$5,false) ON CONFLICT (framework_id,version_label) DO NOTHING RETURNING id",[frameworkId,versionLabel,sourceReference,licenceBasis,applicabilityNotes]);
   if(!result.length) throw new Error("That version label already exists for this framework.");
+  await recordVersionAudit(sql, result[0].id, "created");
   redirect("/standards");
 }
 
