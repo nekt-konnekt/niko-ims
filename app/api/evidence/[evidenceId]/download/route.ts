@@ -21,6 +21,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ evi
   ) as Array<{object_key:string;original_filename:string;content_type:string}>;
   if (!rows.length) return NextResponse.json({ error: "Evidence not found." }, { status: 404 });
   const { client,bucket } = getR2Config();
+  const actorRows = await sql.query("SELECT id FROM app_users WHERE clerk_user_id=$1 LIMIT 1",[session.userId]);
+  await sql.query("INSERT INTO audit_logs (workspace_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES ($1,$2,$3,$4,$5,$6::jsonb)",[workspace.workspaceId,actorRows[0]?.id??null,"evidence_download_link_issued","evidence",evidenceId,JSON.stringify({filename:rows[0].original_filename})]);
   const url = await getSignedUrl(client,new GetObjectCommand({
     Bucket:bucket,Key:rows[0].object_key,
     ResponseContentDisposition:`attachment; filename="${safeFilename(rows[0].original_filename)}"`,
