@@ -115,3 +115,14 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - The development preview branch has this variable set to the verified NIKO CONSULT development organisation ID. Other organisations default to client workspace classification.
 - The identifier is a non-secret configuration value. Configure the matching trusted organisation ID separately for each Clerk instance/environment before enabling internal team access there.
 - This change supersedes the earlier slug-prefix classification described in prior notes.
+
+
+## NIKO CMS workspace UI refresh (2026-12-04)
+
+- The supplied Clerk dashboard screenshots are the visual reference for NIKO CMS navigation and overview.
+- Added a branded workspace shell with NIKO CONSULT identity, Clerk organisation switcher, module search, grouped navigation, account controls and a responsive mobile drawer.
+- Reworked the overview into business metric cards, quick links to core modules, workspace identity/access summary and delivery-attention indicators.
+- Clerk remains the authentication and organisation-management provider; the application interface is branded and structured as NIKO CMS.
+- Initial navigation groups: Workspace; Consulting operations; Quality & delivery; Administration.
+- Documents & Evidence, Findings & Actions, Reports & Analytics and Workspace Settings are visible as planned modules but marked Later until their routes are implemented.
+- This is the first UI pass on the overview route. Existing module routes still need to be brought into the shared shell for a consistent experience.
