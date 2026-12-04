@@ -125,4 +125,4 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Clerk remains the authentication and organisation-management provider; the application interface is branded and structured as NIKO CMS.
 - Initial navigation groups: Workspace; Consulting operations; Quality & delivery; Administration.
 - Documents & Evidence, Findings & Actions, Reports & Analytics and Workspace Settings are visible as planned modules but marked Later until their routes are implemented.
-- This is the first UI pass on the overview route. Existing module routes still need to be brought into the shared shell for a consistent experience.
+- The shared shell is mounted across dashboard, clients, engagements, standards and assessments routes; existing module page headers are suppressed so the navigation remains consistent.
