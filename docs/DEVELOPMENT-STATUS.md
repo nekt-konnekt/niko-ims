@@ -99,3 +99,11 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Use synthetic client records for demonstrations. Do not load Wilmar records, site photos or other confidential client data.
 
 - A `development` Git branch was created from the reviewed `main` state on 2026-12-04. Use it for ongoing feature development; pushes to it should create Vercel Preview deployments, while `main` remains the production branch.
+
+
+## Workspace role-mapping hardening (2026-12-04)
+
+- `lib/workspace.ts` now preserves recognised Clerk organisation roles (`owner`, `admin`, `lead_consultant`, `consultant`, `reviewer`, `client_manager`, `action_owner`, `viewer`) when synchronising workspace membership.
+- Default Clerk `org:member` remains `consultant` for NIKO's internal organisation and `viewer` for client organisations.
+- Unknown Clerk roles now fail closed to `viewer` instead of being implicitly granted consultant permissions in the internal workspace.
+- This is code-side hardening; verify Clerk custom role identifiers match the documented suffixes in the NIKO IMS Clerk instance before inviting production users.
