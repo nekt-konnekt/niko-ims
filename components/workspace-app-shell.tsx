@@ -85,7 +85,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
           </div>
           <div className="cms-topbar-right">
             <span className="cms-environment">DEVELOPMENT</span>
-            {clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>}
+            {clerkEnabled ? <UserButton/> : <span className="cms-avatar-placeholder">N</span>}
           </div>
         </header>
         <main className="cms-page-content">{children}</main>
