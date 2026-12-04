@@ -24,7 +24,9 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
   const email = user.primaryEmailAddress?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? null;
   const displayName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || email || "NIKO IMS user";
   const clerkRole = session.orgRole ?? "org:member";
-  const kind = organization.slug === "niko-consult" || organization.slug.startsWith("niko-consult-") ? "internal" : "client";
+  // Internal access is tied to a trusted Clerk organisation ID, never a user-controlled name or slug.
+  const internalOrganizationId = process.env.NIKO_INTERNAL_CLERK_ORGANIZATION_ID;
+  const kind = internalOrganizationId && organization.id === internalOrganizationId ? "internal" : "client";
   // Preserve explicit Clerk organisation roles. Unknown roles fail closed to viewer.
   // Default org:member is consultant for NIKO staff and viewer for client users.
   const roleName = clerkRole.replace(/^org:/, "");
