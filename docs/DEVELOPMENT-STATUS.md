@@ -16,7 +16,7 @@ The application foundation and several first operational screens exist. The prod
 |---|---|---|---|
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
-| Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
+| Engagements | Create/list/detail; client and site association; framework-version selection; scope/objectives/priority editing; milestone and deliverable creation; engagement activity history | Edit/archive; lifecycle transitions; team assignments; consultant allocation; deliverable review/status updates; automated tests | Partial — engagement workspace increment added |
 | Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring, editing, question deactivation and requirement deactivation with governance history | Bulk import; framework mappings; formal review reminders; immutable assessment snapshots; end-to-end tests and controlled edition population | Partial — authoring workspace incremented; content not yet assessment-ready |
 | Assessments & Audits | Assessment register and setup; question/response capture; private assessor notes; progress; submit/return/approve review workflow; site scope; response-linked internal observations, draft findings and recommendations | Assessor assignment; secure evidence upload/linking; finding review and explicit client release; immutable snapshots; RLS and end-to-end tests | Partial — assessment-to-finding vertical slice added |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
@@ -176,3 +176,12 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added migration 0007 so the WIMS-to-IMS correction is repeatable in database setup.
 - Added `docs/modules/qhse-consulting-delivery.md` defining the client consulting lifecycle, supported frameworks/schemes, product boundaries and engagement-management acceptance criteria.
 - Supported framework/scheme catalogue: ISO 9001, ISO 14001, ISO 45001, optional client-specific IMS, ISCC and RSPO.
+
+
+## Engagement workspace increment (2026-12-04)
+
+- Added the engagement detail workspace at `app/engagements/[id]/page.tsx`, with workspace-scoped engagement/client lookup, scope and objectives editor, priority, selected controlled framework editions, linked sites, milestones, deliverables and recent activity.
+- Added server actions for scope/objectives/priority updates, milestone creation and deliverable creation. Each action requires an authenticated internal workspace editor and verifies engagement membership in the active workspace.
+- Added engagement activity records for scope changes, milestone additions and deliverable additions.
+- The scheme display remains extensible: ISO standards, ISCC, RSPO and administrator-added certification schemes can be associated through framework editions; client IMS remains optional.
+- GitHub Actions returned no push workflow runs for this latest commit at the time of checking. Build, lint, typecheck and deployed preview verification remain outstanding; do not treat this increment as CI-verified.
