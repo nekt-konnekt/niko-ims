@@ -3,9 +3,9 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NIKO IMS",
+  title: "NIKO CONSULT Management System",
   description:
-    "Integrated Management System assessment and compliance workspace for NIKO CONSULT and its clients.",
+    "Consulting management workspace for NIKO CONSULT, its consultants and client organisations.",
 };
 
 export default function RootLayout({
