@@ -126,3 +126,12 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Initial navigation groups: Workspace; Consulting operations; Quality & delivery; Administration.
 - Documents & Evidence, Findings & Actions, Reports & Analytics and Workspace Settings are visible as planned modules but marked Later until their routes are implemented.
 - The shared shell is mounted across dashboard, clients, engagements, standards and assessments routes; existing module page headers are suppressed so the navigation remains consistent.
+
+
+## Operational module UI consistency pass (2026-12-04)
+
+- Standardised the shared shell breadcrumb labels for Clients & CRM, Engagements, Standards Library and Assessments & Audits.
+- Normalised the existing module pages to render inside the shared shell content area rather than keeping their legacy full-page background, duplicated top headers and nested page padding.
+- Added shared styling for module cards, form controls, focus states and small-screen layouts while retaining the existing server actions and workspace-scoped data queries.
+- This is a presentation and navigation consistency pass; it does not claim that the remaining edit/archive, evidence, corrective-action, reporting or role-hardening workflows are complete.
+- Verification required: Vercel production build and GitHub CI after this commit; then manually exercise each module route with an authenticated internal workspace and a client workspace.
