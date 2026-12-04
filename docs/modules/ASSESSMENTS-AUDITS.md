@@ -1,15 +1,15 @@
 # Assessments & Audits — NIKO CMS Module Guide
 
-**Implementation status:** Schema foundation  
+**Implementation status:** First execution workflow committed; database prerequisites not yet applied to Neon  
 **Purpose:** Developer handover and delivery guide
 
 ## Current implementation
 
-Migration 0001 includes assessment and response structures and links responses to framework questions. A complete assessment UI and execution workflow have not yet been implemented.
+Migration 0001 provides assessment and response tables. The first UI increment adds an assessment register, engagement-based setup, question/response workspace, progress calculation, private assessor notes, submit-for-review, return-for-changes and approval. Each NIKO assessment criterion now also creates one linked assessment question. Migration 0004 adds optional site scope and review-event history.
 
 ## Required implementation
 
-Build assessment creation from an engagement and its selected framework editions; define site/department scope; generate or select question sets; assign lead assessor and contributors; capture status, response, evidence reference and private assessor notes; support not assessed/conforming/partially conforming/nonconforming/not applicable/opportunity; add review, return and completion workflow; preserve history.
+Still required: assessment site selector filtered dynamically by selected engagement; department-level scope; assessor/team assignment; evidence upload/linking; observations and findings from responses; immutable completed snapshots and controlled reopening; stronger permission matrix and audit coverage; client-safe released views.
 
 ## Security and data rules
 
@@ -17,7 +17,7 @@ Validate that assessment, engagement, framework version, requirement and questio
 
 ## Acceptance criteria
 
-A consultant can plan an assessment, execute it on desktop/mobile, save progress, attach evidence, submit for review and complete it. A reviewer can return or approve it. A client cannot access private assessment notes.
+An internal consultant can create an assessment from an eligible engagement, capture a response for each loaded question, save internal assessor notes, submit a complete assessment for review, and receive reviewer feedback or approval. Client workspaces are currently denied access to this internal assessment screen. Evidence capture, site-filtered scope and full end-to-end verification remain outstanding.
 
 ## Delivery note
 
