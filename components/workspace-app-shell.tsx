@@ -74,7 +74,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
         </nav>
         <div className="cms-sidebar-foot">
           <div className="cms-security-mark"><ShieldCheck size={16}/><span>Workspace protected</span></div>
-          <div className="cms-user-row">{clerkEnabled ? {clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>} : <span className="cms-avatar-placeholder">N</span>}<span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
+          <div className="cms-user-row">{clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>}<span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
         </div>
       </aside>
       <div className="cms-main">
@@ -85,7 +85,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
           </div>
           <div className="cms-topbar-right">
             <span className="cms-environment">DEVELOPMENT</span>
-            <UserButton afterSignOutUrl="/sign-in"/>
+            {clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>}
           </div>
         </header>
         <main className="cms-page-content">{children}</main>
