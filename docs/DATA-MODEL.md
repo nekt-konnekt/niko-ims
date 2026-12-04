@@ -1,6 +1,6 @@
-# NIKO IMS — Data Model and Security
+# NIKO CONSULT — Data Model and Security
 
-**Status:** Logical model; not a production migration or final SQL schema.
+**Status:** Logical model plus development schema at `db/migrations/0001_core_schema.sql`. This is not a production security sign-off.
 
 ## 1. Modelling rules
 
@@ -9,82 +9,42 @@
 - Use immutable framework versions and preserve the version used by each assessment.
 - Preserve evidence, document and report history rather than overwriting prior versions.
 - Use database constraints to prevent records from different workspaces or engagements being linked accidentally.
+- Enforce authorisation in server-side operations and at the database layer where practical.
 
-## 2. Logical entities
+## 2. Schema areas present in migration 0001
 
-### Identity and tenancy
-- `workspaces`
-- `users`
-- `workspace_members`
-- `roles`
-- `permissions`
-- `member_roles`
-- `engagement_members`
+The current migration defines structures for:
+- Identity and tenancy: `workspaces`, `app_users`, `workspace_members`
+- Client and engagement: `clients`, `sites`, `departments`, `engagements`, `engagement_sites`, `engagement_members`
+- Framework library: `frameworks`, `framework_versions`, `requirements`, `assessment_questions`, `engagement_frameworks`
+- Assessment: `assessments`, `assessment_responses`
+- Evidence: `evidence`, `evidence_files`, `response_evidence`, `observation_evidence`, `finding_evidence`
+- Findings and actions: `observations`, `findings`, `finding_requirements`, `corrective_actions`, `action_updates`, `action_verifications`
+- Governance: `record_releases`, `audit_logs`
 
-### Client and engagement
-- `clients`
-- `sites`
-- `departments`
-- `engagements`
+The presence of a table means only that a schema foundation exists. It does not mean a complete UI, service, permission model or workflow has been implemented.
 
-### Framework library
-- `frameworks`
-- `framework_versions`
-- `requirements`
-- `assessment_questions`
-- `requirement_relationships`
+## 3. Additional domain capabilities still required
 
-### Assessment
-- `assessments`
-- `assessment_scopes`
-- `assessment_responses`
-- `assessment_reviews`
+The product requirements also call for client contacts and CRM activity, richer engagement milestones and assignments, document records and versions, recommendations, assessment reviews, report records/releases, analytics and communication preferences. Inspect the live schema and migration history before introducing these structures; do not assume they already exist.
 
-### Evidence and documents
-- `evidence`
-- `evidence_files`
-- `evidence_links`
-- `documents`
-- `document_versions`
-- `document_extractions`
-
-### Findings and corrective actions
-- `observations`
-- `findings`
-- `finding_requirements`
-- `recommendations`
-- `corrective_actions`
-- `action_updates`
-- `action_verifications`
-
-### Risk, reporting and governance
-- `risks`
-- `risk_controls`
-- `risk_assessments`
-- `reports`
-- `report_releases`
-- `record_releases`
-- `audit_logs`
-- `comments`
-- `notifications`
-
-## 3. Key relationships
+## 4. Key relationships
 
 - A workspace contains members and client records.
 - A client can have multiple sites and engagements.
-- An engagement has members, a defined scope and one or more selected framework versions.
+- An engagement has members, a defined scope and selected framework versions.
 - A framework version contains requirements; requirements may have assessment questions.
 - An assessment is tied to an engagement and the exact framework versions in scope.
 - Assessment responses reference questions and can link to reusable evidence records.
-- Evidence can be linked to multiple requirements, questions, observations or findings.
+- Evidence can be linked to multiple responses, observations or findings.
 - An observation may be reviewed and classified as a finding; it is not automatically a nonconformity.
-- Findings can link to multiple requirements and lead to recommendations and corrective actions.
-- Corrective actions have attributable updates and one or more verification events.
-- Reports are assembled from approved records and released as preserved versions.
+- Findings can link to requirements and lead to corrective actions.
+- Corrective actions have attributable updates and verification events.
+- Reports should be assembled from approved records and released as preserved versions.
 
-## 4. Visibility and lifecycle
+## 5. Visibility and lifecycle
 
-Use explicit visibility states, for example:
+Use explicit visibility states:
 - `internal_draft`
 - `internal_review`
 - `approved_for_release`
@@ -95,30 +55,25 @@ The exact state machine should be defined per record type. A state field alone i
 
 Client queries must return only records explicitly released to that client/engagement. Internal notes and drafts must be denied by default. A client response or action update is a separate record and must not mutate the original consultant conclusion.
 
-## 5. Integrity and isolation requirements
+## 6. Integrity and isolation requirements
 
 - Include `workspace_id` on tenant-owned records where practical.
 - Include `engagement_id` on engagement-scoped records.
-- Use composite unique constraints and foreign keys such as `(workspace_id, id)` and `(engagement_id, id)` to enforce scope consistency.
+- Use composite unique constraints and foreign keys such as `(workspace_id, id)` to enforce scope consistency.
 - Validate that referenced sites belong to the same client/workspace as the engagement.
 - Ensure evidence links cannot connect records from unrelated engagements unless an explicit shared-evidence policy permits it.
 - Index common access paths: workspace, engagement, site, status, owner, due date and framework requirement.
-- Handle nullable uniqueness deliberately; ordinary PostgreSQL UNIQUE constraints treat NULL values as distinct unless configured otherwise.
+- Handle nullable uniqueness deliberately.
 - Use database transactions for approval/release and corrective-action verification workflows.
 
-## 6. Audit requirements
+## 7. Audit requirements
 
-Audit events should capture:
-- Actor and effective role
-- Workspace and engagement context
-- Entity type and entity identifier
-- Action performed
-- Timestamp
-- Relevant before/after metadata, avoiding unnecessary sensitive content
-- Correlation/request identifier where useful
+Audit events should capture actor, effective role, workspace and engagement context, entity type and identifier, action, timestamp, relevant before/after metadata and request/correlation identifier. Avoid unnecessary sensitive content.
 
 Application users should not be able to update or delete audit history through ordinary application flows. Record releases, revocations, framework changes, role changes, approvals, verification decisions and report publication.
 
-## 7. Implementation warning
+## 8. Security implementation warning
 
-This document describes the intended domain model. It is not ready to be applied directly to a production database. Before migrations are written, produce a reviewed ERD and schema with exact data types, deletion policies, composite constraints, indexes, row-level security policies, transaction boundaries and automated cross-tenant security tests.
+Migration 0001 explicitly defers RLS until a server-side request-context strategy is wired. RLS and comprehensive cross-tenant negative tests remain outstanding according to the current development status. Do not treat composite foreign keys alone as complete tenant security.
+
+Before production, review exact data types, deletion policies, composite constraints, indexes, RLS policies, transaction boundaries, audit immutability and automated cross-tenant tests.
