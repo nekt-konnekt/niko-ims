@@ -17,7 +17,7 @@ The application foundation and several first operational screens exist. The prod
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
-| Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring, editing and question deactivation | Requirement deactivation; bulk import; framework mappings; formal review reminders; immutable assessment snapshots; end-to-end tests and controlled edition population | Partial — authoring workspace committed; content not yet assessment-ready |
+| Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring, editing, question deactivation and requirement deactivation with governance history | Bulk import; framework mappings; formal review reminders; immutable assessment snapshots; end-to-end tests and controlled edition population | Partial — authoring workspace incremented; content not yet assessment-ready |
 | Assessments & Audits | Assessment register and setup; question/response capture; private assessor notes; progress; submit/return/approve review workflow; site scope; response-linked internal observations, draft findings and recommendations | Assessor assignment; secure evidence upload/linking; finding review and explicit client release; immutable snapshots; RLS and end-to-end tests | Partial — assessment-to-finding vertical slice added |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
@@ -158,3 +158,12 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Enabled the Findings & Actions workspace navigation route.
 - No client release or client portal workflow is implemented; all records remain internal drafts. Client-side action ownership, evidence submission and immutable release snapshots remain future work.
 - Validate CI/build and manually test all role transitions and workspace isolation before treating this module as complete.
+
+
+## Standards Library — requirement lifecycle increment (2026-12-04)
+
+- Added migration 0006 to introduce a non-destructive `requirements.is_active` flag and an index for edition/lifecycle ordering.
+- Applied the migration to the Neon development branch and verified the existing framework catalogue remains unchanged.
+- Added a server action to deactivate requirements only within inactive draft editions; the action records a framework-version governance event and does not delete clause/question history.
+- Updated the edition detail UI to show requirement state, prevent adding or editing questions on inactive requirements, and allow authorised internal editors to deactivate active draft requirements.
+- This change is committed to the `development` branch. CI and preview build verification are still required before treating the increment as complete.
