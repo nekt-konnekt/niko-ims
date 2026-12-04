@@ -4,7 +4,7 @@ import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
-import { getR2Config } from "@/lib/r2";
+import { getR2Config, safeFilename } from "@/lib/r2";
 
 export const runtime = "nodejs";
 export async function GET(_request: Request, { params }: { params: Promise<{ evidenceId: string }> }) {
@@ -23,7 +23,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ evi
   const { client,bucket } = getR2Config();
   const url = await getSignedUrl(client,new GetObjectCommand({
     Bucket:bucket,Key:rows[0].object_key,
-    ResponseContentDisposition:`attachment; filename="${rows[0].original_filename.replace(/["\\\\\\r\\n]/g,"_")}"`,
+    ResponseContentDisposition:`attachment; filename="${safeFilename(rows[0].original_filename)}"`,
     ResponseContentType:rows[0].content_type,
   }),{expiresIn:60});
   return NextResponse.redirect(url);
