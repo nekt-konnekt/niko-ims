@@ -132,6 +132,7 @@ const TEAM_MANAGERS = new Set(["owner", "admin", "lead_consultant"]);
 export async function assignEngagementMember(formData: FormData) {
   const id = clean(formData.get("engagement_id"));
   const { workspace, sql } = await requireEngagement(id);
+  if (!TEAM_MANAGERS.has(workspace.role)) throw new Error("Only workspace owners, admins and lead consultants can manage the engagement team.");
   const userId = clean(formData.get("user_id"));
   const role = clean(formData.get("engagement_role"));
   if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Select a valid team member.");
@@ -159,6 +160,7 @@ export async function assignEngagementMember(formData: FormData) {
 export async function removeEngagementMember(formData: FormData) {
   const id = clean(formData.get("engagement_id"));
   const { workspace, sql } = await requireEngagement(id);
+  if (!TEAM_MANAGERS.has(workspace.role)) throw new Error("Only workspace owners, admins and lead consultants can manage the engagement team.");
   const userId = clean(formData.get("user_id"));
   if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Select a valid team member.");
   const removed = await sql.query(
