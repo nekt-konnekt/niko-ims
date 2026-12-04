@@ -1,6 +1,6 @@
 # NIKO CONSULT — Development Status
 
-Updated: 2026-12-04 (CI verification follow-up)  
+Updated: 2026-12-04 (CI fixes and first Vercel deployment)  
 Product: NIKO CONSULT Consulting Management System (NIKO CMS)  
 Repository: `nekt-konnekt/niko-ims`
 
@@ -48,8 +48,8 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 
 ## Important limitations and release blockers
 
-- GitHub Actions run 47327868809: dependency installation passed and lint passed (two non-blocking unused-import warnings). TypeScript checking failed in `app/dashboard/page.tsx`, `lib/auth.ts`, the engagement pages and `app/standards/page.tsx`; production build was skipped. Fix these before adding more feature work.
-- Clerk development keys and successful end-to-end sign-in/organisation sync have not been demonstrated here.
+- GitHub Actions run 47330029853 on commit `f57bca73dfb3c75fb95732a7a60c6e2081ee74d9`: dependency installation, lint, TypeScript checking and production build all passed. The previous auth and Neon result typing errors were corrected; unused-import warnings were cleaned up.
+- Clerk development keys and successful end-to-end sign-in/organisation sync have not been demonstrated in the deployed environment. Add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` and `DATABASE_URL` to Vercel project environments; do not send secrets in chat or commit them.
 - Role mapping is basic; fine-grained permissions and engagement membership enforcement need work.
 - Database row-level security (RLS), cross-tenant negative tests and comprehensive authorisation enforcement are not implemented.
 - Do not use real client data until tenant isolation and access controls are tested.
@@ -87,3 +87,13 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 ## Development data policy
 
 Use synthetic data only. Do not upload Wilmar's real assessment records, site photographs, internal documents or personal data until access controls, storage security and retention rules have been reviewed.
+
+
+## Vercel deployment
+
+- Vercel project `niko-ims` was created under the Nekt-Konnekt team and linked to GitHub repository `nekt-konnekt/niko-ims`.
+- Project ID: `prj_E1zFGh7ULpsS7XBbrIhw08G7eQ4U`; production branch: `main`.
+- Initial deployment ID: `dpl_CiqfdQSbHmA7MPT3AosKadidANyP`, built from commit `f57bca73dfb3c75fb95732a7a60c6e2081ee74d9`. At the time of this status update, Vercel reported the deployment as BUILDING; do not represent the URL as client-ready until its state is READY and runtime configuration is checked.
+- Preview/production environment variables required by the application: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, and optionally `NEXT_PUBLIC_APP_URL`. Add secrets directly in Vercel Project Settings → Environment Variables. Use development Clerk and Neon credentials for preview only; never put production credentials in preview or commit secrets.
+- The first Git-linked deployment was created from `main`, which Vercel currently identifies as the production branch. Until a separate staging branch and preview configuration are established, be deliberate about changes pushed to `main`.
+- Use synthetic client records for demonstrations. Do not load Wilmar records, site photos or other confidential client data.
