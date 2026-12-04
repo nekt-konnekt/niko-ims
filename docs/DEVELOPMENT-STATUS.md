@@ -107,3 +107,11 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Default Clerk `org:member` remains `consultant` for NIKO's internal organisation and `viewer` for client organisations.
 - Unknown Clerk roles now fail closed to `viewer` instead of being implicitly granted consultant permissions in the internal workspace.
 - This is code-side hardening; verify Clerk custom role identifiers match the documented suffixes in the NIKO IMS Clerk instance before inviting production users.
+
+
+## Internal workspace identity hardening (2026-12-04)
+
+- Internal workspace classification now requires an exact match against `NIKO_INTERNAL_CLERK_ORGANIZATION_ID`; organisation names and slugs are not trusted for privilege classification.
+- The development preview branch has this variable set to the verified NIKO CONSULT development organisation ID. Other organisations default to client workspace classification.
+- The identifier is a non-secret configuration value. Configure the matching trusted organisation ID separately for each Clerk instance/environment before enabling internal team access there.
+- This change supersedes the earlier slug-prefix classification described in prior notes.
