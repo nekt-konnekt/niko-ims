@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
-import { WorkspaceAppShell } from "@/components/workspace-app-shell";
 import { Activity, ArrowRight, BookOpenCheck, Building2, BriefcaseBusiness, CheckSquare, ClipboardCheck, FileText, MapPin, ShieldCheck, Users } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
@@ -37,8 +36,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <WorkspaceAppShell clerkEnabled={hasClerkKey}>
-      <section className="cms-overview">
+    <section className="cms-overview">
         {!hasClerkKey && <div className="setup-banner"><strong>Authentication is not configured yet.</strong> Add your Clerk development keys to <code>.env.local</code>. Never commit keys to GitHub.</div>}
         {hasClerkKey && !workspace && <div className="setup-banner"><strong>No organisation selected.</strong> Sign in and select NIKO CONSULT from your workspace switcher. Your account must first be added as an organisation member.</div>}
         <div className="cms-page-heading">
@@ -89,8 +87,7 @@ export default async function DashboardPage() {
           </div>
         </section>
         <footer className="cms-footer-note">NIKO CONSULT · Consulting Management System <span>Development workspace</span></footer>
-      </section>
-    </WorkspaceAppShell>
+    </section>
   );
 }
 
