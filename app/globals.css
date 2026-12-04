@@ -165,3 +165,29 @@ h1 { margin: 8px 0 7px; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.04e
 @media(max-width:700px){.cms-shell{display:block}.cms-sidebar{position:fixed;left:0;top:0;bottom:0;width:min(88vw,330px);height:100dvh;transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}.cms-sidebar.open{transform:translateX(0);box-shadow:12px 0 40px #17211d20}.cms-backdrop{display:block;position:fixed;inset:0;z-index:25;border:0;background:#11182766}.cms-mobile-close,.cms-menu-trigger{display:grid}.cms-topbar{height:58px;padding:0 14px}.cms-topbar-right{gap:8px}.cms-page-content{padding:23px 15px 34px}.cms-page-heading{align-items:flex-start;flex-direction:column}.cms-page-heading h1{font-size:25px}.cms-page-heading p{line-height:1.6}.cms-section-heading>span{display:none}.cms-metric-grid{gap:8px}.cms-metric-card{padding:12px 10px;grid-template-columns:30px 1fr;column-gap:8px}.cms-metric-icon{width:30px;height:30px}.cms-metric-card>strong{font-size:22px}.cms-metric-label{font-size:9px}.cms-metric-card>small{font-size:8px}.cms-quick-grid{grid-template-columns:1fr}.cms-card{padding:15px}.cms-attention-grid{grid-template-columns:1fr}.cms-attention-grid>div{grid-template-columns:34px 1fr}.cms-footer-note{gap:10px;line-height:1.5}.cms-breadcrumb{font-size:10px}}
 
 .cms-page-content>div>header,.cms-page-content>header{display:none!important}
+
+
+/* Shared content treatment for all operational module routes */
+.cms-page-content{width:100%;max-width:1480px}
+.cms-page-content>div.min-h-screen{min-height:0!important;background:transparent!important}
+.cms-page-content>div>header{display:none!important}
+.cms-page-content>div>main{width:100%;max-width:none!important;margin:0!important;padding:0!important}
+.cms-page-content>div>main>div:first-child h1,
+.cms-page-content>div>main>section:first-child h1{color:#202824;letter-spacing:-.035em}
+.cms-page-content section.rounded-xl,
+.cms-page-content section.rounded-lg{border-color:#e7e9eb;box-shadow:0 1px 2px #17211d05}
+.cms-page-content input:not([type=checkbox]):not([type=radio]),
+.cms-page-content select,
+.cms-page-content textarea{border-color:#dfe4e1;border-radius:8px;background-color:#fff;color:#27312c}
+.cms-page-content input:focus,
+.cms-page-content select:focus,
+.cms-page-content textarea:focus{outline:2px solid #176b4b25;outline-offset:1px;border-color:#176b4b}
+.cms-page-content button:not(:disabled){transition:background-color .15s,border-color .15s,box-shadow .15s}
+.cms-page-content button:disabled{cursor:not-allowed}
+.cms-page-content a{transition:color .15s,background-color .15s}
+@media(max-width:700px){
+ .cms-page-content>div>main{padding:0!important}
+ .cms-page-content>div>main>div.grid{grid-template-columns:minmax(0,1fr)!important}
+ .cms-page-content>div>main h1{font-size:25px!important;line-height:1.2}
+ .cms-page-content>div>main section{min-width:0}
+}
