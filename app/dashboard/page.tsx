@@ -52,8 +52,8 @@ export default async function DashboardPage() {
         <div className="brand">
           <div className="brand-mark">N</div>
           <div className="brand-copy">
-            <div className="brand-name">NIKO IMS</div>
-            <div className="brand-sub">ASSESSMENT WORKSPACE</div>
+            <div className="brand-name">NIKO CMS</div>
+            <div className="brand-sub">CONSULTING MANAGEMENT SYSTEM</div>
           </div>
         </div>
         <div>
@@ -72,7 +72,7 @@ export default async function DashboardPage() {
         </div>
         <div className="sidebar-bottom">
           NIKO CONSULT<br />
-          Integrated Management System<br />
+          Consulting Management System<br />
           Development workspace · v0.2
         </div>
       </aside>
@@ -98,8 +98,8 @@ export default async function DashboardPage() {
           <div className="page-heading">
             <div>
               <div className="eyebrow">NIKO CONSULT · CONTROL CENTRE</div>
-              <h1>IMS overview</h1>
-              <p className="page-description">A live view of assessment activity, client engagements and outstanding work.</p>
+              <h1>Consulting overview</h1>
+              <p className="page-description">Manage client relationships, consulting engagements, assessments and delivery operations from one workspace.</p>
             </div>
           </div>
           <div className="stats-grid">
