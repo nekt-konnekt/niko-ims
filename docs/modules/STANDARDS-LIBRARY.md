@@ -9,7 +9,7 @@ Framework metadata is seeded for ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and 
 
 ## Required implementation
 
-Confirm exact controlled editions, scheme/scope variants and licences; add edit/deactivate workflows for draft questions and clauses; support framework-to-framework mappings; add edition change notes and review reminders; enforce immutable requirement/question snapshots when assessments are created; provide bulk import with validation; reconcile any legacy active versions.
+Confirm exact controlled editions, scheme/scope variants and licences; add requirement deactivation and verify draft question editing/deactivation; support framework-to-framework mappings; add edition change notes and review reminders; enforce immutable requirement/question snapshots when assessments are created; provide bulk import with validation; reconcile any legacy active versions.
 
 ## Security and data rules
 
@@ -18,6 +18,10 @@ Do not reproduce copyrighted ISO or scheme content without permission. Keep sour
 ## Acceptance criteria
 
 An authorised editor can register an inactive edition with source, licence and applicability details, add hierarchical clauses and multiple original NIKO questions, inspect the governance history and submit it for review. Only an owner, administrator or lead consultant can approve and activate a pending edition or retire an approved edition. Each governance transition is audited. An edition identity cannot be changed after it is referenced by an engagement or criteria.
+
+## CI verification — 2026-12-04
+
+The latest GitHub Actions run passed dependency installation and lint (with two unused-import warnings) but failed TypeScript checking. Errors are currently reported in the dashboard and shared auth helper (`protect` is not available on the inferred Clerk auth type), engagement page Neon query casts, and a nullable input value in the standards catalogue. The production build was skipped. These are the immediate engineering blockers; do not mark the module complete until typecheck and build pass.
 
 ## Delivery note
 
@@ -31,4 +35,4 @@ Update this guide and `docs/DEVELOPMENT-STATUS.md` whenever implementation chang
 - Updated the catalogue to link each edition to its clause/question workspace.
 - Updated the original quick criterion action to create its requirement and first question in one SQL statement and reject non-draft editions.
 - No actual ISO, WIMS, ISCC or RSPO controlled edition text has been imported. Framework metadata is not evidence of licence, applicability or assessment readiness.
-- Still outstanding: draft edit/deactivation, bulk import, framework mappings, formal review reminders, assessment snapshots and end-to-end tests.
+- Draft question editing/deactivation and clause/question authoring actions are implemented for inactive draft editions. Still outstanding: requirement deactivation, bulk import, framework mappings, formal review reminders, immutable assessment snapshots and end-to-end tests.
