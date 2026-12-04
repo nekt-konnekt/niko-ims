@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { WorkspaceShellRouter } from "@/components/workspace-shell-router";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,9 +20,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {publishableKey ? (
-          <ClerkProvider publishableKey={publishableKey}>{children}</ClerkProvider>
+          <ClerkProvider publishableKey={publishableKey}><WorkspaceShellRouter clerkEnabled>{children}</WorkspaceShellRouter></ClerkProvider>
         ) : (
-          children
+          <WorkspaceShellRouter clerkEnabled={false}>{children}</WorkspaceShellRouter>
         )}
       </body>
     </html>
