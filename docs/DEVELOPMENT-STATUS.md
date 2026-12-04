@@ -1,8 +1,32 @@
-# NIKO CONSULT Management System — Development Status
+# NIKO CONSULT — Development Status
 
-Updated: 2026-12-03
+Updated: 2026-12-04  
+Product: NIKO CONSULT Consulting Management System (NIKO CMS)  
+Repository: `nekt-konnekt/niko-ims`
 
-## Implemented in repository
+## Executive position
+
+The application foundation and several first operational screens exist. The product is not yet an end-to-end consulting management system. Some modules currently have database structures without complete user workflows.
+
+**Telegram is intentionally deferred to the final delivery phase.** Do not begin bot, notification, inbox or client-messaging implementation until the core modules below are usable and security-reviewed.
+
+## Module status
+
+| Module | Current implementation | Remaining work | Status |
+|---|---|---|---|
+| Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
+| Clients & CRM | Workspace-scoped client register/create/list and client profile; site register/create/list | Client editing/archive; contact records; CRM activity, notes, follow-ups and relationship history | Partial |
+| Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
+| Standards Library | Six framework metadata records; edition registration; NIKO-authored criteria entry; inactive-by-default editions | Confirm controlled edition, scheme/scope, source permissions and applicability; improve criterion/question management and version governance | Partial |
+| Assessments & Audits | Assessment, response, review-related schema foundations | Assessment creation and scope; question sets; response capture; assessor assignment; review workflow; audit execution and history | Schema foundation only |
+| Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
+| Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
+| Reports & Analytics | Dashboard counts for engagements, sites, findings and actions | Report builder, templates, review/approval, immutable releases, exports and operational analytics | Dashboard metrics only |
+| Telegram | Product decision and architecture document | Bot setup, verified contact linking, notification delivery and consultant inbox | Deferred — final phase |
+
+Detailed scope and acceptance checks are in `docs/modules/`.
+
+## Implemented repository elements
 
 - Next.js 16 application shell and dashboard.
 - Clerk SDK integration points, sign-in/sign-up routes and proxy.
@@ -10,57 +34,51 @@ Updated: 2026-12-03
 - Environment variable template.
 - Core PostgreSQL migration at `db/migrations/0001_core_schema.sql`.
 - Server-side Clerk-to-Neon workspace synchronisation in `lib/workspace.ts`.
-- Dashboard reads live workspace metrics from Neon after authentication and active organisation selection.
+- Dashboard reads workspace metrics from Neon after authentication and active organisation selection.
 - Client register with workspace-scoped client creation and client profile pages.
 - Operational site register per client, with workspace-scoped site creation.
 - Engagement register with draft creation, client assignment, optional site selection and date validation.
 - Engagement detail page showing linked sites and selected framework versions.
 - Framework catalogue seeded with ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO metadata.
 - Standards library interface for edition registration and NIKO-authored assessment criteria.
-- New framework editions remain inactive by default; requirement text is kept separate from NIKO guidance and must respect source licensing.
-- Engagement creation restricted to authorised NIKO CONSULT internal workspace roles; client/site/framework IDs are validated against database records.
-- Server actions derive workspace identity from the authenticated Clerk organisation; submitted client IDs are checked against that workspace before site creation.
-- Corrected Neon HTTP driver query result handling in workspace synchronisation and dashboard metrics.
-- Workspace name, slug and type are resolved from the active Clerk Organization rather than browser-supplied values.
 
-## Product direction
+## Important limitations and release blockers
 
-- Official product name: NIKO CONSULT Management System (NIKO CMS).
-- Telegram approved for automated client notifications and client messaging.
-- Telegram is a communication channel; NIKO CMS remains the authoritative system of record.
-- See docs/TELEGRAM-INTEGRATION.md for phased integration, data, privacy and acceptance requirements.
-
-## Development infrastructure
-
-- Neon project: `niko-ims-dev` (PostgreSQL 17, AWS eu-central-1).
-- Development branch: `development`.
-- Database: `niko_ims`.
-- Core schema migration 0001 applied and read-back verified.
-- 29 application tables present.
-- GitHub repository: `nekt-konnekt/niko-ims`.
-
-## Current limitations / not yet verified
-
-- No local install, lint, typecheck, or production build has been run in this execution.
-- Clerk development keys have not been confirmed in the app's local or hosted environment.
-- No successful end-to-end sign-in and active-organization sync has been demonstrated yet.
-- Clerk role mapping is currently basic: Clerk org admin -> app admin; default members of NIKO internal workspaces -> consultant; default members of client workspaces -> viewer. Fine-grained client-side roles still need deliberate configuration.
-- Database row-level security (RLS), cross-tenant negative tests and authorization enforcement are not implemented. Do not use real client data yet.
-- Client and site create/list/read flows are implemented; edit/archive flows remain outstanding.
+- No local install, lint, typecheck or production build has been verified in this development pass.
+- Clerk development keys and successful end-to-end sign-in/organisation sync have not been demonstrated here.
+- Role mapping is basic; fine-grained permissions and engagement membership enforcement need work.
+- Database row-level security (RLS), cross-tenant negative tests and comprehensive authorisation enforcement are not implemented.
+- Do not use real client data until tenant isolation and access controls are tested.
+- Client/site edit and archive flows remain outstanding.
 - Engagement edit, archive, assignment and status-transition flows remain outstanding.
-- Framework metadata is seeded, but controlled editions are not yet confirmed or activated; engagement framework selection becomes available after applicable editions are registered.
-- Evidence uploads, private object storage and controlled client release workflow remain to be built.
+- Framework metadata does not mean the controlled editions are configured. No framework edition should be treated as assessment-ready until source, licence, edition and applicability are verified.
+- No secure evidence upload or private object-storage integration is complete.
+- Assessment, finding, corrective-action and report workflows are not yet end-to-end.
 
-## Next execution sequence
+## Recommended delivery sequence
 
-1. Run install, lint, typecheck and production build; resolve any SDK/API mismatches.
-2. Complete Clerk organisation membership and verify first sign-in end to end.
-3. Implement server-side role and engagement authorization.
-4. Design and test database row security with a verified request-context strategy and cross-tenant negative tests.
-5. Complete engagement edit, status transitions, team assignments and client/site maintenance.
-6. Confirm controlled editions and licences for each framework, then add NIKO-authored assessment criteria and approved licensed requirement references.
-7. Implement evidence storage and controlled approval/release workflow.
-8. Build assessments, findings, corrective actions and reports.
+1. **Stabilise the foundation:** install, lint, typecheck, build; verify Clerk sign-in; define roles and server-side access policies; implement RLS and cross-tenant tests.
+2. **Finish Clients & CRM:** client/site maintenance, contacts and relationship activity.
+3. **Finish Engagements:** editing, lifecycle, team assignments, scope and engagement activity.
+4. **Complete Standards Library:** controlled edition governance, scheme applicability and NIKO-authored assessment criteria.
+5. **Build Assessments & Audits:** create assessment, derive question set from selected editions, capture responses/evidence references, review and complete.
+6. **Build Documents & Evidence:** private storage, upload lifecycle, metadata, versioning and reusable links.
+7. **Build Findings & Corrective Actions:** observation review, finding classification, recommendation, explicit release, action ownership, updates and verification.
+8. **Build Reports & Analytics:** draft from approved records, review, publish immutable report versions and operational dashboards.
+9. **Security and pilot hardening:** access tests, audit coverage, backup/restore, retention, monitoring and mobile field usability.
+10. **Telegram final phase:** bot opt-in/linking, notifications, client conversations and consultant inbox.
+
+## Developer handover rules
+
+- Read the module guide before changing a module.
+- Inspect the actual migration and server-side access patterns before changing schema or actions.
+- Keep tenant scoping and authorisation on the server.
+- Never expose internal consultant notes or draft conclusions to client users.
+- Treat client-visible release as an explicit, attributable action.
+- Keep uploaded objects private and use authorised, short-lived access.
+- Do not load copyrighted standard text without documented permission.
+- Do not start Telegram implementation ahead of the core module sequence.
+- Update this file and the relevant module guide whenever a module's implementation status changes.
 
 ## Development data policy
 
