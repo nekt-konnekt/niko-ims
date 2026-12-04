@@ -11,7 +11,6 @@ export async function requireIdentity() {
   }
 
   const session = await auth();
-  await session.protect();
 
   if (!session.userId) {
     throw new Error("Unauthenticated request.");
