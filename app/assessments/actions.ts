@@ -134,3 +134,14 @@ export async function createFindingFromAssessmentResponse(formData:FormData){
  if(!created.length) throw new Error("The assessment is not editable or the selected response does not belong to it.");
  redirect("/assessments/"+assessmentId+"/findings");
 }
+
+export async function approveFinding(formData:FormData){
+ const ws=await requireInternal(REVIEW_ROLES);
+ const id=clean(formData.get("finding_id"));
+ if(!/^[0-9a-f-]{36}$/i.test(id))throw new Error("Select a valid finding.");
+ const sql=getDb(),actor=await actorId(sql);
+ const rows=await sql.query("UPDATE findings SET status='approved',updated_at=now() WHERE workspace_id=$1 AND id=$2 AND status IN ('draft','under_review') AND visibility='internal_draft' RETURNING id,engagement_id",[ws.workspaceId,id]);
+ if(!rows.length)throw new Error("This finding is not available for review.");
+ await sql.query("INSERT INTO audit_logs (workspace_id,engagement_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES ($1,$2,$3,'finding_approved','finding',$4,jsonb_build_object('visibility','internal_draft'))",[ws.workspaceId,rows[0].engagement_id,actor,id]);
+ redirect("/assessments");
+}
