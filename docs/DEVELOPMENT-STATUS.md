@@ -42,6 +42,10 @@ Detailed scope and acceptance checks are in `docs/modules/`.
 - Framework catalogue seeded with ISO 9001, ISO 14001, ISO 45001, WIMS, ISCC and RSPO metadata.
 - Standards library interface for edition registration, source/licence/applicability metadata and NIKO-authored assessment criteria.\n- Standards governance migration 0003 adds review states, audit history and edition identity protection.\n- Standards UI supports submission, approval/activation by senior roles and retirement.
 
+## Neon development database check (2026-12-04)
+
+The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), branch `development`. A read-only inspection confirms the core schema tables from migration 0001 are present. The following are currently absent: `client_contacts` (0002), `framework_version_audit` (0003), `assessment_sites` and `assessment_review_events` (0004). The six framework metadata records exist, but there are zero framework editions, zero assessment questions and zero workspace rows. Therefore the new CRM, edition governance and assessment workflows cannot yet run against this database. Apply migrations 0002, 0003 and 0004 in order after reviewing and testing them; then register and approve controlled editions and author NIKO assessment questions. No migration has been applied during this check.
+
 ## Important limitations and release blockers
 
 - No local install, lint, typecheck or production build has been verified in this development pass.
