@@ -1,22 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
-import Link from "next/link";
 import { WorkspaceAppShell } from "@/components/workspace-app-shell";
 import { Activity, ArrowRight, BookOpenCheck, Building2, BriefcaseBusiness, CheckSquare, ClipboardCheck, FileText, MapPin, ShieldCheck, Users } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
-
-const navigation = [
-  { label: "Overview", href: "/dashboard", icon: Gauge, active: true },
-  { label: "Clients & Sites", href: "/clients", icon: Users },
-  { label: "Engagements", href: "/engagements", icon: FolderKanban },
-  { label: "Standards Library", href: "/standards", icon: BookOpenCheck },
-  { label: "Assessments", href: "/assessments", icon: ClipboardCheck },
-  { label: "Evidence", href: "#evidence", icon: FileText },
-  { label: "Findings & Actions", href: "#findings", icon: ShieldCheck },
-  { label: "Reports", href: "#reports", icon: Activity },
-];
 
 export default async function DashboardPage() {
   const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
