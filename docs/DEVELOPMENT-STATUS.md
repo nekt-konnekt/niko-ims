@@ -1,6 +1,6 @@
 # NIKO CONSULT — Development Status
 
-Updated: 2026-12-04  
+Updated: 2026-12-04 (CI verification follow-up)  
 Product: NIKO CONSULT Consulting Management System (NIKO CMS)  
 Repository: `nekt-konnekt/niko-ims`
 
@@ -17,7 +17,7 @@ The application foundation and several first operational screens exist. The prod
 | Application foundation | Next.js 16 shell, Clerk integration points, Neon helper, core migration, workspace synchronisation, dashboard | Verify sign-in in deployed environment; complete role model, server authorisation, RLS and cross-tenant tests | Foundation present; security incomplete |
 | Clients & CRM | Workspace-scoped client register; client profiles and sites; client contact creation/listing; activity timeline with call/email/meeting/site visit/note/follow-up logging | Client edit/archive; contact edit/deactivation and verification; follow-up completion/overdue queue; audit events; cross-tenant security tests | Partial — CRM v1 increment added |
 | Engagements | Create/list/detail; client and site association; framework-version selection | Edit/archive; lifecycle transitions; team assignments; scope management; activity history | Partial |
-| Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring | Draft edit/deactivation; bulk import; framework mappings; formal review reminders; assessment snapshots; end-to-end tests | Partial — first clause/question workspace committed |
+| Standards Library | Framework catalogue; edition registration and governance; edition detail; hierarchical clauses; multiple NIKO-authored questions per clause; governance history; draft-only authoring, editing and question deactivation | Requirement deactivation; bulk import; framework mappings; formal review reminders; immutable assessment snapshots; end-to-end tests and controlled edition population | Partial — authoring workspace committed; content not yet assessment-ready |
 | Assessments & Audits | Assessment register; engagement-based creation; automatic question loading from active editions; clause/question response capture; private assessor notes; progress; submit/return/approve review workflow; review-history and site-scope migration committed | Apply/test migrations 0002–0004; dynamic site scope; assessor assignment; evidence and findings integration; immutable snapshots; client release and end-to-end tests | Partial — first workflow committed |
 | Documents & Evidence | Evidence and evidence-file metadata tables; evidence relationships to responses, observations and findings | Private object storage; upload/download authorisation; file validation; evidence register; document records and versions; reusable linking UI | Schema foundation only |
 | Findings & Corrective Actions | Observation, finding, corrective-action, update and verification tables | Capture/review/classification; recommendations; approval and client release; action assignment and updates; verification screens and audit events | Schema foundation only |
@@ -48,7 +48,7 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 
 ## Important limitations and release blockers
 
-- No local install, lint, typecheck or production build has yet been verified for the latest Standards Library and assessment changes.
+- GitHub Actions run 47327868809: dependency installation passed and lint passed (two non-blocking unused-import warnings). TypeScript checking failed in `app/dashboard/page.tsx`, `lib/auth.ts`, the engagement pages and `app/standards/page.tsx`; production build was skipped. Fix these before adding more feature work.
 - Clerk development keys and successful end-to-end sign-in/organisation sync have not been demonstrated here.
 - Role mapping is basic; fine-grained permissions and engagement membership enforcement need work.
 - Database row-level security (RLS), cross-tenant negative tests and comprehensive authorisation enforcement are not implemented.
@@ -61,10 +61,10 @@ The connected Neon project is `niko-ims-dev` (project `frosty-pine-90766327`), b
 
 ## Recommended delivery sequence
 
-1. **Stabilise the foundation:** install, lint, typecheck, build; verify Clerk sign-in; define roles and server-side access policies; implement RLS and cross-tenant tests.
+1. **Stabilise the foundation:** fix current TypeScript errors; achieve lint, typecheck and production build success; verify Clerk sign-in; define roles and server-side access policies; implement RLS and cross-tenant tests.
 2. **Finish Clients & CRM:** client/site maintenance, contact editing/verification, follow-up management and CRM audit history.
 3. **Finish Engagements:** editing, lifecycle, team assignments, scope and engagement activity.
-4. **Complete Standards Library:** finish draft editing/deactivation, import tooling, edition snapshots and controlled edition verification.
+4. **Complete Standards Library:** finish requirement deactivation, import tooling, framework mappings, edition snapshots and controlled edition verification.
 5. **Build Assessments & Audits:** verify migrations and first workflow, then add evidence links, site/department scope, assessor assignments and immutable assessment snapshots.
 6. **Build Documents & Evidence:** private storage, upload lifecycle, metadata, versioning and reusable links.
 7. **Build Findings & Corrective Actions:** observation review, finding classification, recommendation, explicit release, action ownership, updates and verification.
