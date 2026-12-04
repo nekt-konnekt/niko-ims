@@ -73,6 +73,21 @@ export async function addStandardRequirement(formData:FormData) {
   redirect("/standards/"+versionId);
 }
 
+export async function deactivateStandardRequirement(formData:FormData) {
+  await requireLibraryEditor();
+  const versionId=value(formData.get("framework_version_id"));
+  const requirementId=value(formData.get("requirement_id"));
+  if(!/^[0-9a-f-]{36}$/i.test(versionId)||!/^[0-9a-f-]{36}$/i.test(requirementId)) throw new Error("Invalid edition or clause.");
+  const sql=getDb();
+  const rows=await sql.query(
+    "UPDATE requirements r SET is_active=false FROM framework_versions fv WHERE r.id=$2 AND r.framework_version_id=$1 AND fv.id=r.framework_version_id AND fv.governance_status='draft' AND fv.is_active=false AND r.is_active=true RETURNING r.reference_code",
+    [versionId,requirementId]
+  ) as Array<{reference_code:string}>;
+  if(!rows.length) throw new Error("Only active clauses in an inactive draft edition can be deactivated.");
+  await recordVersionAudit(sql,versionId,"requirement_deactivated",{requirement_id:requirementId,reference_code:rows[0].reference_code});
+  redirect("/standards/"+versionId);
+}
+
 export async function addAssessmentQuestion(formData:FormData) {
   await requireLibraryEditor();
   const versionId=value(formData.get("framework_version_id"));
@@ -83,7 +98,7 @@ export async function addAssessmentQuestion(formData:FormData) {
   if(question.length<5||question.length>2000|| (guidance&&guidance.length>5000)) throw new Error("Question must be 5–2,000 characters; guidance must be under 5,000.");
   const sql=getDb();
   const result=await sql.query(
-    "INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) SELECT r.id,$3,$4 FROM requirements r JOIN framework_versions fv ON fv.id=r.framework_version_id WHERE r.id=$2 AND fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false RETURNING id",
+    "INSERT INTO assessment_questions (requirement_id,question_text,guidance_text) SELECT r.id,$3,$4 FROM requirements r JOIN framework_versions fv ON fv.id=r.framework_version_id WHERE r.id=$2 AND r.is_active=true AND fv.id=$1 AND fv.governance_status='draft' AND fv.is_active=false RETURNING id",
     [versionId,requirementId,question,guidance]
   );
   if(!result.length) throw new Error("Questions can only be added to clauses in an inactive draft edition.");
