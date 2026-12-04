@@ -147,3 +147,14 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added AWS SDK v3 dependencies and documented server-side R2 environment variables in .env.example.
 - Not yet end-to-end enabled: R2 account/bucket/API credentials and bucket CORS must be configured in Vercel and local development. Client-portal access, multi-link editing, file-signature validation, malware scanning, checksum verification, versioning, retention/deletion and orphan cleanup remain follow-up work.
 - Before marking complete, run CI and Vercel build; test allowed/blocked MIME types, upload size boundaries, link constraints, private download expiry, and cross-workspace denial.
+
+
+## Findings & Corrective Actions — initial internal workflow (2026-12-04)
+
+- Added an internal findings and corrective-action register at /actions and a corrective-action detail/history page.
+- Added reviewer approval for draft findings without exposing them to client workspaces.
+- Approved findings can create corrective actions with a due date and expected outcome.
+- Added progress updates, submission for verification, reviewer verification/rejection/request-for-information decisions, reopening and audit events.
+- Enabled the Findings & Actions workspace navigation route.
+- No client release or client portal workflow is implemented; all records remain internal drafts. Client-side action ownership, evidence submission and immutable release snapshots remain future work.
+- Validate CI/build and manually test all role transitions and workspace isolation before treating this module as complete.
