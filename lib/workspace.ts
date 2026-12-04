@@ -7,6 +7,7 @@ export type WorkspaceContext = {
   workspaceId: string;
   workspaceName: string;
   workspaceSlug: string;
+  kind: "internal" | "client";
   role: string;
 };
 
@@ -39,7 +40,7 @@ export async function getCurrentWorkspace(): Promise<WorkspaceContext | null> {
       "), membership AS (" +
       " INSERT INTO workspace_members (workspace_id, user_id, role) SELECT workspace.id, app_user.id, $8::workspace_member_role FROM workspace, app_user" +
       " ON CONFLICT (workspace_id, user_id) DO UPDATE SET role = EXCLUDED.role RETURNING workspace_id, role" +
-      ") SELECT workspace.id AS \"workspaceId\", workspace.name AS \"workspaceName\", workspace.slug AS \"workspaceSlug\", membership.role AS role FROM workspace, membership",
+      ") SELECT workspace.id AS \"workspaceId\", workspace.name AS \"workspaceName\", workspace.slug AS \"workspaceSlug\", workspace.kind AS kind, membership.role AS role FROM workspace, membership",
     [session.userId, email, displayName, session.orgId, organization.name, organization.slug, kind, role]
   );
 
