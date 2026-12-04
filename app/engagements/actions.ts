@@ -124,3 +124,53 @@ export async function addEngagementDeliverable(formData: FormData) {
   await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,event_type,summary) VALUES($1,$2,'deliverable_added',$3)",[workspace.workspaceId,id,"Deliverable added: "+name]);
   redirect("/engagements/"+id);
 }
+
+
+const ASSIGNABLE_ROLES = new Set(["lead_consultant", "consultant", "reviewer", "project_coordinator"]);
+
+export async function assignEngagementMember(formData: FormData) {
+  const id = clean(formData.get("engagement_id"));
+  const { workspace, sql } = await requireEngagement(id);
+  const userId = clean(formData.get("user_id"));
+  const role = clean(formData.get("engagement_role"));
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Select a valid team member.");
+  if (!ASSIGNABLE_ROLES.has(role)) throw new Error("Select a valid engagement role.");
+
+  const members = await sql.query(
+    "SELECT u.id FROM app_users u JOIN workspace_members wm ON wm.user_id=u.id WHERE wm.workspace_id=$1 AND u.id=$2 AND wm.role::text IN ('owner','admin','lead_consultant','consultant','reviewer') LIMIT 1",
+    [workspace.workspaceId, userId]
+  );
+  if (!members.length) throw new Error("That person is not an eligible member of the NIKO CONSULT workspace.");
+
+  await sql.query(
+    "INSERT INTO engagement_members(workspace_id,engagement_id,user_id,engagement_role) VALUES($1,$2,$3,$4) ON CONFLICT (engagement_id,user_id) DO UPDATE SET engagement_role=EXCLUDED.engagement_role",
+    [workspace.workspaceId, id, userId, role]
+  );
+  const actor = await auth();
+  const actorRows = actor.userId ? await sql.query("SELECT id FROM app_users WHERE clerk_user_id=$1 LIMIT 1", [actor.userId]) : [];
+  await sql.query(
+    "INSERT INTO engagement_activity(workspace_id,engagement_id,actor_user_id,event_type,summary,metadata) VALUES($1,$2,$3,'team_member_assigned',$4,$5::jsonb)",
+    [workspace.workspaceId, id, actorRows[0]?.id ?? null, "Team member assigned or updated", JSON.stringify({ user_id: userId, engagement_role: role })]
+  );
+  redirect("/engagements/" + id);
+}
+
+export async function removeEngagementMember(formData: FormData) {
+  const id = clean(formData.get("engagement_id"));
+  const { workspace, sql } = await requireEngagement(id);
+  const userId = clean(formData.get("user_id"));
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Select a valid team member.");
+  const removed = await sql.query(
+    "DELETE FROM engagement_members WHERE workspace_id=$1 AND engagement_id=$2 AND user_id=$3 RETURNING user_id",
+    [workspace.workspaceId, id, userId]
+  );
+  if (removed.length) {
+    const actor = await auth();
+    const actorRows = actor.userId ? await sql.query("SELECT id FROM app_users WHERE clerk_user_id=$1 LIMIT 1", [actor.userId]) : [];
+    await sql.query(
+      "INSERT INTO engagement_activity(workspace_id,engagement_id,actor_user_id,event_type,summary,metadata) VALUES($1,$2,$3,'team_member_removed','Team member removed from engagement',$4::jsonb)",
+      [workspace.workspaceId, id, actorRows[0]?.id ?? null, JSON.stringify({ user_id: userId })]
+    );
+  }
+  redirect("/engagements/" + id);
+}
