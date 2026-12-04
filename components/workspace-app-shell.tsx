@@ -1,0 +1,95 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useMemo, useState } from "react";
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
+import {
+  Activity, BookOpenCheck, BriefcaseBusiness, Building2, CheckSquare,
+  ChevronDown, ClipboardCheck, FileText, Gauge, Menu, Search, Settings2,
+  ShieldCheck, Users, X,
+} from "lucide-react";
+
+const groups = [
+  { label: "Workspace", items: [
+    { label: "Overview", href: "/dashboard", icon: Gauge },
+  ]},
+  { label: "Consulting operations", items: [
+    { label: "Clients & CRM", href: "/clients", icon: Users },
+    { label: "Engagements", href: "/engagements", icon: BriefcaseBusiness },
+    { label: "Assessments & audits", href: "/assessments", icon: ClipboardCheck },
+  ]},
+  { label: "Quality & delivery", items: [
+    { label: "Standards library", href: "/standards", icon: BookOpenCheck },
+    { label: "Documents & evidence", href: "/documents", icon: FileText, soon: true },
+    { label: "Findings & actions", href: "/actions", icon: ShieldCheck, soon: true },
+    { label: "Reports & analytics", href: "/reports", icon: Activity, soon: true },
+  ]},
+  { label: "Administration", items: [
+    { label: "Workspace settings", href: "/settings", icon: Settings2, soon: true },
+  ]},
+];
+
+export function WorkspaceAppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const filtered = useMemo(() => groups.map(group => ({
+    ...group,
+    items: group.items.filter(item => item.label.toLowerCase().includes(query.toLowerCase())),
+  })).filter(group => group.items.length), [query]);
+
+  return (
+    <div className="cms-shell">
+      {open && <button aria-label="Close navigation" className="cms-backdrop" onClick={() => setOpen(false)} />}
+      <aside className={open ? "cms-sidebar open" : "cms-sidebar"}>
+        <div className="cms-sidebar-head">
+          <Link href="/dashboard" className="cms-brand" onClick={() => setOpen(false)}>
+            <span className="cms-brand-mark">N</span>
+            <span><strong>NIKO CONSULT</strong><small>MANAGEMENT SYSTEM</small></span>
+          </Link>
+          <button className="cms-icon-button cms-mobile-close" aria-label="Close menu" onClick={() => setOpen(false)}><X size={19}/></button>
+        </div>
+        <div className="cms-workspace-label">ACTIVE WORKSPACE</div>
+        <div className="cms-org-switcher">
+          <OrganizationSwitcher hidePersonal afterSelectOrganizationUrl="/dashboard" afterCreateOrganizationUrl="/dashboard" />
+        </div>
+        <label className="cms-search">
+          <Search size={16}/>
+          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Find a module..." aria-label="Find a module"/>
+          <kbd>⌘ K</kbd>
+        </label>
+        <nav className="cms-nav">
+          {filtered.map(group => <section className="cms-nav-group" key={group.label}>
+            <div className="cms-nav-heading">{group.label}</div>
+            {group.items.map(item => {
+              const Icon = item.icon;
+              const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href + "/"));
+              return <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={active ? "cms-nav-item active" : "cms-nav-item"}>
+                <Icon size={17} strokeWidth={1.8}/><span>{item.label}</span>{item.soon && <small>Later</small>}
+              </Link>;
+            })}
+          </section>)}
+          {!filtered.length && <p className="cms-no-results">No modules match that search.</p>}
+        </nav>
+        <div className="cms-sidebar-foot">
+          <div className="cms-security-mark"><ShieldCheck size={16}/><span>Workspace protected</span></div>
+          <div className="cms-user-row"><UserButton afterSignOutUrl="/sign-in"/><span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
+        </div>
+      </aside>
+      <div className="cms-main">
+        <header className="cms-topbar">
+          <div className="cms-topbar-left">
+            <button className="cms-icon-button cms-menu-trigger" aria-label="Open navigation" onClick={() => setOpen(true)}><Menu size={20}/></button>
+            <div className="cms-breadcrumb">NIKO CONSULT <span>/</span> <strong>{pathname === "/dashboard" ? "Overview" : pathname.split("/")[1]?.replaceAll("-", " ")}</strong></div>
+          </div>
+          <div className="cms-topbar-right">
+            <span className="cms-environment">DEVELOPMENT</span>
+            <UserButton afterSignOutUrl="/sign-in"/>
+          </div>
+        </header>
+        <main className="cms-page-content">{children}</main>
+      </div>
+    </div>
+  );
+}
