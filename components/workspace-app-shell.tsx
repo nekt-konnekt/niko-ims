@@ -30,7 +30,7 @@ const groups = [
   ]},
 ];
 
-export function WorkspaceAppShell({ children }: { children: React.ReactNode }) {
+export function WorkspaceAppShell({ children, clerkEnabled = true }: { children: React.ReactNode; clerkEnabled?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -52,7 +52,7 @@ export function WorkspaceAppShell({ children }: { children: React.ReactNode }) {
         </div>
         <div className="cms-workspace-label">ACTIVE WORKSPACE</div>
         <div className="cms-org-switcher">
-          <OrganizationSwitcher hidePersonal afterSelectOrganizationUrl="/dashboard" afterCreateOrganizationUrl="/dashboard" />
+          {clerkEnabled ? <OrganizationSwitcher hidePersonal afterSelectOrganizationUrl="/dashboard" afterCreateOrganizationUrl="/dashboard" /> : <span className="cms-org-placeholder"><Building2 size={16}/> NIKO CONSULT Development</span>}
         </div>
         <label className="cms-search">
           <Search size={16}/>
@@ -74,7 +74,7 @@ export function WorkspaceAppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="cms-sidebar-foot">
           <div className="cms-security-mark"><ShieldCheck size={16}/><span>Workspace protected</span></div>
-          <div className="cms-user-row"><UserButton afterSignOutUrl="/sign-in"/><span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
+          <div className="cms-user-row">{clerkEnabled ? {clerkEnabled ? <UserButton afterSignOutUrl="/sign-in"/> : <span className="cms-avatar-placeholder">N</span>} : <span className="cms-avatar-placeholder">N</span>}<span><strong>NIKO CONSULT</strong><small>Consulting workspace</small></span><ChevronDown size={15}/></div>
         </div>
       </aside>
       <div className="cms-main">
