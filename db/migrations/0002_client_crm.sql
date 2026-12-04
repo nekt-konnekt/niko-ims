@@ -34,6 +34,10 @@ CREATE UNIQUE INDEX idx_client_contacts_email
   ON client_contacts(workspace_id, client_id, lower(email))
   WHERE email IS NOT NULL;
 
+CREATE UNIQUE INDEX idx_client_contacts_one_primary
+  ON client_contacts(workspace_id, client_id)
+  WHERE is_primary = true AND is_active = true;
+
 CREATE INDEX idx_client_contacts_client
   ON client_contacts(workspace_id, client_id, is_active, last_name, first_name);
 
