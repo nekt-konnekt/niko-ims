@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { UserButton } from "@clerk/nextjs";
 import { Activity, BookOpenCheck, ClipboardCheck, FileText, FolderKanban, Gauge, ShieldCheck, Users } from "lucide-react";
@@ -23,7 +24,7 @@ export default async function DashboardPage() {
 
   if (hasClerkKey) {
     const session = await auth();
-    await session.protect();
+    if (!session.userId) redirect('/sign-in');
     workspace = await getCurrentWorkspace();
 
     if (workspace) {
