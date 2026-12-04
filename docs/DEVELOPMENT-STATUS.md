@@ -1,6 +1,6 @@
 # NIKO CONSULT — Development Status
 
-Updated: 2026-12-04 (CI fixes and first Vercel deployment)  
+Updated: 2026-12-04 (CI passing; Vercel deployment READY)  
 Product: NIKO CONSULT Consulting Management System (NIKO CMS)  
 Repository: `nekt-konnekt/niko-ims`
 
@@ -93,7 +93,9 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 
 - Vercel project `niko-ims` was created under the Nekt-Konnekt team and linked to GitHub repository `nekt-konnekt/niko-ims`.
 - Project ID: `prj_E1zFGh7ULpsS7XBbrIhw08G7eQ4U`; production branch: `main`.
-- Initial deployment ID: `dpl_CiqfdQSbHmA7MPT3AosKadidANyP`, built from commit `f57bca73dfb3c75fb95732a7a60c6e2081ee74d9`. At the time of this status update, Vercel reported the deployment as BUILDING; do not represent the URL as client-ready until its state is READY and runtime configuration is checked.
-- Preview/production environment variables required by the application: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, and optionally `NEXT_PUBLIC_APP_URL`. Add secrets directly in Vercel Project Settings → Environment Variables. Use development Clerk and Neon credentials for preview only; never put production credentials in preview or commit secrets.
+- Initial deployment ID: `dpl_CiqfdQSbHmA7MPT3AosKadidANyP`, built from commit `f57bca73dfb3c75fb95732a7a60c6e2081ee74d9`. Deployment is READY and the stable project alias is `https://niko-ims.vercel.app`. Runtime authentication and database connectivity are not configured yet, so this is a hosted visual preview, not an operational client workspace.
+- Vercel environment-variable inspection currently returns zero configured variables. Required variables: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, and optionally `NEXT_PUBLIC_APP_URL`. Add secrets directly in Vercel Project Settings → Environment Variables. Use development Clerk and Neon credentials for preview only; never put production credentials in preview or commit secrets.
 - The first Git-linked deployment was created from `main`, which Vercel currently identifies as the production branch. Until a separate staging branch and preview configuration are established, be deliberate about changes pushed to `main`.
 - Use synthetic client records for demonstrations. Do not load Wilmar records, site photos or other confidential client data.
+
+- A `development` Git branch was created from the reviewed `main` state on 2026-12-04. Use it for ongoing feature development; pushes to it should create Vercel Preview deployments, while `main` remains the production branch.
