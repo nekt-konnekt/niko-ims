@@ -135,3 +135,15 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added shared styling for module cards, form controls, focus states and small-screen layouts while retaining the existing server actions and workspace-scoped data queries.
 - This is a presentation and navigation consistency pass; it does not claim that the remaining edit/archive, evidence, corrective-action, reporting or role-hardening workflows are complete.
 - Verification required: Vercel production build and GitHub CI after this commit; then manually exercise each module route with an authenticated internal workspace and a client workspace.
+
+
+## Evidence Management — initial implementation (2026-12-04)
+
+- Added the Documents & Evidence module to the shared workspace navigation and shell router.
+- Added evidence register and detail routes, with workspace-scoped database reads and role-gated description edits.
+- Added direct-to-R2 upload flow using short-lived presigned PUT URLs and authorised 60-second presigned GET downloads.
+- Uses existing Neon evidence, evidence_files, response_evidence, and finding_evidence schema from migration 0001; no migration was added.
+- Added MIME allowlist, 15 MB application checks, engagement association checks, optional assessment-response/finding links, and audit events for upload/download-link issuance.
+- Added AWS SDK v3 dependencies and documented server-side R2 environment variables in .env.example.
+- Not yet end-to-end enabled: R2 account/bucket/API credentials and bucket CORS must be configured in Vercel and local development. Client-portal access, multi-link editing, file-signature validation, malware scanning, checksum verification, versioning, retention/deletion and orphan cleanup remain follow-up work.
+- Before marking complete, run CI and Vercel build; test allowed/blocked MIME types, upload size boundaries, link constraints, private download expiry, and cross-workspace denial.
