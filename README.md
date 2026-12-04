@@ -1,77 +1,69 @@
-# NIKO CONSULT Management System
+# NIKO CONSULT
+## Consulting Management System
 
-NIKO CMS is a multi-client Integrated Management System assessment and compliance platform for NIKO CONSULT and its clients. It brings assessment requirements, field evidence, findings, corrective actions, verification and reporting into one traceable workspace.
+One platform for managing the consulting business: clients and CRM, engagements, assessments and audits, standards, evidence, corrective actions, reports and analytics.
 
-## Product purpose
-
-Help consultants plan and conduct management-system assessments across multiple organisations, sites and frameworks, while giving clients a controlled workspace to respond to approved findings and manage corrective actions.
-
-NIKO CMS is an assessment and management-support tool. It does not certify organisations, replace regulators or certification bodies, or make professional compliance decisions on behalf of consultants.
-
-## Initial scope
-
-The first release is intended to support:
-
-- ISO 9001, ISO 14001 and ISO 45001
-- WIMS, ISCC and RSPO, configured against the applicable authorised scheme or standard version
-- Client, engagement, site and department management
-- Assessment questions and responses
-- Field observations and evidence capture
-- Findings, recommendations and corrective actions
-- Review, release and verification workflows
-- Traceable assessment reports and audit history
-
-Initial pilot context: Wilmar, with Biase Plantation, Eyop Plantation and Calaro Mill as candidate sites. These are setup targets, not claims about assessment results.
+NIKO CONSULT Consulting Management System (NIKO CMS) is the working product name. The repository remains named `niko-ims` for continuity with existing integrations.
 
 ## Product modules
 
-- Client relationship management (CRM)
-- Consulting engagements and delivery
-- Standards and frameworks library
-- Assessments, audits, findings and corrective actions
-- Evidence, documents and reporting
-- Client communication through Telegram notifications and messaging
+- **Clients & CRM** — client organisations, contacts, sites and relationship history.
+- **Engagements** — consulting projects, scope, delivery dates, teams and status.
+- **Assessments & Audits** — assessment plans, framework requirements, questions, responses, observations and review.
+- **Standards Library** — framework catalogue, controlled editions and NIKO-authored assessment guidance.
+- **Documents & Evidence** — secure document storage, evidence capture, versioning and traceable links to assessments.
+- **Corrective Actions** — findings, recommendations, action ownership, updates and verification.
+- **Reports & Analytics** — reviewed reports, engagement performance and operational insight.
+- **Telegram integration** — automated notifications and client conversations. **This is the final planned module**, after the core consulting modules are stable.
 
-Telegram is a communication channel, not the system of record. Formal records, approved evidence, findings, decisions and deliverables remain in NIKO CMS.
+## Product principles
 
-## Telegram client communication
+- NIKO CMS is the authoritative system of record.
+- Internal consultant working notes are private by default. Client visibility requires an explicit, authorised release.
+- Workspace and engagement access must be enforced on the server, not merely hidden in the interface.
+- Evidence and reports must retain traceable history.
+- The system supports consulting and assessment work; it does not certify organisations or replace professional judgement, regulators or certification bodies.
+- Load standards content only where NIKO has the appropriate licence or permission. Prefer NIKO-authored guidance and controlled source references.
 
-The approved direction is Telegram for automated notifications and client messaging. The initial integration will use a Telegram bot with explicit client opt-in and secure account linking. A client must start the bot before it can receive direct bot messages. Use one-time, expiring connection tokens; never link accounts by an unverified username alone. Store message metadata and relevant conversation records against the client and engagement, with consent, access controls, retention rules and audit history. Sensitive evidence and formal approvals must be submitted and retained in the authenticated CMS workspace.
+## Current implementation snapshot
 
-## Core workflow
+The repository contains a Next.js 16 / TypeScript application, Clerk integration points, Neon PostgreSQL access, a core schema migration, workspace synchronisation, a dashboard, client/site workflows, engagement workflows and a standards-library interface.
 
-`Framework requirement → assessment question → response → evidence → observation/finding → recommendation → corrective action → verification → report`
-
-Evidence should be reusable across multiple requirements without duplicating the underlying upload.
+Implemented workflows are still partial. Assessments, secure evidence upload, findings/action workflows and report production require further implementation. See [Development Status](docs/DEVELOPMENT-STATUS.md) and the module guides under [docs/modules](docs/modules/).
 
 ## Development stack
 
-The planned development stack uses free tiers and open-source tools where practical:
-
 - Next.js and TypeScript
-- Tailwind CSS and shadcn/ui
-- Neon PostgreSQL
+- Tailwind CSS
 - Clerk authentication
-- Cloudflare R2 object storage
+- Neon PostgreSQL
+- Cloudflare R2 planned for private object storage
 - Vercel hosting
 - GitHub source control
 
-Free-tier availability, limits and terms can change. This stack is for development and testing; paid plans can be adopted for commercial operation. Keep provider-specific integrations behind clear interfaces to make future migration practical.
+Use free tiers and open-source tooling for development where practical. Confirm provider limits and terms before commercial use. Keep credentials out of source control and use environment variables or deployment secrets.
 
-## Repository status
+## Recommended build order
 
-This repository is being established with product and architecture documentation first. Application code, infrastructure resources and provider accounts have not yet been provisioned.
+1. Secure application foundation: authentication, workspace tenancy, authorisation and audit controls.
+2. Clients & CRM.
+3. Engagements.
+4. Standards Library.
+5. Assessments & Audits.
+6. Documents & Evidence.
+7. Findings, Corrective Actions and Verification.
+8. Reports & Analytics.
+9. Telegram notifications and client conversations.
 
 ## Documentation
 
 - [Product requirements](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Data model and security](docs/DATA-MODEL.md)
+- [Development status and next steps](docs/DEVELOPMENT-STATUS.md)
+- [Module implementation guides](docs/modules/)
+- [Telegram integration — deferred final phase](docs/TELEGRAM-INTEGRATION.md)
 
-## Security and data handling
+## Development data policy
 
-Do not commit credentials, environment files, customer records, assessment evidence, photographs, proprietary standards or confidential Wilmar material. Load framework content only from sources NIKO is authorised to use. Store secrets in local environment variables or deployment-provider secret managers.
-
-## Development status
-
-The initial milestone is the secure application foundation: workspace tenancy, identity and permissions, client/site/engagement management, and a reliable audit trail.
+Use synthetic data only until tenant isolation, authorisation, secure storage, retention and backup controls have been reviewed and tested. Do not commit credentials, customer records, assessment evidence, photographs, proprietary standards or confidential client material.
