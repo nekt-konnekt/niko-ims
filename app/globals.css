@@ -191,3 +191,19 @@ h1 { margin: 8px 0 7px; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.04e
  .cms-page-content>div>main h1{font-size:25px!important;line-height:1.2}
  .cms-page-content>div>main section{min-width:0}
 }
+
+/* NIKO IMS icon system — consistent purple iconography */
+:root{--icon-accent:#8b35e9;--icon-accent-soft:#f3eafe}
+.cms-shell svg,
+.cms-page-content svg{color:var(--icon-accent)}
+.cms-nav-item:hover svg,
+.cms-nav-item.active svg{color:var(--icon-accent)}
+.cms-metric-icon,
+.cms-attention-icon,
+.cms-quick-icon,
+.cms-workspace-icon{background:var(--icon-accent-soft)!important;color:var(--icon-accent)!important}
+.cms-metric-icon svg,
+.cms-attention-icon svg,
+.cms-quick-icon svg,
+.cms-workspace-icon svg{color:var(--icon-accent)!important}
+.cms-icon-button svg{color:var(--icon-accent)}
