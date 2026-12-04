@@ -1,4 +1,4 @@
-# NIKO IMS — Development Status
+# NIKO CONSULT Management System — Development Status
 
 Updated: 2026-12-03
 
@@ -22,6 +22,13 @@ Updated: 2026-12-03
 - Server actions derive workspace identity from the authenticated Clerk organisation; submitted client IDs are checked against that workspace before site creation.
 - Corrected Neon HTTP driver query result handling in workspace synchronisation and dashboard metrics.
 - Workspace name, slug and type are resolved from the active Clerk Organization rather than browser-supplied values.
+
+## Product direction
+
+- Official product name: NIKO CONSULT Management System (NIKO CMS).
+- Telegram approved for automated client notifications and client messaging.
+- Telegram is a communication channel; NIKO CMS remains the authoritative system of record.
+- See docs/TELEGRAM-INTEGRATION.md for phased integration, data, privacy and acceptance requirements.
 
 ## Development infrastructure
 
