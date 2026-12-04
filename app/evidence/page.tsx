@@ -6,6 +6,7 @@ import { EvidenceUploader } from "@/components/evidence-uploader";
 
 type Engagement={id:string;name:string;client_name:string};
 type LinkOption={id:string;label:string;engagement_id:string};
+const EDIT_ROLES = new Set(["owner","admin","lead_consultant","consultant"]);
 type EvidenceRow={id:string;title:string;description:string|null;evidence_type:string;visibility:string;created_at:string;original_filename:string;content_type:string;size_bytes:string;engagement_name:string;client_name:string;uploader:string|null};
 export default async function EvidencePage() {
   if(!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
