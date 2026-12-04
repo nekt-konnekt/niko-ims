@@ -1,6 +1,6 @@
 # NIKO CONSULT — Development Status
 
-Updated: 2026-12-04 (CI passing; Vercel deployment READY)  
+Updated: 2026-12-04 (engagement team assignment increment committed; CI verification pending)  
 Product: NIKO CONSULT Consulting Management System (NIKO CMS)  
 Repository: `nekt-konnekt/niko-ims`
 
@@ -185,3 +185,16 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added engagement activity records for scope changes, milestone additions and deliverable additions.
 - The scheme display remains extensible: ISO standards, ISCC, RSPO and administrator-added certification schemes can be associated through framework editions; client IMS remains optional.
 - GitHub Actions returned no push workflow runs for this latest commit at the time of checking. Build, lint, typecheck and deployed preview verification remain outstanding; do not treat this increment as CI-verified.
+
+
+## Engagement team assignment increment (2026-12-04)
+
+- Reused the existing `engagement_members` relationship table; no duplicate assignment table or schema migration was needed.
+- Added an engagement team section to the engagement detail page, showing assigned NIKO CONSULT members and their delivery roles.
+- Added server actions to assign/update and remove engagement members. Assignment checks the authenticated internal workspace, verifies the engagement belongs to it, and confirms the selected person is an eligible member of that same workspace before writing.
+- Supported engagement roles: lead consultant, consultant, reviewer and project coordinator. The underlying `engagement_role` column is text, so project coordinator does not require a database enum change.
+- Assignment and removal events are added to the engagement activity timeline with the acting app user where available.
+- Fixed the milestone and deliverable date validators to use the intended ISO date pattern.
+- Development database inspection confirmed the existing assignment table, composite engagement/user key, workspace membership roles and one eligible internal workspace member. No production/client data was inserted.
+- Latest code commits: `f0cf58a` (assignment actions), `41a080e` (team UI), `5697e6c` (date validation).
+- TypeScript, lint, build, browser workflow and deployment checks have not yet been confirmed for this increment. Do not treat it as release-verified.
