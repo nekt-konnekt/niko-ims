@@ -23,7 +23,7 @@ const groups = [
     { label: "Standards library", href: "/standards", icon: BookOpenCheck },
     { label: "Documents & evidence", href: "/evidence", icon: FileText },
     { label: "Findings & actions", href: "/actions", icon: ShieldCheck },
-    { label: "Reports & analytics", href: "/reports", icon: Activity, soon: true },
+    { label: "Reports & analytics", href: "/reports", icon: Activity },
   ]},
   { label: "Administration", items: [
     { label: "Workspace settings", href: "/settings", icon: Settings2, soon: true },
@@ -34,7 +34,7 @@ export function WorkspaceAppShell({ children, clerkEnabled = true }: { children:
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const sectionLabels: Record<string, string> = { clients: "Clients & CRM", engagements: "Engagements", standards: "Standards library", assessments: "Assessments & audits", evidence: "Documents & evidence", actions: "Findings & actions" };
+  const sectionLabels: Record<string, string> = { clients: "Clients & CRM", engagements: "Engagements", standards: "Standards library", assessments: "Assessments & audits", evidence: "Documents & evidence", actions: "Findings & actions", reports: "Reports & analytics" };
   const routeParts = pathname.split("/").filter(Boolean);
   const currentSection = routeParts[0] === "dashboard" ? "Overview" : sectionLabels[routeParts[0]] ?? "Workspace";
   const filtered = useMemo(() => groups.map(group => ({
