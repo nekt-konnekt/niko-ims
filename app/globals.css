@@ -431,3 +431,16 @@ body{background:#f7f5fa;color:#252131}
 .client-create-card{position:sticky;top:18px}
 @media(max-width:850px){.clients-layout{grid-template-columns:minmax(0,1fr)}.client-create-card{position:static}}
 @media(max-width:520px){.client-record{padding:14px 13px;gap:10px}.client-record-sites{font-size:10px;gap:5px}.client-record-icon{width:36px;height:36px}.client-form{padding:0 14px 15px}.client-form-intro{margin:0 14px 14px}}
+
+/* Dashboard operational panels */
+.cms-dashboard-list{display:grid}
+.cms-dashboard-list-row{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 0;border-top:1px solid #f0ecf4}
+.cms-list-marker{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:#f2ecfa;color:#7138b8}
+.cms-list-copy{display:grid;gap:4px;flex:1;min-width:0}
+.cms-list-copy strong{overflow:hidden;color:#30283d;font-size:11px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.cms-list-copy small{overflow:hidden;color:#898396;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.cms-dashboard-list-row time{flex:0 0 auto;color:#777286;font-size:9px}
+.cms-empty-state{display:grid;place-items:center;min-height:116px;padding:20px;border:1px dashed #e6deef;border-radius:10px;background:#fcfaff;color:#827b90;text-align:center;font-size:11px;line-height:1.6}
+.cms-card-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#7138b8;font-size:10px;font-weight:700}
+.cms-card-link:hover{color:#592895}
+@media(max-width:700px){.cms-dashboard-list-row{gap:8px}.cms-dashboard-list-row time{font-size:8px}.cms-list-copy strong{white-space:normal}.cms-list-copy small{white-space:normal}}
