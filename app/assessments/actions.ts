@@ -89,6 +89,7 @@ export async function approveAssessment(formData:FormData){
  const ws=await requireInternal(REVIEW_ROLES),id=clean(formData.get("assessment_id"));
  const sql=getDb(),actor=await actorId(sql);
  const result=await sql.query("UPDATE assessments SET status='completed',completed_at=now(),updated_at=now(),updated_by=$3 WHERE workspace_id=$1 AND id=$2 AND status='in_review' RETURNING id",[ws.workspaceId,id,actor]);
+ await sql.query("UPDATE assessment_responses SET visibility='approved_for_release',updated_at=now() WHERE workspace_id=$1 AND assessment_id=$2",[ws.workspaceId,id]);
  if(!result.length) throw new Error("Only an assessment awaiting review can be approved.");
  await sql.query("INSERT INTO assessment_review_events (workspace_id,assessment_id,actor_user_id,event_type) VALUES ($1,$2,$3,'approved')",[ws.workspaceId,id,actor]);
  redirect("/assessments/"+id);
@@ -140,7 +141,7 @@ export async function approveFinding(formData:FormData){
  const id=clean(formData.get("finding_id"));
  if(!/^[0-9a-f-]{36}$/i.test(id))throw new Error("Select a valid finding.");
  const sql=getDb(),actor=await actorId(sql);
- const rows=await sql.query("UPDATE findings SET status='approved',updated_at=now() WHERE workspace_id=$1 AND id=$2 AND status IN ('draft','under_review') AND visibility='internal_draft' RETURNING id,engagement_id",[ws.workspaceId,id]);
+ const rows=await sql.query("UPDATE findings SET status='approved',visibility='approved_for_release',updated_at=now() WHERE workspace_id=$1 AND id=$2 AND status IN ('draft','under_review') AND visibility='internal_draft' RETURNING id,engagement_id",[ws.workspaceId,id]);
  if(!rows.length)throw new Error("This finding is not available for review.");
  await sql.query("INSERT INTO audit_logs (workspace_id,engagement_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES ($1,$2,$3,'finding_approved','finding',$4,jsonb_build_object('visibility','internal_draft'))",[ws.workspaceId,rows[0].engagement_id,actor,id]);
  redirect("/assessments");
