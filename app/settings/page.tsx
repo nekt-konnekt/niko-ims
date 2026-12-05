@@ -1,6 +1,5 @@
 import { ModulePage } from "@/components/module-ui";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { getCurrentWorkspace } from "@/lib/workspace";
 
 export default async function WorkspaceSettingsPage() {
