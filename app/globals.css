@@ -315,12 +315,10 @@ body{background:#f7f5fa;color:#252131}
 .cms-shell,.cms-main,.cms-page-content{min-width:0;max-width:100%}
 .cms-page-content{overflow-x:clip}
 .cms-page-content .min-h-screen{min-height:0!important;background:transparent!important}
-.cms-page-content .bg-\\[\\#f7f8fa\\]{background:transparent!important}
 .cms-page-content .text-emerald-700,
 .cms-page-content .text-emerald-800{color:#7138b8!important}
 .cms-page-content .bg-emerald-700,
 .cms-page-content .bg-emerald-800{background-color:#7138b8!important}
-.cms-page-content .hover\\:bg-emerald-800:hover{background-color:#592895!important}
 .cms-page-content .border-emerald-700{border-color:#7138b8!important}
 .cms-page-content button[class*=bg-emerald],
 .cms-page-content a[class*=bg-emerald]{background-color:#7138b8!important;color:#fff!important}
