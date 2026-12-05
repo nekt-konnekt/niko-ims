@@ -1,3 +1,4 @@
+import { ModulePage } from "@/components/module-ui";
 import { redirect } from "next/navigation";
 import { getCurrentWorkspace } from "@/lib/workspace";
 
