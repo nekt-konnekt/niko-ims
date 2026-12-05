@@ -1,4 +1,5 @@
 import { ModulePage } from "@/components/module-ui";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentWorkspace } from "@/lib/workspace";
 
@@ -81,6 +82,13 @@ export default async function WorkspaceSettingsPage() {
       <section className="rounded-xl border border-purple-100 bg-purple-50/60 p-5">
         <h2 className="font-semibold text-slate-900">Access and security</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">Workspace membership is managed through Clerk. Your current role is displayed above. Role changes, member invitations, audit-log review and configurable workspace policies are not yet available in this settings screen.</p>
+      </section>
+      <section className="rounded-xl border border-purple-100 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><h2 className="font-semibold text-slate-900">Workspace members & roles</h2><p className="mt-1 text-sm text-slate-500">Invite consultants, review membership and manage role assignments.</p></div>
+          <Link href="/settings/members" className="rounded-lg bg-purple-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-purple-800">Manage members</Link>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Available to workspace owners and administrators. Role options depend on the roles configured in Clerk.</p>
       </section>
       <section className="rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="font-semibold text-slate-900">Configuration status</h2>
