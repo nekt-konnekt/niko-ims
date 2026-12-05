@@ -408,3 +408,26 @@ body{background:#f7f5fa;color:#252131}
  .module-progress{grid-column:2;grid-row:2;width:112px}
  .module-empty-state{padding:40px 18px}
 }
+
+
+/* Client register components */
+.clients-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);align-items:start;gap:20px;min-width:0}
+.client-record-list{display:flex;flex-direction:column}
+.client-record{display:flex;align-items:center;gap:13px;padding:16px 18px;border-bottom:1px solid #f0ecf4;text-decoration:none;color:inherit;min-width:0}
+.client-record:last-child{border-bottom:0}
+.client-record:hover{background:#fcfaff}
+.client-record-icon{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:11px;background:#f2ecfa;color:#7138b8}
+.client-record-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.client-record-copy strong{font-size:13px;color:#30283d;overflow-wrap:anywhere}
+.client-record-copy small{font-size:11px;color:#777286}
+.client-record-sites{display:flex;align-items:center;gap:9px;flex-shrink:0;font-size:11px;color:#777286}
+.client-form-intro{margin:0 18px 16px;font-size:12px;color:#777286;line-height:1.5}
+.client-form{display:flex;flex-direction:column;gap:13px;padding:0 18px 18px}
+.client-form label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;color:#494255}
+.client-form input{width:100%;min-height:42px;border:1px solid #e9e4ef;border-radius:9px;padding:0 12px;background:#fff;color:#30283d;font-size:13px;font-weight:400;outline:none}
+.client-form input:focus{border-color:#7138b8;box-shadow:0 0 0 3px #7138b814}
+.client-form button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;margin-top:2px;border:0;border-radius:9px;background:#7138b8;color:white;font-size:12px;font-weight:750;cursor:pointer}
+.client-form button:hover{background:#592895}
+.client-create-card{position:sticky;top:18px}
+@media(max-width:850px){.clients-layout{grid-template-columns:minmax(0,1fr)}.client-create-card{position:static}}
+@media(max-width:520px){.client-record{padding:14px 13px;gap:10px}.client-record-sites{font-size:10px;gap:5px}.client-record-icon{width:36px;height:36px}.client-form{padding:0 14px 15px}.client-form-intro{margin:0 14px 14px}}
