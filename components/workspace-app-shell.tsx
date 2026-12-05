@@ -27,6 +27,7 @@ const groups = [
   ]},
   { label: "Administration", items: [
     { label: "Workspace settings", href: "/settings", icon: Settings2 },
+    { label: "Members & roles", href: "/settings/members", icon: Users },
   ]},
 ];
 
