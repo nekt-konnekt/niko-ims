@@ -20,7 +20,7 @@ export default async function WorkspaceMembersPage() {
         <OrganizationProfile routing="hash" />
       </section>
       <p className="text-xs leading-5 text-slate-500">
-        Membership and role changes are handled by Clerk. Configure NIKO-specific custom roles and permissions in Clerk Dashboard before assigning them. Changes to a member's role may require that member to refresh their session.
+        Membership and role changes are handled by Clerk. Configure NIKO-specific custom roles and permissions in Clerk Dashboard before assigning them. Changes to a member&apos;s role may require that member to refresh their session.
       </p>
     </ModulePage>
   );
