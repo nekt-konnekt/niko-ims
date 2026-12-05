@@ -15,7 +15,7 @@ export default async function WorkspaceSettingsPage() {
     ].filter(Boolean) as string[];
 
     return (
-      <div className="mx-auto max-w-4xl space-y-5">
+      <ModulePage>
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-700">ADMINISTRATION</p>
           <h1 className="mt-2 text-3xl font-bold text-slate-900">Workspace settings</h1>
@@ -27,14 +27,14 @@ export default async function WorkspaceSettingsPage() {
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-mono text-amber-950">{missing.map(key => <li key={key}>{key}</li>)}</ul>
           <p className="mt-3 text-xs text-amber-900">Do not paste secret values into this page or commit them to GitHub.</p>
         </section>
-      </div>
+      </ModulePage>
     );
   }
 
   const workspace = await getCurrentWorkspace();
   if (!workspace) {
     return (
-      <div className="mx-auto max-w-4xl space-y-4">
+      <ModulePage>
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-700">ADMINISTRATION</p>
           <h1 className="mt-2 text-3xl font-bold text-slate-900">Workspace settings</h1>
@@ -43,7 +43,7 @@ export default async function WorkspaceSettingsPage() {
           <h2 className="font-semibold text-amber-950">No active organisation selected</h2>
           <p className="mt-2 text-sm text-amber-900">Use the organisation switcher in the sidebar to select your NIKO CONSULT workspace. Workspace settings are available after an organisation is selected.</p>
         </section>
-      </div>
+      </ModulePage>
     );
   }
 
@@ -58,7 +58,7 @@ export default async function WorkspaceSettingsPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-7">
+    <ModulePage>
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-purple-700">ADMINISTRATION</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-900">Workspace settings</h1>
@@ -93,6 +93,6 @@ export default async function WorkspaceSettingsPage() {
           ))}
         </div>
       </section>
-    </div>
+    </ModulePage>
   );
 }
