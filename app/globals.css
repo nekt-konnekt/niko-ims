@@ -456,3 +456,41 @@ body{background:#f7f5fa;color:#252131}
 .client-record-meta b{color:#592895;font-weight:700}
 @media(max-width:850px){.client-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.client-summary-grid{gap:9px}.client-summary-card{padding:12px;gap:9px}.client-summary-icon{width:33px;height:33px;flex-basis:33px}.client-summary-copy strong{font-size:18px}.client-summary-copy small{font-size:9px}}
+
+
+/* NIKO shared shell: migration layer for the remaining legacy module pages */
+.module-page{display:flex;flex-direction:column;gap:24px;width:100%;max-width:1180px;min-width:0;margin:0 auto;color:#252131}
+.module-page>div,.module-page>section,.module-page>main,.module-page>header{min-width:0;max-width:100%}
+.module-page h1{color:#252131;letter-spacing:-.04em}
+.module-page h2,.module-page h3{color:#30283d}
+.module-page [class*=text-emerald]{color:#7138b8!important}
+.module-page [class*=bg-emerald]{background-color:#7138b8!important;color:#fff}
+.module-page [class*=border-emerald]{border-color:#7138b8!important}
+.module-page a:hover{color:#592895}
+.module-page [class*=rounded-xl][class*=bg-white],
+.module-page section[class*=bg-white],
+.module-page article[class*=bg-white]{border-color:#e9e4ef;border-radius:13px;box-shadow:0 2px 8px #30204406}
+.module-page input:focus,.module-page select:focus,.module-page textarea:focus{outline:0;border-color:#7138b8;box-shadow:0 0 0 3px #7138b814}
+.module-page button:focus-visible,.module-page a:focus-visible{outline:3px solid #7138b84d;outline-offset:2px}
+.module-page [class*=bg-amber-50]{background:#faf6ff}
+.module-page [class*=border-amber-200]{border-color:#e8dcf5}
+.module-page [class*=text-amber-9]{color:#592895}
+.module-page [class*=bg-slate-50]{background:#f8f6fb}
+.module-page [class*=text-slate-9]{color:#30283d}
+.module-page [class*=border-slate-2]{border-color:#e9e4ef}
+.module-page [class*=divide-slate-1]>*+*{border-color:#f0ecf4}
+@media(max-width:700px){
+ .module-page{gap:18px;padding:3px 0 26px}
+ .module-page h1{font-size:25px!important;line-height:1.2;overflow-wrap:anywhere}
+ .module-page p{overflow-wrap:anywhere}
+ .module-page [class*=grid-cols-]{grid-template-columns:minmax(0,1fr)!important}
+ .module-page [class*=flex]{min-width:0;flex-wrap:wrap}
+ .module-page section,.module-page article{max-width:100%;min-width:0}
+ .module-page table{display:block;width:100%;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ .module-page input,.module-page select,.module-page textarea{width:100%;max-width:100%;min-width:0}
+ .module-page button{max-width:100%;white-space:normal}
+ .module-page [class*=px-8]{padding-left:14px!important;padding-right:14px!important}
+ .module-page [class*=px-6]{padding-left:14px!important;padding-right:14px!important}
+ .module-page [class*=py-10]{padding-top:23px!important;padding-bottom:28px!important}
+ .module-page [class*=text-3xl]{font-size:25px!important}
+}
