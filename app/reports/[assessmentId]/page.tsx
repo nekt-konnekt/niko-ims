@@ -43,7 +43,7 @@ export default async function AssessmentReportPage({params}:{params:Promise<{ass
   ) as ReleaseRow[];
   const latest=releases[0];
   const canRelease=["owner","admin","lead_consultant","reviewer"].includes(workspace.role);
-  const report=latest?.snapshot;
+  const report=latest?.snapshot as ReportSnapshot;
 
   return <ModulePage>
     <div className="print:hidden"><ModuleHeader eyebrow="NIKO CONSULT · CLIENT REPORTING" title="Assessment report" description={assessment.client_name+" · "+assessment.engagement_name+" · "+assessment.name} action={<Link href={"/assessments/"+assessmentId} className="module-primary-action">Back to assessment</Link>}/></div>
