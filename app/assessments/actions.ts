@@ -89,8 +89,9 @@ export async function approveAssessment(formData:FormData){
  const ws=await requireInternal(REVIEW_ROLES),id=clean(formData.get("assessment_id"));
  const sql=getDb(),actor=await actorId(sql);
  const result=await sql.query("UPDATE assessments SET status='completed',completed_at=now(),updated_at=now(),updated_by=$3 WHERE workspace_id=$1 AND id=$2 AND status='in_review' RETURNING id",[ws.workspaceId,id,actor]);
- await sql.query("UPDATE assessment_responses SET visibility='approved_for_release',updated_at=now() WHERE workspace_id=$1 AND assessment_id=$2",[ws.workspaceId,id]);
  if(!result.length) throw new Error("Only an assessment awaiting review can be approved.");
+ await sql.query("UPDATE assessment_responses SET visibility='approved_for_release',updated_at=now() WHERE workspace_id=$1 AND assessment_id=$2",[ws.workspaceId,id]);
+ await sql.query("INSERT INTO audit_logs (workspace_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES ($1,$2,'assessment_approved','assessment',$3,$4::jsonb)",[ws.workspaceId,actor,id,JSON.stringify({released_response_visibility:'approved_for_release'})]);
  await sql.query("INSERT INTO assessment_review_events (workspace_id,assessment_id,actor_user_id,event_type) VALUES ($1,$2,$3,'approved')",[ws.workspaceId,id,actor]);
  redirect("/assessments/"+id);
 }
