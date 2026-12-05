@@ -1,3 +1,4 @@
+import { ModulePage } from "@/components/module-ui";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Activity, AlertTriangle, BriefcaseBusiness, CheckCircle2, ClipboardCheck, FileText, ShieldAlert } from "lucide-react";
@@ -48,7 +49,7 @@ export default async function ReportsPage(){
   {label:"Overdue actions",value:m.overdue_actions,icon:<AlertTriangle size={18}/>},
   {label:"Evidence records",value:m.evidence_records,icon:<FileText size={18}/>},
  ];
- return <div className="mx-auto max-w-7xl space-y-7">
+ return <ModulePage>
   <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">NIKO CONSULT · PERFORMANCE</p><h1 className="mt-2 text-3xl font-bold text-slate-900">Reports & analytics</h1><p className="mt-2 max-w-2xl text-sm text-slate-500">A live operational summary of consulting engagements, assessments, findings, corrective actions and evidence in this workspace.</p></div><span className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">Live workspace data</span></div>
   <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{cards.map(card=><article key={card.label} className="rounded-xl border border-slate-200 bg-white p-5"><div className="flex items-center justify-between text-slate-500"><span className="text-xs">{card.label}</span><span className="text-emerald-700">{card.icon}</span></div><p className="mt-3 text-3xl font-bold text-slate-900">{Number(card.value).toLocaleString()}</p></article>)}</section>
   <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -61,5 +62,5 @@ export default async function ReportsPage(){
   </section>
   <section className="overflow-hidden rounded-xl border border-rose-200 bg-white"><div className="flex items-center justify-between border-b border-rose-100 bg-rose-50/60 px-5 py-4"><div><h2 className="font-bold text-slate-900">Overdue corrective actions</h2><p className="mt-1 text-xs text-slate-500">Open actions with a due date earlier than today</p></div><span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800">{overdue.length} shown</span></div>{overdue.length?<div className="divide-y divide-slate-100">{overdue.map(a=><Link key={a.id} href={"/actions/"+a.id} className="grid gap-2 px-5 py-3 hover:bg-slate-50 sm:grid-cols-[1fr_auto] sm:items-center"><div><p className="text-sm font-semibold text-slate-800">{a.title}</p><p className="mt-1 text-xs text-slate-500">{a.client_name} · {a.engagement_name} · {a.owner_name??"Unassigned"}</p></div><span className="text-xs font-semibold text-rose-700">Due {a.due_date}</span></Link>)}</div>:<p className="p-6 text-sm text-slate-500">No overdue corrective actions. Good work keeping delivery on track.</p>}</section>
   <p className="text-xs text-slate-400">This is an operational snapshot, not a released client report or a certification decision. Client-facing report templates, approval, immutable release history and export workflows are separate future increments.</p>
- </div>;
+ </ModulePage>;
 }
