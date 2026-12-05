@@ -9,9 +9,9 @@ import { ModuleCard, ModuleEmptyState, ModuleHeader, ModulePage } from "@/compon
 type ClientRow = { id: string; name: string; legal_name: string | null; industry: string | null; country_code: string | null; site_count: number; engagement_count: number; active_engagement_count: number };
 type Summary = { clients: number; sites: number; engagements: number; active_engagements: number };
 
-export default async function ClientsPage() {
+export default async function ClientsPage({ searchParams }: { searchParams?: Promise<{ error?: string; created?: string }> }) {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
-  const workspace = await getCurrentWorkspace();
+  const params = searchParams ? await searchParams : {};\n  const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/dashboard");
   const sql = getDb();
   const [rows, summaryRows] = await Promise.all([
