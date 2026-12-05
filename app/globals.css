@@ -254,3 +254,48 @@ body{background:var(--background);color:var(--niko-ink)}
 .cms-metric-icon.violet svg,.cms-attention-icon.violet svg,.cms-quick-icon svg,.cms-workspace-icon svg{color:var(--niko-purple)}
 .cms-security-mark{color:#28724d}
 @media(max-width:700px){.cms-sidebar{border-right-color:var(--niko-border)}}
+
+
+/* NIKO IMS redesign refinement: clearer hierarchy, compact enterprise navigation */
+:root{
+ --background:#f7f5fa;--foreground:#252131;--muted:#777286;--line:#e9e4ef;
+ --brand:#7138b8;--brand-dark:#592895;
+ --niko-purple:#7138b8;--niko-purple-dark:#592895;--niko-lavender:#f2ecfa;
+ --niko-ink:#252131;--niko-muted:#777286;--niko-border:#e9e4ef;
+}
+body{background:#f7f5fa;color:#252131}
+.cms-shell{background:#f7f5fa;color:#252131}
+.cms-sidebar{background:#fff;border-right-color:#e9e4ef;box-shadow:1px 0 0 #7138b805}
+.cms-brand-mark,.cms-avatar-placeholder{background:#7138b8}
+.cms-brand strong{letter-spacing:.055em}
+.cms-workspace-label,.cms-nav-heading{color:#8b8497;letter-spacing:.09em;text-transform:uppercase;font-size:9px}
+.cms-org-switcher button{border-color:#e9e4ef;background:#fcfbfe}
+.cms-search{background:#fcfbfe;border-color:#e9e4ef}
+.cms-nav{gap:21px}
+.cms-nav-item{min-height:40px;color:#625b70;font-size:12px}
+.cms-nav-item:hover{background:#f7f2fc;color:#592895}
+.cms-nav-item.active{background:#f0e8fa;color:#592895;box-shadow:inset 2px 0 #7138b8}
+.cms-nav-item svg{color:#7138b8}
+.cms-sidebar-foot{border-top-color:#eee9f3}
+.cms-topbar{background:#fff;border-bottom-color:#e9e4ef}
+.cms-breadcrumb strong{color:#30283d}
+.cms-environment{background:#f7f2fc;border-color:#e8dcf5;color:#7138b8}
+.cms-page-content{max-width:1540px;padding:34px 38px 54px}
+.cms-page-heading h1{font-size:31px;font-weight:760;letter-spacing:-.045em;color:#282236}
+.cms-page-heading p{font-size:13px;color:#777286;line-height:1.55}
+.cms-eyebrow{color:#7138b8;letter-spacing:.15em}
+.cms-section-heading h2,.cms-card-head h2{color:#30283d}
+.cms-metric-grid{gap:15px}
+.cms-metric-card{border-color:#e9e4ef;border-radius:13px;padding:18px;box-shadow:0 2px 7px #32204406;transition:transform .16s,box-shadow .16s}
+.cms-metric-card:hover{transform:translateY(-2px);box-shadow:0 7px 20px #3220440c}
+.cms-metric-icon.violet,.cms-attention-icon.violet,.cms-quick-icon,.cms-workspace-icon{background:#f2ecfa;color:#7138b8}
+.cms-card{border-color:#e9e4ef;border-radius:13px;box-shadow:0 2px 7px #32204405}
+.cms-quick-link{border-color:#eee9f3;background:#fff}
+.cms-quick-link:hover{border-color:#d9c6ed;background:#fcfaff}
+.cms-quick-link strong{color:#332b40}
+.cms-quick-link>svg{color:#8c69b4}
+.cms-info-row{border-bottom-color:#f0ecf4}
+.cms-footer-note{padding-top:2px}
+.cms-page-content button:focus-visible,.cms-page-content a:focus-visible,.cms-sidebar a:focus-visible{outline:3px solid #7138b84d;outline-offset:2px}
+@media(max-width:1050px){.cms-page-content{padding:27px 24px 42px}}
+@media(max-width:700px){.cms-page-content{padding:23px 16px 36px}.cms-page-heading h1{font-size:26px}.cms-metric-card{border-radius:11px}}
