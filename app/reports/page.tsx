@@ -39,6 +39,12 @@ export default async function ReportsPage(){
   sql.query("SELECT status::text AS status,count(*)::int AS total FROM assessments WHERE workspace_id=$1 GROUP BY status::text ORDER BY status::text",[ws.workspaceId]) as unknown as Promise<StatusRow[]>,
   sql.query("SELECT classification,count(*)::int AS total FROM findings WHERE workspace_id=$1 GROUP BY classification ORDER BY total DESC",[ws.workspaceId]) as unknown as Promise<Array<{classification:string|null;total:number}>>
  ]);
+ const reportable=await sql.query(`SELECT a.id,a.name,c.name AS client_name,e.name AS engagement_name,a.completed_at,
+   (SELECT count(*)::int FROM record_releases rr WHERE rr.workspace_id=a.workspace_id AND rr.record_type='assessment_report' AND rr.record_id=a.id AND rr.revoked_at IS NULL) AS report_versions
+   FROM assessments a JOIN engagements e ON e.workspace_id=a.workspace_id AND e.id=a.engagement_id
+   JOIN clients c ON c.workspace_id=e.workspace_id AND c.id=e.client_id
+   WHERE a.workspace_id=$1 AND a.status='completed'
+   ORDER BY a.completed_at DESC NULLS LAST LIMIT 20`,[ws.workspaceId]) as Array<{id:string;name:string;client_name:string;engagement_name:string;completed_at:string|null;report_versions:number}>;
  const m=metricRows[0]??{clients:0,engagements:0,active_engagements:0,assessments:0,open_findings:0,open_actions:0,overdue_actions:0,evidence_records:0};
  const cards=[
   {label:"Clients",value:m.clients,icon:<BriefcaseBusiness size={18}/>},
@@ -61,6 +67,10 @@ export default async function ReportsPage(){
    </div>
   </section>
   <section className="overflow-hidden rounded-xl border border-rose-200 bg-white"><div className="flex items-center justify-between border-b border-rose-100 bg-rose-50/60 px-5 py-4"><div><h2 className="font-bold text-slate-900">Overdue corrective actions</h2><p className="mt-1 text-xs text-slate-500">Open actions with a due date earlier than today</p></div><span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800">{overdue.length} shown</span></div>{overdue.length?<div className="divide-y divide-slate-100">{overdue.map(a=><Link key={a.id} href={"/actions/"+a.id} className="grid gap-2 px-5 py-3 hover:bg-slate-50 sm:grid-cols-[1fr_auto] sm:items-center"><div><p className="text-sm font-semibold text-slate-800">{a.title}</p><p className="mt-1 text-xs text-slate-500">{a.client_name} · {a.engagement_name} · {a.owner_name??"Unassigned"}</p></div><span className="text-xs font-semibold text-rose-700">Due {a.due_date}</span></Link>)}</div>:<p className="p-6 text-sm text-slate-500">No overdue corrective actions. Good work keeping delivery on track.</p>}</section>
-  <p className="text-xs text-slate-400">This is an operational snapshot, not a released client report or a certification decision. Client-facing report templates, approval, immutable release history and export workflows are separate future increments.</p>
+  <section className="overflow-hidden rounded-xl border border-purple-100 bg-white">
+   <div className="border-b border-purple-100 px-5 py-4"><h2 className="font-bold text-slate-900">Client-ready assessment reports</h2><p className="mt-1 text-xs text-slate-500">Completed assessments available for controlled report release and PDF export.</p></div>
+   {reportable.length?<div className="divide-y divide-slate-100">{reportable.map(a=><Link key={a.id} href={"/reports/"+a.id} className="grid gap-2 px-5 py-4 hover:bg-purple-50/40 sm:grid-cols-[1fr_auto] sm:items-center"><div><p className="text-sm font-semibold text-slate-900">{a.name}</p><p className="mt-1 text-xs text-slate-500">{a.client_name} · {a.engagement_name} · {a.completed_at?new Date(a.completed_at).toLocaleDateString():"Completed"}</p></div><span className="text-xs font-semibold text-purple-700">{a.report_versions? a.report_versions+" released version(s)":"Prepare report"} →</span></Link>)}</div>:<p className="p-6 text-sm text-slate-500">No completed assessments are ready for client report release yet.</p>}
+  </section>
+  <p className="text-xs text-slate-400">Operational analytics are separate from immutable client report releases. Released reports are snapshots of approved assessment content and do not constitute a certification decision.</p>
  </ModulePage>;
 }
