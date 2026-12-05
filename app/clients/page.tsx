@@ -11,7 +11,8 @@ type Summary = { clients: number; sites: number; engagements: number; active_eng
 
 export default async function ClientsPage({ searchParams }: { searchParams?: Promise<{ error?: string; created?: string }> }) {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/dashboard");
-  const params = searchParams ? await searchParams : {};\n  const workspace = await getCurrentWorkspace();
+  const params = searchParams ? await searchParams : {};
+  const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/dashboard");
   const sql = getDb();
   const [rows, summaryRows] = await Promise.all([
