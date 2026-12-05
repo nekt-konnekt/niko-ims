@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, MapPin, Plus, Building2, BriefcaseBusiness, Users, CalendarDays, Layers3, Activity, Mail, Phone, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Plus, BriefcaseBusiness, Users, CalendarDays, Activity, Mail, Phone } from "lucide-react";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
 import { createSite, createClientContact, createClientActivity } from "../actions";
@@ -63,7 +63,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ c
       {engagements.length ? <div className="client-engagement-list">{engagements.map(e => <Link href={"/engagements/" + e.id} key={e.id} className="client-engagement-row">
         <span className="client-engagement-icon"><BriefcaseBusiness size={18}/></span>
         <span className="client-engagement-main"><strong>{e.name}</strong><small>{e.reference_code || "No reference"} · {e.priority || "Standard priority"}</small><span className="client-framework-tags">{e.framework_names ? e.framework_names.split(", ").map(name => <i key={name}>{name}</i>) : <i>Frameworks not assigned</i>}</span></span>
-        <span className={"client-engagement-status " + (e.status.toLowerCase() === "active" ? "is-active" : "")}>{e.status.replaceAll("_", " ")}</span>
+        <span className={"client-engagement-status " + (e.status.toLowerCase() === "active" ? "is-active" : "")}>{e.status.replace(/_/g, " ")}</span>
         <span className="client-engagement-date"><CalendarDays size={13}/>{e.target_end_date ? new Date(e.target_end_date + "T00:00:00").toLocaleDateString() : "No target date"}</span>
         <ArrowRight size={16} className="client-engagement-arrow"/>
       </Link>)}</div> : <div className="client-detail-empty"><BriefcaseBusiness size={22}/><strong>No engagements yet</strong><p>Create a consulting engagement to connect standards, sites, consultants and delivery milestones to this client.</p><Link href="/engagements">Open engagement register <ArrowRight size={14}/></Link></div>}
@@ -96,7 +96,7 @@ export default async function ClientDetailPage({ params }: { params: Promise<{ c
         </ModuleCard>
       </div>
       <ModuleCard title="Relationship activity" meta={<span className="module-count">Latest {activities.length}</span>}>
-        {activities.length ? <div className="client-activity-list">{activities.map(a => <article key={a.id} className="client-activity-item"><span className="client-activity-dot"/><div><div className="client-activity-meta"><strong>{a.activity_type.replaceAll("_", " ")}</strong><time>{new Date(a.occurred_at).toLocaleString()}</time></div><h3>{a.subject}</h3>{a.contact_name ? <small>With {a.contact_name}</small> : null}{a.details ? <p>{a.details}</p> : null}{a.follow_up_at ? <em>Follow-up: {new Date(a.follow_up_at).toLocaleString()}</em> : null}</div></article>)}</div> : <p className="client-detail-muted">No relationship activity recorded yet.</p>}
+        {activities.length ? <div className="client-activity-list">{activities.map(a => <article key={a.id} className="client-activity-item"><span className="client-activity-dot"/><div><div className="client-activity-meta"><strong>{a.activity_type.replace(/_/g, " ")}</strong><time>{new Date(a.occurred_at).toLocaleString()}</time></div><h3>{a.subject}</h3>{a.contact_name ? <small>With {a.contact_name}</small> : null}{a.details ? <p>{a.details}</p> : null}{a.follow_up_at ? <em>Follow-up: {new Date(a.follow_up_at).toLocaleString()}</em> : null}</div></article>)}</div> : <p className="client-detail-muted">No relationship activity recorded yet.</p>}
         <details className="client-inline-form"><summary><Plus size={15}/> Log an interaction</summary><form action={createClientActivity}>
           <input type="hidden" name="client_id" value={client.id}/>
           <label>Activity type<select name="activity_type"><option value="call">Call</option><option value="email">Email</option><option value="meeting">Meeting</option><option value="site_visit">Site visit</option><option value="note">Note</option><option value="follow_up">Follow-up</option></select></label>
