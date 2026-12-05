@@ -4,6 +4,7 @@ import { ModuleHeader, ModulePage } from "@/components/module-ui";
 import { getCurrentWorkspace } from "@/lib/workspace";
 import { getDb } from "@/lib/db";
 import { releaseAssessmentReport } from "../actions";
+import { PrintReportButton } from "@/components/print-report-button";
 
 type ReportSnapshot = {
   report_type: string;
@@ -53,7 +54,7 @@ export default async function AssessmentReportPage({params}:{params:Promise<{ass
     </section> : <>
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-100 bg-purple-50/60 p-4 print:hidden">
         <div><p className="text-sm font-semibold text-purple-950">Released report · Version {latest.release_version}</p><p className="mt-1 text-xs text-purple-800">Released {new Date(latest.released_at).toLocaleString()} by {latest.released_by_name??"NIKO CONSULT"}</p></div>
-        <button onClick={undefined} className="rounded-lg border border-purple-200 bg-white px-4 py-2 text-xs font-semibold text-purple-800" type="button">Use your browser's Print command to save as PDF</button>
+        <PrintReportButton />
       </section>
       <article className="space-y-7 rounded-xl border border-slate-200 bg-white p-6 sm:p-10 print:border-0 print:p-0 print:shadow-none">
         <header className="border-b border-slate-200 pb-6">
