@@ -546,7 +546,7 @@ body{background:#f7f5fa;color:#252131}
 .client-inline-form summary::-webkit-details-marker{display:none}
 .client-inline-form form{display:grid;gap:10px;padding-top:14px}
 .client-inline-form label{display:grid;gap:5px;color:#5d566a;font-size:10px;font-weight:650}
-.client-inline-form input,.client-inline-form select,.client-inline-form textarea{width:100%;min-width:0;border:1px solid #e8e3ed;border-radius:8px;background:#fff;padding:9px 10px;color:#30283d;font:400 11px inherit;outline:none}
+.client-inline-form input,.client-inline-form select,.client-inline-form textarea{width:100%;min-width:0;border:1px solid #e8e3ed;border-radius:8px;background:#fff;padding:9px 10px;color:#30283d;font-family:inherit;font-size:11px;font-weight:400;outline:none}
 .client-inline-form input:focus,.client-inline-form select:focus,.client-inline-form textarea:focus{border-color:#a783d0;box-shadow:0 0 0 3px #7138b812}
 .client-inline-form button{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:8px;background:#7138b8;padding:10px 12px;color:#fff;font-size:10px;font-weight:750;cursor:pointer}
 .client-inline-form button:hover{background:#592895}
