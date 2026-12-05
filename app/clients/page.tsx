@@ -23,7 +23,7 @@ export default async function ClientsPage() {
       "LEFT JOIN engagements e ON e.workspace_id = c.workspace_id AND e.client_id = c.id " +
       "WHERE c.workspace_id = $1 GROUP BY c.id ORDER BY c.name",
       [workspace.workspaceId]
-    ) as Promise<ClientRow[]>,
+    ),
     sql.query(
       "SELECT count(DISTINCT c.id)::int AS clients, count(DISTINCT s.id)::int AS sites, " +
       "count(DISTINCT e.id)::int AS engagements, " +
@@ -33,6 +33,7 @@ export default async function ClientsPage() {
       [workspace.workspaceId]
     )
   ]);
+  const clientRows = rows as unknown as ClientRow[];
   const summary = (summaryRows[0] ?? { clients: 0, sites: 0, engagements: 0, active_engagements: 0 }) as Summary;
 
   return <ModulePage>
@@ -46,8 +47,8 @@ export default async function ClientsPage() {
     </div>
     <div className="clients-layout">
       <ModuleCard title="Client register" meta={<span className="module-count">{rows.length} clients</span>}>
-        {rows.length ? <div className="client-record-list">
-          {rows.map(client => <Link key={client.id} href={"/clients/" + client.id} className="client-record">
+        {clientRows.length ? <div className="client-record-list">
+          {clientRows.map(client => <Link key={client.id} href={"/clients/" + client.id} className="client-record">
             <span className="client-record-icon"><Building2 size={18}/></span>
             <span className="client-record-copy"><strong>{client.name}</strong>
               <small>{[client.industry, client.country_code].filter(Boolean).join(" · ") || "Industry and country not specified"}</small>
