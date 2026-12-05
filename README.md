@@ -1,69 +1,223 @@
-# NIKO CONSULT
-## Consulting Management System
+# NIKO CONSULT — Integrated Management System Consulting Platform
 
-One platform for managing the consulting business: clients and CRM, engagements, assessments and audits, standards, evidence, corrective actions, reports and analytics.
+**NIKO CMS** is the consulting operations platform being developed for **NIKO CONSULT**. It brings client relationships, consulting engagements, standards governance, assessments, evidence, findings, corrective actions and operational reporting into one workspace.
 
-NIKO CONSULT Consulting Management System (NIKO CMS) is the working product name. The repository remains named `niko-ims` for continuity with existing integrations.
+The platform is designed to support consultants and client teams throughout the management-system improvement lifecycle—from initial engagement and gap assessment through implementation support, internal audit, corrective action, readiness review and continual improvement.
 
-## Product modules
+> **Product boundary:** NIKO CMS is a consulting and assessment management platform. It does not certify organisations, issue certificates, replace certification bodies or regulators, or make professional compliance decisions on behalf of consultants.
 
-- **Clients & CRM** — client organisations, contacts, sites and relationship history.
-- **Engagements** — consulting projects, scope, delivery dates, teams and status.
-- **Assessments & Audits** — assessment plans, framework requirements, questions, responses, observations and review.
-- **Standards Library** — ISO 9001, ISO 14001, ISO 45001, optional client-specific IMS (only where the client has one), ISCC and RSPO; controlled editions and NIKO-authored assessment guidance.
-- **Documents & Evidence** — secure document storage, evidence capture, versioning and traceable links to assessments.
-- **Corrective Actions** — findings, recommendations, action ownership, updates and verification.
-- **Reports & Analytics** — reviewed reports, engagement performance and operational insight.
-- **Telegram integration** — automated notifications and client conversations. **This is the final planned module**, after the core consulting modules are stable.
+The GitHub repository remains named `niko-ims` for continuity with existing integrations.
+
+---
+
+## At a glance
+
+| | |
+|---|---|
+| Product | NIKO CONSULT Consulting Management System (NIKO CMS) |
+| Repository | `nekt-konnekt/niko-ims` |
+| Development branch | `development` |
+| Application | Next.js 16, React 19 and TypeScript |
+| Authentication | Clerk |
+| Database | Neon PostgreSQL |
+| File storage | Cloudflare R2 integration (configuration and end-to-end validation pending) |
+| Hosting | Vercel |
+| Styling | Tailwind CSS |
+
+## Product capabilities
+
+The platform is organised around the following consulting workflows:
+
+| Module | Purpose | Current status |
+|---|---|---|
+| **Clients & CRM** | Manage client organisations, contacts, sites and relationship activity. | In progress |
+| **Engagements** | Define scope, objectives, framework coverage, delivery teams, milestones and deliverables. | In progress |
+| **Standards Library** | Govern framework records, controlled editions, requirements and NIKO-authored assessment guidance. | In progress; controlled editions and content still need to be populated |
+| **Assessments & Audits** | Set up assessments, capture responses and observations, and support review and approval. | In progress |
+| **Documents & Evidence** | Register evidence, associate it with assessment records and findings, and manage private files. | Initial workflows implemented; storage configuration and security validation remain |
+| **Findings & Corrective Actions** | Review findings, assign actions, record root cause and corrective plans, track progress and verify completion. | Initial internal workflow implemented |
+| **Reports & Analytics** | View operational delivery metrics and assessment/action summaries. | Internal dashboard implemented; client report publishing remains |
+| **Workspace Settings** | View workspace identity and integration configuration status. | Initial settings screen implemented |
+| **Telegram integration** | Support opt-in notifications and client conversations. | Deferred to the final product phase |
+
+Module status describes the current development state, not a production-readiness certification. See [Development Status](docs/DEVELOPMENT-STATUS.md) for implementation detail and outstanding work.
+
+## Supported frameworks and schemes
+
+The initial framework catalogue covers:
+
+- **ISO 9001** — Quality Management Systems
+- **ISO 14001** — Environmental Management Systems
+- **ISO 45001** — Occupational Health and Safety Management Systems
+- **ISCC** — the applicable International Sustainability and Carbon Certification scheme and system
+- **RSPO** — the applicable Roundtable on Sustainable Palm Oil standard or certification system
+- **Client-specific Integrated Management Systems (IMS)** — included only where a client already has a controlled IMS, and provides its applicable scope, edition and usage permissions
+
+ISCC and RSPO are scheme families, not single universal checklists. The applicable scheme, standard, scope and edition must be selected for each engagement. Framework catalogue metadata does not mean that licensed standard content or assessment-ready editions have been loaded.
+
+**Copyright and licensing:** Only reproduce standard or scheme content where NIKO CONSULT has the appropriate licence or permission. Keep source references distinct from NIKO-authored interpretations, guidance and assessment questions.
 
 ## Product principles
 
-- NIKO CMS is the authoritative system of record.
-- Internal consultant working notes are private by default. Client visibility requires an explicit, authorised release.
-- Workspace and engagement access must be enforced on the server, not merely hidden in the interface.
-- Evidence and reports must retain traceable history.
-- The system supports consulting and assessment work; it does not certify organisations or replace professional judgement, regulators or certification bodies.
-- Load standards content only where NIKO has the appropriate licence or permission. Prefer NIKO-authored guidance and controlled source references.
+1. **One authoritative record:** NIKO CMS is the system of record for consulting delivery.
+2. **Private by default:** Internal consultant notes, draft observations and preliminary conclusions must not become client-visible automatically.
+3. **Explicit release:** Client-facing records require an authorised, attributable release action.
+4. **Server-side security:** Workspace, engagement and role permissions must be enforced on the server and verified at the database boundary—not only hidden in the interface.
+5. **Traceability:** Findings, corrective actions, evidence and reports should remain linked to their source records and retain meaningful history.
+6. **Professional oversight:** Consultants remain responsible for technical judgement, assessment conclusions and recommendations.
+7. **Field usability:** The application is being designed for responsive use on desktop browsers and mobile devices.
 
-## Current implementation snapshot
+## Technology
 
-The repository contains a Next.js 16 / TypeScript application, Clerk integration points, Neon PostgreSQL access, a core schema migration, workspace synchronisation, a dashboard, client/site workflows, engagement workflows and a standards-library interface.
+- [Next.js](https://nextjs.org/) 16 and [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Clerk](https://clerk.com/) for authentication and organisation context
+- [Neon](https://neon.tech/) for PostgreSQL
+- [Cloudflare R2](https://developers.cloudflare.com/r2/) for planned private evidence-object storage
+- [Vercel](https://vercel.com/) for hosting and preview deployments
+- [GitHub Actions](https://github.com/features/actions) for repository checks
 
-Implemented workflows are still partial. Assessments, secure evidence upload, findings/action workflows and report production require further implementation. See [Development Status](docs/DEVELOPMENT-STATUS.md) and the module guides under [docs/modules](docs/modules/).
+The project uses free tiers and open-source tooling during development where practical. Review provider limits, licensing and commercial terms before a production launch.
 
-## Development stack
+## Getting started
 
-- Next.js and TypeScript
-- Tailwind CSS
-- Clerk authentication
-- Neon PostgreSQL
-- Cloudflare R2 planned for private object storage
-- Vercel hosting
-- GitHub source control
+### Prerequisites
 
-Use free tiers and open-source tooling for development where practical. Confirm provider limits and terms before commercial use. Keep credentials out of source control and use environment variables or deployment secrets.
+- Node.js (use a current LTS release)
+- npm
+- A Clerk development application
+- A Neon PostgreSQL development database
+- Cloudflare R2 credentials when testing evidence-file storage
 
-## Recommended build order
+### 1. Clone the repository
 
-1. Secure application foundation: authentication, workspace tenancy, authorisation and audit controls.
-2. Clients & CRM.
-3. Engagements.
-4. Standards Library.
-5. Assessments & Audits.
-6. Documents & Evidence.
-7. Findings, Corrective Actions and Verification.
-8. Reports & Analytics.
-9. Telegram notifications and client conversations.
+```bash
+git clone https://github.com/nekt-konnekt/niko-ims.git
+cd niko-ims
+git checkout development
+```
 
-## QHSE consulting delivery\n\nNIKO CMS supports NIKO CONSULT's consulting lifecycle from client onboarding and engagement planning through gap assessment, implementation support, internal audit, corrective action, readiness review, certification-body coordination and ongoing improvement. NIKO CONSULT does not issue certifications. See [QHSE Consulting Delivery](docs/modules/qhse-consulting-delivery.md).\n\n## Documentation
+### 2. Install dependencies
 
-- [Product requirements](docs/PRD.md)
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Copy the example file:
+
+```bash
+cp .env.example .env.local
+```
+
+Populate the required values in `.env.local`:
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key for the selected environment |
+| `CLERK_SECRET_KEY` | Clerk server-side secret key |
+| `DATABASE_URL` | Neon PostgreSQL connection string |
+| `R2_ACCOUNT_ID` | Cloudflare account identifier |
+| `R2_ACCESS_KEY_ID` | R2 access key |
+| `R2_SECRET_ACCESS_KEY` | R2 secret access key |
+| `R2_BUCKET_NAME` | Private R2 bucket name |
+| `NEXT_PUBLIC_APP_URL` | Application URL; defaults to `http://localhost:3000` in the example |
+
+Use development credentials locally. Keep secrets in local environment files or deployment secret stores; never commit them or paste them into issues, pull requests or chat.
+
+### 4. Prepare the database
+
+Review the migration files in `db/migrations/` and the [data model and security notes](docs/DATA-MODEL.md) before applying schema changes.
+
+Apply migrations to a development database only, in the documented order. Do not assume that a migration has been applied merely because its SQL file exists. Confirm the target database and branch before executing database changes.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Available scripts
+
+```bash
+npm run dev        # Start the local development server
+npm run lint       # Run ESLint
+npm run typecheck  # Run TypeScript checks
+npm run build      # Create a production build
+npm run start      # Run the production server locally
+```
+
+## Repository structure
+
+```text
+.
+├── app/                 # Next.js routes, pages and server actions
+├── components/          # Shared interface components
+├── db/
+│   └── migrations/      # PostgreSQL schema migrations
+├── docs/
+│   ├── modules/         # Module-level requirements and implementation guides
+│   ├── ARCHITECTURE.md  # Application architecture
+│   ├── DATA-MODEL.md    # Data model and security considerations
+│   ├── DEVELOPMENT-STATUS.md
+│   └── PRD.md           # Product requirements
+├── lib/                 # Shared application and database utilities
+├── public/              # Static assets
+└── .env.example         # Environment variable template
+```
+
+## Security and development data
+
+This project is under active development. Do not use real client information until tenant isolation, role enforcement, evidence storage, audit coverage, retention and backup/restore procedures have been reviewed and tested.
+
+Until then:
+
+- Use synthetic development records only.
+- Do not commit credentials, tokens or private keys.
+- Do not upload confidential client documents, site photographs or personal data.
+- Keep evidence objects private and issue access only through authorised, time-limited links.
+- Do not expose internal consultant notes or draft conclusions to client users.
+- Test cross-workspace access denial and role boundaries before a client pilot.
+
+## Development workflow
+
+- Use `development` for ongoing feature work.
+- Read the relevant module guide before changing a module.
+- Inspect the current schema and server-side authorisation patterns before changing database logic.
+- Keep changes scoped, reviewed and covered by lint, typecheck and production-build checks.
+- Update [Development Status](docs/DEVELOPMENT-STATUS.md) and the relevant module guide when implementation status changes.
+- Do not begin Telegram implementation until the core consulting modules are stable and security-reviewed.
+
+## Documentation
+
+- [Product Requirements Document](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Data model and security](docs/DATA-MODEL.md)
-- [Development status and next steps](docs/DEVELOPMENT-STATUS.md)
-- [Module implementation guides](docs/modules/)
-- [Telegram integration — deferred final phase](docs/TELEGRAM-INTEGRATION.md)
+- [Data Model & Security](docs/DATA-MODEL.md)
+- [Development Status & Next Steps](docs/DEVELOPMENT-STATUS.md)
+- [Module Guides](docs/modules/)
+- [QHSE Consulting Delivery](docs/modules/qhse-consulting-delivery.md)
+- [Telegram Integration Plan](docs/TELEGRAM-INTEGRATION.md)
 
-## Development data policy
+## Roadmap
 
-Use synthetic data only until tenant isolation, authorisation, secure storage, retention and backup controls have been reviewed and tested. Do not commit credentials, customer records, assessment evidence, photographs, proprietary standards or confidential client material.
+The delivery sequence prioritises a secure and dependable consulting workflow:
+
+1. Complete authentication, workspace tenancy, role-based authorisation and audit controls.
+2. Finish client and CRM maintenance workflows.
+3. Complete engagement lifecycle and team management.
+4. Populate and govern controlled standards editions and assessment guidance.
+5. Complete assessment, audit and review workflows.
+6. Harden private document and evidence storage.
+7. Complete findings, corrective actions and verification.
+8. Deliver reviewed, versioned reports and operational analytics.
+9. Complete pilot hardening: security tests, backups, monitoring, retention and mobile usability.
+10. Implement Telegram notifications and client conversations as the final phase.
+
+---
+
+**Maintained by NIKO CONSULT.**  
+For product scope, implementation status and technical decisions, refer to the documentation linked above.
