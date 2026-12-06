@@ -126,6 +126,62 @@ export async function addEngagementDeliverable(formData: FormData) {
 }
 
 
+
+const DELIVERY_MANAGERS = new Set(["owner", "admin", "lead_consultant"]);
+const MILESTONE_STATES = new Set(["pending", "in_progress", "completed", "blocked"]);
+const DELIVERABLE_STATES = new Set(["not_started", "in_progress", "submitted", "accepted", "rejected"]);
+
+async function validateEngagementOwner(sql: ReturnType<typeof getDb>, workspaceId: string, engagementId: string, userId: string) {
+  if (!userId) return null;
+  const rows = await sql.query(
+    "SELECT em.user_id FROM engagement_members em JOIN workspace_members wm ON wm.user_id=em.user_id AND wm.workspace_id=em.workspace_id WHERE em.workspace_id=$1 AND em.engagement_id=$2 AND em.user_id=$3",
+    [workspaceId, engagementId, userId]
+  );
+  if (!rows.length) throw new Error("The owner must be assigned to this engagement team.");
+  return userId;
+}
+
+export async function updateEngagementMilestone(formData: FormData) {
+  const id = clean(formData.get("engagement_id"));
+  const milestoneId = clean(formData.get("milestone_id"));
+  const { workspace, sql } = await requireEngagement(id);
+  if (!DELIVERY_MANAGERS.has(workspace.role)) throw new Error("Only workspace owners, admins and lead consultants can manage milestone ownership and status.");
+  const status = clean(formData.get("status"));
+  const ownerId = clean(formData.get("owner_user_id"));
+  if (!MILESTONE_STATES.has(status)) throw new Error("Select a valid milestone status.");
+  if (!/^[0-9a-f-]{36}$/i.test(milestoneId)) throw new Error("Invalid milestone.");
+  const owner = await validateEngagementOwner(sql, workspace.workspaceId, id, ownerId);
+  const rows = await sql.query(
+    "UPDATE engagement_milestones SET status=$4, owner_user_id=$5, completed_at=CASE WHEN $4='completed' THEN COALESCE(completed_at,now()) ELSE NULL END, updated_at=now() WHERE id=$1 AND workspace_id=$2 AND engagement_id=$3 RETURNING name",
+    [milestoneId, workspace.workspaceId, id, status, owner]
+  );
+  if (!rows.length) throw new Error("Milestone not found.");
+  await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,event_type,summary) VALUES($1,$2,'milestone_updated',$3)", [workspace.workspaceId,id,"Milestone updated: "+rows[0].name]);
+  redirect("/engagements/"+id);
+}
+
+export async function updateEngagementDeliverable(formData: FormData) {
+  const id = clean(formData.get("engagement_id"));
+  const deliverableId = clean(formData.get("deliverable_id"));
+  const { workspace, sql } = await requireEngagement(id);
+  if (!DELIVERY_MANAGERS.has(workspace.role)) throw new Error("Only workspace owners, admins and lead consultants can manage deliverable ownership and review.");
+  const status = clean(formData.get("status"));
+  const ownerId = clean(formData.get("owner_user_id"));
+  if (!DELIVERABLE_STATES.has(status)) throw new Error("Select a valid deliverable status.");
+  if (!/^[0-9a-f-]{36}$/i.test(deliverableId)) throw new Error("Invalid deliverable.");
+  const owner = await validateEngagementOwner(sql, workspace.workspaceId, id, ownerId);
+  const actor = await auth();
+  const actorRows = actor.userId ? await sql.query("SELECT id FROM app_users WHERE clerk_user_id=$1 LIMIT 1", [actor.userId]) : [];
+  const reviewerId = actorRows[0]?.id ?? null;
+  const rows = await sql.query(
+    "UPDATE engagement_deliverables SET status=$4, owner_user_id=$5, reviewed_by=CASE WHEN $4 IN ('accepted','rejected') THEN $6 ELSE reviewed_by END, reviewed_at=CASE WHEN $4 IN ('accepted','rejected') THEN now() ELSE reviewed_at END, updated_at=now() WHERE id=$1 AND workspace_id=$2 AND engagement_id=$3 RETURNING name",
+    [deliverableId, workspace.workspaceId, id, status, owner, reviewerId]
+  );
+  if (!rows.length) throw new Error("Deliverable not found.");
+  await sql.query("INSERT INTO engagement_activity(workspace_id,engagement_id,actor_user_id,event_type,summary,metadata) VALUES($1,$2,$3,'deliverable_updated',$4,$5::jsonb)", [workspace.workspaceId,id,reviewerId,"Deliverable updated: "+rows[0].name,JSON.stringify({status,owner_user_id:owner})]);
+  redirect("/engagements/"+id);
+}
+
 const ASSIGNABLE_ROLES = new Set(["lead_consultant", "consultant", "reviewer", "project_coordinator"]);
 const TEAM_MANAGERS = new Set(["owner", "admin", "lead_consultant"]);
 
