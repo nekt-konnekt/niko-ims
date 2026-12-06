@@ -237,3 +237,13 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Updated the engagement workspace UI to show owner and progress controls for each milestone and deliverable.
 - Existing migration 0008 already contains the required owner, status and review columns; no database migration was added.
 - Commits: 35c0f18 (server actions), 8913b71 (workspace UI). CI, TypeScript, preview deployment and authenticated workflow checks are still pending. Do not treat this increment as verified until those checks pass.
+
+
+## Controlled engagement lifecycle increment (2026-12-06)
+
+- Added a server-enforced engagement lifecycle: draft → active/archived; active → on hold/completed; on hold → active/completed; completed → archived; archived is terminal.
+- Activation requires an assigned lead consultant. Completion requires all milestones completed and all deliverables accepted.
+- Successful transitions set the actual end date on completion, update the actor and timestamp, and create both engagement activity and audit log records.
+- Added status controls to the engagement workspace for owners, admins and lead consultants. Server-side authorization remains authoritative.
+- Reused the existing engagement_status enum and actual_end_date/updated_by columns; no database migration was needed.
+- Commits: db4b1d5 (server transition action), 4fb775b (workspace UI), 4e670bc (module guide). CI, TypeScript, Vercel Preview and authenticated transition tests remain pending.
