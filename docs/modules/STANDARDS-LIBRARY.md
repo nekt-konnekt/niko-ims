@@ -36,3 +36,15 @@ Update this guide and `docs/DEVELOPMENT-STATUS.md` whenever implementation chang
 - Updated the original quick criterion action to create its requirement and first question in one SQL statement and reject non-draft editions.
 - No actual ISO, WIMS, ISCC or RSPO controlled edition text has been imported. Framework metadata is not evidence of licence, applicability or assessment readiness.
 - Draft question editing/deactivation and clause/question authoring actions are implemented for inactive draft editions. Still outstanding: requirement deactivation, bulk import, framework mappings, formal review reminders, immutable assessment snapshots and end-to-end tests.
+
+## Framework Library 2.0 catalogue increment — 2026-12-06
+
+- Added additive migration 0011 with catalogue classification metadata: framework type, domain, tier, sector, catalogue status, official-source URL placeholder and client-specific flag.
+- Seeded 15 ISO framework identities: ISO 9000, 9001, 14001, 14004, 14005, 45001, 45002, 19011, 31000, 31010, 22000, 50001, 55001, ISO/IEC 27001 and ISO 22301. Existing ISCC and RSPO records are classified as external schemes.
+- Kept the generic IMS entry explicitly client-specific. WIMS is not seeded as a global standard; a Wilmar IMS belongs in the client-specific IMS area when that client relationship is configured.
+- Classified vocabulary, guidance, auditing and risk-guidance records separately from requirements standards. ISO 9000 is vocabulary; ISO 19011 is auditing guidance; ISO 31000 and ISO 31010 are risk guidance.
+- Added edition lineage fields for superseded edition reference, change notes, source verification timestamp and withdrawal timestamp.
+- Updated the existing catalogue cards to show tier, type, domain and sector while preserving the existing module route and responsive shell.
+- The migration seeds framework identities only. It deliberately does not create current edition records or copy ISO/ISCC/RSPO standard text. Editions must be verified against their official publisher and the applicable licence before they are registered and activated.
+- The development Neon branch has migration 0011 applied. No production database has been changed.
+- Outstanding: search/filter controls, detailed edition history UI, client adoption records and engagement-level immutable framework snapshots, bulk import, official source links and verified edition population, plus CI/typecheck/build and end-to-end verification.
