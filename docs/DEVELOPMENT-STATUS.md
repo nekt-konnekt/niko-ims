@@ -247,3 +247,11 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Added status controls to the engagement workspace for owners, admins and lead consultants. Server-side authorization remains authoritative.
 - Reused the existing engagement_status enum and actual_end_date/updated_by columns; no database migration was needed.
 - Commits: db4b1d5 (server transition action), 4fb775b (workspace UI), 4e670bc (module guide). CI, TypeScript, Vercel Preview and authenticated transition tests remain pending.
+
+## Framework Library 2.0 catalogue increment (2026-12-06)
+
+- Added migration 0011 to classify framework records by type, domain, tier, sector and catalogue status, and to record client-specific IMS identity separately.
+- Seeded 15 ISO framework identities while retaining ISCC and RSPO as external schemes and the generic IMS record as client-specific.
+- Added edition lineage and source-verification fields. The migration was applied to the Neon development branch only.
+- The catalogue UI now displays classification metadata. No current editions or copyrighted source text were imported; each controlled edition still requires official-source and licence verification.
+- Remaining library work: search/filter, client adoption, engagement edition snapshots, detailed edition history, bulk import, verified edition records and automated end-to-end tests.
