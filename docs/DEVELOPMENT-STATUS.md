@@ -228,3 +228,12 @@ Use synthetic data only. Do not upload Wilmar's real assessment records, site ph
 - Repository inspection found that `getCurrentWorkspace()` currently provisions a workspace membership from the active Clerk organisation, and the existing `/clients` area is an internal CRM. The portal must use a separate database-backed membership resolver; it must not reuse workspace auto-provisioning or assume a Clerk organisation membership grants client portal access.
 - Migration 0006 is committed to the `development` branch but has NOT been applied to Neon. Portal routes, invitation issuance/acceptance, membership resolution, client-visible record release filtering, private file access and negative authorization tests are NOT implemented yet.
 - Release gate: do not send invitations or expose real client records until the migration is applied and the portal authorization and cross-client/engagement tests pass.
+
+## Engagement delivery ownership increment (2026-12-06)
+
+- Added server actions to assign or clear milestone and deliverable owners, update milestone progress, and move deliverables through not started, in progress, submitted, accepted or rejected states.
+- Ownership is restricted to people already assigned to the engagement team; management actions are restricted to workspace owners, admins and lead consultants.
+- Deliverable acceptance/rejection records the reviewing app user and timestamp; each update writes an engagement activity event.
+- Updated the engagement workspace UI to show owner and progress controls for each milestone and deliverable.
+- Existing migration 0008 already contains the required owner, status and review columns; no database migration was added.
+- Commits: 35c0f18 (server actions), 8913b71 (workspace UI). CI, TypeScript, preview deployment and authenticated workflow checks are still pending. Do not treat this increment as verified until those checks pass.
