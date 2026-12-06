@@ -233,3 +233,68 @@ export async function removeEngagementMember(formData: FormData) {
   }
   redirect("/engagements/" + id);
 }
+
+
+const LIFECYCLE_TRANSITIONS: Record<string, string[]> = {
+  draft: ["active", "archived"],
+  active: ["on_hold", "completed"],
+  on_hold: ["active", "completed"],
+  completed: ["archived"],
+  archived: [],
+};
+
+export async function transitionEngagementStatus(formData: FormData) {
+  const id = clean(formData.get("engagement_id"));
+  const nextStatus = clean(formData.get("status"));
+  const { workspace, sql } = await requireEngagement(id);
+  if (!DELIVERY_MANAGERS.has(workspace.role)) {
+    throw new Error("Only workspace owners, admins and lead consultants can change engagement lifecycle status.");
+  }
+  if (!Object.prototype.hasOwnProperty.call(LIFECYCLE_TRANSITIONS, nextStatus)) {
+    throw new Error("Select a valid engagement status.");
+  }
+  const currentRows = await sql.query(
+    "SELECT status FROM engagements WHERE id=$1 AND workspace_id=$2 FOR UPDATE",
+    [id, workspace.workspaceId]
+  );
+  const current = String(currentRows[0]?.status ?? "");
+  if (!LIFECYCLE_TRANSITIONS[current]?.includes(nextStatus)) {
+    throw new Error("This engagement status transition is not permitted.");
+  }
+  if (nextStatus === "active") {
+    const leads = await sql.query(
+      "SELECT 1 FROM engagement_members WHERE workspace_id=$1 AND engagement_id=$2 AND engagement_role='lead_consultant' LIMIT 1",
+      [workspace.workspaceId, id]
+    );
+    if (!leads.length) throw new Error("Assign a lead consultant before activating this engagement.");
+  }
+  if (nextStatus === "completed") {
+    const [milestones, deliverables] = await Promise.all([
+      sql.query("SELECT count(*)::int AS total, count(*) FILTER (WHERE status='completed')::int AS done FROM engagement_milestones WHERE workspace_id=$1 AND engagement_id=$2", [workspace.workspaceId,id]),
+      sql.query("SELECT count(*)::int AS total, count(*) FILTER (WHERE status='accepted')::int AS done FROM engagement_deliverables WHERE workspace_id=$1 AND engagement_id=$2", [workspace.workspaceId,id])
+    ]);
+    if (Number(milestones[0]?.total ?? 0) !== Number(milestones[0]?.done ?? 0)) {
+      throw new Error("Complete all engagement milestones before completing the engagement.");
+    }
+    if (Number(deliverables[0]?.total ?? 0) !== Number(deliverables[0]?.done ?? 0)) {
+      throw new Error("All engagement deliverables must be accepted before completion.");
+    }
+  }
+  const actor = await auth();
+  const actorRows = actor.userId ? await sql.query("SELECT id FROM app_users WHERE clerk_user_id=$1 LIMIT 1", [actor.userId]) : [];
+  const actorId = actorRows[0]?.id ?? null;
+  await sql.query(
+    "UPDATE engagements SET status=$3, actual_end_date=CASE WHEN $3='completed' THEN CURRENT_DATE ELSE actual_end_date END, updated_by=$4, updated_at=now() WHERE id=$1 AND workspace_id=$2",
+    [id,workspace.workspaceId,nextStatus,actorId]
+  );
+  const summary = "Engagement status changed from " + current + " to " + nextStatus;
+  await sql.query(
+    "INSERT INTO engagement_activity(workspace_id,engagement_id,actor_user_id,event_type,summary,metadata) VALUES($1,$2,$3,'status_changed',$4,$5::jsonb)",
+    [workspace.workspaceId,id,actorId,summary,JSON.stringify({from:current,to:nextStatus})]
+  );
+  await sql.query(
+    "INSERT INTO audit_logs(workspace_id,engagement_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES($1,$2,$3,'engagement.status_changed','engagement',$2,$4::jsonb)",
+    [workspace.workspaceId,id,actorId,JSON.stringify({from:current,to:nextStatus})]
+  );
+  redirect("/engagements/" + id);
+}
