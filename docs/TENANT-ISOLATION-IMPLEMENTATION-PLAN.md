@@ -11,7 +11,7 @@ Enforce tenant isolation at the PostgreSQL boundary while preserving the existin
 ## Verified current state
 
 - The development database contains 38 public application tables.
-- 30 tables have a `workspace_id` column; 8 do not.
+- 31 tables have a `workspace_id` column; 7 do not.
 - The catalog check found RLS disabled and FORCE RLS disabled on all 38 tables.
 - The connected runtime role was previously observed as `niko_ims_owner`, with `rolsuper = false` and `rolbypassrls = true`. A BYPASSRLS role defeats ordinary RLS policies.
 - `lib/db.ts` creates a Neon HTTP SQL client directly from `DATABASE_URL`; it does not establish a workspace-scoped transaction context.
